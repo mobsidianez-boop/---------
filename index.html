@@ -2955,6 +2955,88 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
 .jn-done-box p{ margin:0 0 10px; font-size:.92rem; line-height:1.75; }
 .jn-done-box .btn{ margin-top:6px; }
 
+/* ===== 近県の大学 ===== */
+.nb-facts{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0; }
+.nb-fact{ border:1px solid var(--line); border-radius:14px; background:var(--paper-raise); padding:12px 14px; }
+.nb-fact b{ display:block; font-size:1.5rem; color:var(--sea); line-height:1.2; font-variant-numeric:tabular-nums; }
+.nb-fact span{ font-size:.8rem; color:var(--muted); line-height:1.5; }
+.nb-filters{ display:flex; flex-direction:column; gap:10px; margin:14px 0; }
+.nb-row{ display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+.nb-row .nb-lab{ font-size:.78rem; color:var(--muted); min-width:4.2em; font-weight:700; }
+.nb-pill{ border:1.5px solid var(--line); background:var(--paper); color:var(--ink); border-radius:999px; padding:7px 14px; font:inherit; font-size:.84rem; min-height:38px; cursor:pointer; }
+.nb-pill[aria-pressed="true"]{ background:var(--sea); border-color:var(--sea); color:var(--on-accent,#fff); font-weight:700; }
+.nb-search{ width:100%; border:1.5px solid var(--line); border-radius:12px; background:var(--paper); color:var(--ink); font:inherit; padding:10px 14px; min-height:44px; }
+.nb-count{ font-size:.84rem; color:var(--muted); margin:6px 0 10px; }
+.nb-list{ display:flex; flex-direction:column; gap:8px; }
+.nb-uni{ border:1px solid var(--line); border-radius:14px; background:var(--paper-raise); }
+.nb-uni > summary{ cursor:pointer; padding:12px 14px; list-style:none; display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; min-height:48px; }
+.nb-uni > summary::-webkit-details-marker{ display:none; }
+.nb-uni > summary::after{ content:"＋"; margin-left:auto; color:var(--muted); }
+.nb-uni[open] > summary::after{ content:"−"; }
+.nb-name{ font-weight:700; color:var(--ink); }
+.nb-tag{ font-size:.72rem; border:1px solid var(--line); border-radius:999px; padding:2px 9px; color:var(--muted); white-space:nowrap; }
+.nb-range{ font-size:.84rem; color:var(--sea); font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.nb-body{ padding:0 14px 14px; }
+.nb-fac{ display:grid; grid-template-columns:minmax(0,1fr) 3.2em; gap:4px 10px; align-items:center; padding:5px 0; border-top:1px dashed var(--line); font-size:.88rem; }
+.nb-fac:first-child{ border-top:0; }
+.nb-fn{ min-width:0; overflow-wrap:anywhere; color:var(--ink); }
+.nb-fv{ text-align:right; font-weight:700; font-variant-numeric:tabular-nums; color:var(--ink); }
+.nb-bar{ grid-column:1 / -1; height:5px; border-radius:3px; background:var(--sea-soft); overflow:hidden; }
+.nb-bar i{ display:block; height:100%; background:var(--sea); border-radius:3px; }
+.nb-note{ border:1px solid var(--line); border-radius:14px; padding:12px 14px; background:var(--paper-raise); font-size:.82rem; color:var(--muted); line-height:1.8; margin-top:16px; }
+.nb-note b{ color:var(--ink); }
+.nb-empty{ padding:24px 8px; text-align:center; color:var(--muted); }
+.grp-h{ margin:20px 0 8px; font-size:1.02rem; color:var(--ink); }
+.grp-n{ font-size:.8rem; color:var(--muted); line-height:1.8; margin:0 0 10px; }
+.nb-det{ border-top:1px solid var(--line); margin-top:10px; padding-top:10px; font-size:.84rem; line-height:1.75; }
+.nb-det > b{ display:block; color:var(--ink); margin-bottom:4px; }
+.nb-det ul{ margin:0; padding-left:1.1em; }
+.nb-det li{ margin:4px 0; color:var(--ink); overflow-wrap:anywhere; }
+.nb-dl{ display:inline-block; font-size:.72rem; border:1px solid var(--line); border-radius:999px; padding:0 8px; margin-right:6px; color:var(--muted); white-space:nowrap; }
+.nb-src{ font-size:.7rem; border-radius:999px; padding:0 7px; border:1px solid var(--sea); color:var(--sea); white-space:nowrap; }
+.nb-src.third{ border-color:var(--muted); color:var(--muted); }
+.nb-det a{ color:var(--sea); font-size:.76rem; }
+.nb-sui-s{ margin:0 0 4px; }
+.nb-sui-n{ margin:6px 0 0; font-size:.74rem; color:var(--muted); line-height:1.7; }
+.nb-sui-line{ font-size:.82rem; }
+.nb-sui-line b{ color:var(--ink); }
+.nb-tuition{ border:1px solid var(--line); border-radius:14px; background:var(--paper-raise); margin:14px 0; }
+.nb-tuition > summary{ cursor:pointer; padding:14px 16px; list-style:none; font-weight:700; color:var(--ink); min-height:48px; display:flex; align-items:center; }
+.nb-tuition > summary::-webkit-details-marker{ display:none; }
+.nb-tuition > summary::after{ content:"＋"; margin-left:auto; color:var(--muted); }
+.nb-tuition[open] > summary::after{ content:"−"; }
+.nb-tuition .nb-tbody{ padding:0 16px 14px; font-size:.84rem; line-height:1.85; color:var(--ink); }
+.nb-tuition ul{ margin:6px 0; padding-left:1.2em; }
+.nb-tuition a{ color:var(--sea); }
+/* ===== 香川に戻って働く支援 ===== */
+.ut-answer{ border:1.5px solid var(--sea); border-radius:14px; background:var(--sea-soft); padding:14px 16px; margin:14px 0; font-size:.92rem; line-height:1.8; }
+.ut-answer > b{ display:block; color:var(--sea); margin-bottom:4px; }
+.ut-answer p{ margin:0; color:var(--ink); }
+:root[data-theme="dark"] .ut-answer > b{ color:var(--ink); }
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .ut-answer > b{ color:var(--ink); } }
+.ut-sec{ border:1px solid var(--line); border-radius:14px; background:var(--paper-raise); margin:10px 0; }
+.ut-sec > summary{ cursor:pointer; padding:14px 16px; list-style:none; font-weight:700; color:var(--ink); min-height:48px; display:flex; align-items:center; gap:8px; }
+.ut-sec > summary::-webkit-details-marker{ display:none; }
+.ut-sec > summary::after{ content:"＋"; margin-left:auto; color:var(--muted); }
+.ut-sec[open] > summary::after{ content:"−"; }
+.ut-body{ padding:0 16px 16px; font-size:.88rem; line-height:1.85; color:var(--ink); }
+.ut-body p{ margin:8px 0; }
+.ut-body ul{ margin:8px 0; padding-left:1.3em; }
+.ut-body li{ margin:5px 0; }
+.ut-src{ font-size:.78rem; color:var(--muted); line-height:1.7; border-top:1px dashed var(--line); padding-top:8px; margin-top:12px; overflow-wrap:anywhere; }
+.ut-src a, .ut-body a{ color:var(--sea); }
+.ut-table-wrap{ overflow-x:auto; margin:10px 0; max-width:100%; }
+.ut-table{ border-collapse:collapse; width:100%; min-width:340px; font-size:.84rem; }
+.ut-table th, .ut-table td{ border-bottom:1px solid var(--line); padding:8px 8px; text-align:left; vertical-align:top; }
+.ut-table th{ color:var(--muted); font-size:.76rem; font-weight:700; white-space:nowrap; }
+.ut-table td:nth-child(3), .ut-table td:nth-child(4){ white-space:nowrap; font-variant-numeric:tabular-nums; }
+.ut-town{ border-top:1px dashed var(--line); padding:10px 0; }
+.ut-town:first-child{ border-top:0; }
+.ut-town b{ display:block; color:var(--ink); }
+.ut-town span{ display:block; color:var(--ink); }
+.ut-town em{ display:block; font-style:normal; font-size:.78rem; color:var(--muted); }
+.ut-chip{ font-size:.78rem; border:1px solid var(--line); border-radius:999px; padding:4px 10px; color:var(--ink); background:var(--paper); white-space:nowrap; }
+.ut-chip small{ color:var(--muted); margin-left:4px; }
 </style>
 
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -3063,7 +3145,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
       <div class="home-pager" id="home-pager" aria-hidden="true"></div>
     </div>
     <div class="home-below">
-      <p class="lede">成績が微妙だから、やりたいことができなさそうだから ─ そんな理由で県外進学を決める前に。興味・学び方・入試条件から香川県内の大学を診断し、気になる進路が見つかったら、AIに質問したり、合格までのロードマップを一緒に作れます。</p>
+      <p class="lede">成績が微妙だから、やりたいことができなさそうだから ─ そんな理由で県外進学を決める前に。興味・学び方・入試条件から、香川県内の大学と、岡山・徳島・愛媛・高知・広島・兵庫・大阪の近県の大学を診断し、気になる進路が見つかったら、AIに質問したり、合格までのロードマップを一緒に作れます。</p>
       <div class="ctarow">
         <button class="btn ghost" onclick="goTab('shindan')">診断をえらぶ</button>
         <button class="btn ghost" onclick="goTab('senmon')">専門学校を探す</button>
@@ -3095,7 +3177,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     <div class="section-head noprint">
       <span class="eyebrow">Diagnosis</span>
       <h2>一般診断(大学マッチング診断)</h2>
-      <p>自分で選択肢から選んで調べたい人向けの、データベース型の診断ツールです。10個の質問に答えると、興味・得意なことの傾向から香川県内の大学・学部との関心マッチ度がわかります。気になる候補が見つかったら、各カードから「この大学についてAIに質問してみる」ことができ、そのチャット画面から合格までのロードマップを一緒に作ってもらうこともできます。</p>
+      <p>自分で選択肢から選んで調べたい人向けの、データベース型の診断ツールです。10個の質問に答えると、興味・得意なことの傾向から、香川県内の大学・学部と、県外(岡山・徳島・愛媛・高知・広島・兵庫・大阪)の大学・学部との関心マッチ度がわかります。気になる候補が見つかったら、各カードから「この大学についてAIに質問してみる」ことができ、そのチャット画面から合格までのロードマップを一緒に作ってもらうこともできます。</p>
     </div>
     <div class="asof noprint"><svg class="ico-svg"><use href="#i-info"/></svg> 情報基準日: 学部・定員情報は各大学公式サイトの公開情報をもとに作成しています(私立3大学の入学定員は2026年9月に「2027年度募集人員」ページで確認)。偏差値や選抜方法の詳細は年度により変わることがあるため、出願前に必ず各大学の公式サイトで最新情報をご確認ください。</div>
 
@@ -3110,7 +3192,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     <div class="section-head noprint">
       <span class="eyebrow">Rule-Based Matching · No AI</span>
       <h2>大学の推薦診断(ノーAI版)</h2>
-      <p>AIを一切使用せず、RIASEC理論(興味のタイプ)・学習スタイル・キャリア発達理論にもとづくルールベースのプログラムが、香川県内9校・75の推薦系入試データと照合して結果を出す診断です。評定平均や高校の学科なども考慮し、「興味」「学び方」「入試戦略」という3つの異なる視点から大学を提案します。</p>
+      <p>AIを一切使用せず、RIASEC理論(興味のタイプ)・学習スタイル・キャリア発達理論にもとづくルールベースのプログラムが、香川県内9校・75の推薦系入試データと照合して結果を出す診断です(県外の大学の推薦入試データは入っていません。県外の大学は、「一般診断」や「近県の大学」ページで探せます)。評定平均や高校の学科なども考慮し、「興味」「学び方」「入試戦略」という3つの異なる視点から大学を提案します。</p>
     </div>
     <div class="asof noprint"><svg class="ico-svg"><use href="#i-info"/></svg> 情報基準日: 2026年10月時点で各大学公式サイト・募集要項をもとに作成しています。RIASEC分類・学習スタイルの割り当ては募集要項に明記されたものではなく、学問内容等から開発者が判断した参考情報です。評定基準・配点の一部は公式非公表のため推定値を含みます(診断結果内に表示)。出願前に必ず各大学の公式サイトで最新情報をご確認ください。</div>
 
@@ -3139,7 +3221,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
 
   <!-- ===================== キャリア ===================== -->
   <section class="panel" id="panel-career" role="tabpanel" aria-label="香川で叶うキャリア" tabindex="0">
-    <div class="seg-strip noprint" role="group" aria-label="進路に役立つ情報"><span class="seg-title">進路に役立つ情報</span><div class="seg-btns"><button type="button" data-goseg="career" aria-pressed="false">香川で叶うキャリア</button><button type="button" data-goseg="support" aria-pressed="false">奨学金・支援制度</button><button type="button" data-goseg="commute" aria-pressed="false">通学マップ</button></div></div>
+    <div class="seg-strip noprint" role="group" aria-label="進路に役立つ情報"><span class="seg-title">進路に役立つ情報</span><div class="seg-btns"><button type="button" data-goseg="career" aria-pressed="false">香川で叶うキャリア</button><button type="button" data-goseg="support" aria-pressed="false">奨学金・支援制度</button><button type="button" data-goseg="commute" aria-pressed="false">通学マップ</button><button type="button" data-goseg="nearby" aria-pressed="false">近県の大学</button><button type="button" data-goseg="uturn" aria-pressed="false">県外大学から香川で就職</button></div></div>
     <div class="section-head">
       <span class="eyebrow">Career in Kagawa</span>
       <h2>香川で叶うキャリア</h2>
@@ -3151,7 +3233,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
 
   <!-- ===================== 支援制度 ===================== -->
   <section class="panel" id="panel-support" role="tabpanel" aria-label="奨学金・支援制度" tabindex="0">
-    <div class="seg-strip noprint" role="group" aria-label="進路に役立つ情報"><span class="seg-title">進路に役立つ情報</span><div class="seg-btns"><button type="button" data-goseg="career" aria-pressed="false">香川で叶うキャリア</button><button type="button" data-goseg="support" aria-pressed="false">奨学金・支援制度</button><button type="button" data-goseg="commute" aria-pressed="false">通学マップ</button></div></div>
+    <div class="seg-strip noprint" role="group" aria-label="進路に役立つ情報"><span class="seg-title">進路に役立つ情報</span><div class="seg-btns"><button type="button" data-goseg="career" aria-pressed="false">香川で叶うキャリア</button><button type="button" data-goseg="support" aria-pressed="false">奨学金・支援制度</button><button type="button" data-goseg="commute" aria-pressed="false">通学マップ</button><button type="button" data-goseg="nearby" aria-pressed="false">近県の大学</button><button type="button" data-goseg="uturn" aria-pressed="false">県外大学から香川で就職</button></div></div>
     <div class="section-head">
       <span class="eyebrow">Scholarships &amp; Support</span>
       <h2>奨学金・支援制度</h2>
@@ -3176,9 +3258,197 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     </div>
   </section>
 
+  <!-- ===================== 近県の大学 ===================== -->
+  <section class="panel" id="panel-nearby" role="tabpanel" aria-label="近県の大学" tabindex="0">
+    <div class="seg-strip noprint" role="group" aria-label="進路に役立つ情報"><span class="seg-title">進路に役立つ情報</span><div class="seg-btns"><button type="button" data-goseg="career" aria-pressed="false">香川で叶うキャリア</button><button type="button" data-goseg="support" aria-pressed="false">奨学金・支援制度</button><button type="button" data-goseg="commute" aria-pressed="false">通学マップ</button><button type="button" data-goseg="nearby" aria-pressed="false">近県の大学</button><button type="button" data-goseg="uturn" aria-pressed="false">県外大学から香川で就職</button></div></div>
+    <div class="section-head section-head-compact">
+      <span class="eyebrow">Nearby</span>
+      <h2>近県の大学</h2>
+      <p>香川から進学する人が多い、岡山・徳島・愛媛・高知・広島・兵庫・大阪の大学と短大です。学部ごとの偏差値の目安を見られます。</p>
+    </div>
+    <div class="nb-facts">
+      <div class="nb-fact"><b>81.0%</b><span>香川県の高校を出て大学に進んだ人のうち、県外の大学に行った人(2025年度)</span></div>
+      <div class="nb-fact"><b>約4割</b><span>県外へ進学した人のうち、近畿の大学に行った人(県の調査)</span></div>
+      <div class="nb-fact"><b>約2割弱</b><span>同じく、中国地方(岡山・広島など)の大学に行った人</span></div><div class="nb-fact"><b>6.0%</b><span>岡山県内の大学・短大の入学者(9,545人)のうち、香川県の高校出身の人(令和7年度・岡山県の資料)</span></div>
+    </div>
+    <details class="nb-tuition">
+      <summary>学費のめやす(大学を選ぶ前に)</summary>
+      <div class="nb-tbody">
+        <ul>
+          <li><b>国立大学の標準額</b>: 授業料 年535,800円・入学金 282,000円(第三者: 旺文社教育情報センター 2026年8月)。</li>
+          <li><b>2027年4月入学から値上げが決まっている国立大学</b>(公式で確認): 岡山大学・香川大学は年642,960円。熊本大学は年594,600円。ほかの国立大学は、公式ページで確認できていません。</li>
+          <li><b>私立大学</b>: 学部で大きく変わります。こちらで集めた大学の範囲では、1年目の合計が、文系でおよそ120万〜150万円、理系でおよそ170万〜200万円台でした。医・歯・薬などはもっと高くなります。</li>
+          <li>下の各大学のカードに、確認できた分だけ学費をのせています。「公式」は大学のページ、「第三者」は進学情報サイトなどの値です。年度がちがうことがあるので、必ず最新の募集要項で確認してください。</li>
+          <li><b>家賃など</b>: 全国大学生協連の調査(第三者の転載・2026年2月)で、下宿生の1か月の収入合計は138,070円、自宅生は72,648円でした。家賃の金額は、記事から読み取れませんでした。</li>
+          <li><b>大学の寮</b>: 広島大学の池の上学生宿舎は、寮費が月4,700〜15,000円(+共通経費・光熱水費などの約1万円/月)。ただし「通学に2時間以上かかり、経済的にこまっている人」が条件です(公式・令和7年4月入学の募集)。</li>
+        </ul>
+      </div>
+    </details>
+    <div class="nb-filters">
+      <div class="nb-row" id="nb-pref" role="group" aria-label="県でしぼる"><span class="nb-lab">県</span></div>
+      <div class="nb-row" id="nb-kind" role="group" aria-label="種類でしぼる"><span class="nb-lab">種類</span></div>
+      <input class="nb-search" id="nb-q" type="search" placeholder="大学名・学部名でさがす(例: 看護、情報、教育)" aria-label="大学名・学部名でさがす" autocomplete="off">
+    </div>
+    <div class="nb-count" id="nb-count" aria-live="polite"></div>
+    <div class="nb-list" id="nb-list"></div>
+    <div class="nb-note">
+      <b>この一覧の見かた</b><br>
+      ・偏差値は、ベネッセ マナビジョン「2027年度入試対応 ○○県の大学・学部の偏差値一覧」(出典元: 2026年度3年生6月マーク)の値です。大学の所在県ごとのページから集めました。<br>
+      ・学部名は、出典の表にある略称のままです(「医-保健」「総合科」など)。学科や入試方式で、実際の偏差値は変わります。<br>
+      ・短大は学部の区別がなく、1つの値だけです。<br>
+      ・<b>このアプリのほかの画面(河合塾ボーダーなど)とは、測りかたがちがう数字です。</b>大学どうしの比べっこは、この画面の中だけにしてください。<br>
+      ・偏差値は合格を約束するものではありません。最新の募集要項と、学校の公式サイトで必ず確認してください。<br>
+      ・各大学のカードの「推薦入試」は、公募制・総合型などの有無と、読めた範囲の出願条件・日程です(54校。確認できなかった項目はのせていません)。推薦入試は毎年変わるので、最新の募集要項で必ず確認してください。「書いていない」は「ない」という意味ではありません。<br>
+      ・各大学のカードの「公式ページなどで確認できたこと」と「学費」は、大学の公式ページ(一部は進学情報サイト)で確認できた分だけです。確認できなかった項目は、のせていません。件数は「数えた結果」で、大学の公式の数字とはちがうことがあります。<br>
+      ・部活の名簿や「強い・弱い」などは、確認できていないので、のせていません。<br>
+      ・大学ごとの「香川県出身の入学者数」は、公開されている資料が見つからず、載せていません。上の数字は県・地方ごとの目安です。<br>
+      ・県外進学の割合は、香川県「学校基本調査の結果確報(要約)」令和7年度と、県の「県出身県外大学生等アンケート調査 報告書」(令和2年12月)をもとにした目安です。
+    </div>
+  </section>
+
+  <!-- ===================== 香川に戻って働く支援 ===================== -->
+  <section class="panel" id="panel-uturn" role="tabpanel" aria-label="香川で働く支援" tabindex="0">
+    <div class="seg-strip noprint" role="group" aria-label="進路に役立つ情報"><span class="seg-title">進路に役立つ情報</span><div class="seg-btns"><button type="button" data-goseg="career" aria-pressed="false">香川で叶うキャリア</button><button type="button" data-goseg="support" aria-pressed="false">奨学金・支援制度</button><button type="button" data-goseg="commute" aria-pressed="false">通学マップ</button><button type="button" data-goseg="nearby" aria-pressed="false">近県の大学</button><button type="button" data-goseg="uturn" aria-pressed="false">県外大学から香川で就職</button></div></div>
+    <div class="section-head section-head-compact">
+      <span class="eyebrow">Return to Kagawa</span>
+      <h2>県外の大学に出て、香川で働く</h2>
+      <p>香川の高校を出て県外の大学に進み、そのあと香川で就職する道で使える支援を、香川県などの公式ページから集めました。</p>
+    </div>
+    <div class="asof"><svg class="ico-svg"><use href="#i-info"/></svg> 確認日: 2026年12月4日。金額・条件・募集時期は年度で変わります。申しこむ前に、必ず香川県の公式ページで最新の情報を確認してください。「第三者」と書いてある数字は、大学や県以外のサイトの値です。</div>
+
+    <div class="ut-answer">
+      <b>いちばん大事なこと</b>
+      <p>保護者が香川県に住んでいる人は、県内の大学でも<b>県外の大学でも</b>、「かがわで働こう！奨学金返還支援」の対象になります。ただし、<b>内定をもらう前に申しこんで、県の認定を受けておく</b>必要があります。(県の「よくある質問」2026年8月17日時点)</p>
+    </div>
+
+    <div class="nb-facts">
+      <div class="nb-fact"><b>82.3%</b><span>香川の高校を出て大学に進んだ人のうち、県外の大学に行った人(令和6年度・県の資料)</span></div>
+      <div class="nb-fact"><b>約30%</b><span>Uターン就職率(県の2024年6月の発表。調べ方や年度は書かれていません)</span></div>
+      <div class="nb-fact"><b>最大192万円</b><span>「かがわで働こう！奨学金返還支援」で県が広報している支援の上限(県の広報ページ)</span></div>
+      <div class="nb-fact"><b>61社</b><span>返還支援の登録企業(2026年10月・今後ふえる予定)</span></div>
+    </div>
+
+    <details class="ut-sec" open>
+      <summary>① かがわで働こう！奨学金返還支援(県)</summary>
+      <div class="ut-body">
+        <p>日本学生支援機構の第一種・第二種奨学金の返還を、県と登録企業が半分ずつ出して助ける制度です。</p>
+        <ul>
+          <li><b>支援額</b>: 月2万〜4万円 × 奨学金を借りた月数(登録企業が選んだ額)。県と企業が2分の1ずつ。4万円をこえる分は企業が出します。</li>
+          <li><b>県内出身者</b>(保護者が県内に住んでいる人): 就業を始めて<b>5年のうち3年</b>、県内で同じ登録企業に勤めます。県外に転勤があっても、5年のうち3年が県内ならOKです。</li>
+          <li><b>県外出身者</b>(保護者が県外): 7年のうち5年。ただし対象は<b>県内の大学等に進んだ人だけ</b>です。</li>
+          <li><b>対象の学校</b>: 大学、高専(4・5年・専攻科)、専修学校(専門課程)。令和9年度に進学する人、在学中の人、卒業から3年以内の人。</li>
+          <li><b>条件</b>: 卒業の翌月から3年以内に登録企業で働き始め、3年以内に県内に住むこと。ほかの県の支援金や、看護・獣医・医学の修学資金とは、いっしょに使えません。</li>
+          <li><b>いつ申しこむ?</b> 内定の前。10月1日の正式な内定より前に、県の認定を受けます(内定式がない会社は、入社承諾書の日付より前)。すでに働いている人は対象外です。</li>
+          <li><b>やめたら?</b> 条件を満たす前に退職しても、卒業から3年以内に別の登録企業に就職すれば対象です。</li>
+          <li>定員の記載はありません(予算に達したら、期限前に終わることがあります)。申しこみは県の電子申請「e-tumo」から。問い合わせ: 香川県 政策部 地域活力推進課 087-832-3105</li>
+        </ul>
+        <p class="ut-src">出典: <a href="https://www.pref.kagawa.lg.jp/chiiki/daigakurennkei/shientaisyousya.html" target="_blank" rel="noopener">支援対象者(県)</a> / <a href="https://www.pref.kagawa.lg.jp/documents/62121/tisyousyayoukou_20260618.pdf" target="_blank" rel="noopener">募集要項(2026年6月)</a> / <a href="https://www.pref.kagawa.lg.jp/documents/59916/qanda_20260817.pdf" target="_blank" rel="noopener">よくある質問(2026年8月)</a></p>
+      </div>
+    </details>
+
+    <details class="ut-sec">
+      <summary>② 登録企業(61社)</summary>
+      <div class="ut-body">
+        <p>返還支援をしている会社の一覧です(2026年10月時点)。県内に事務所がある法人で、週30時間以上で採用する会社です。月額は日本学生支援機構の返還分、「県」は県の奨学金への上乗せ分です。</p>
+        <input class="nb-search" id="ut-q" type="search" placeholder="会社名・業種でさがす(例: 銀行、建設、医療)" aria-label="登録企業をさがす" autocomplete="off">
+        <div class="nb-count" id="ut-count" aria-live="polite"></div>
+        <div class="ut-table-wrap"><table class="ut-table"><thead><tr><th>会社名</th><th>業種</th><th>月額(返還分)</th><th>県の奨学金分</th></tr></thead><tbody id="ut-corp"></tbody></table></div>
+        <p class="ut-src">出典: <a href="https://www.pref.kagawa.lg.jp/chiiki/daigakurennkei/tourokukigyouichiran.html" target="_blank" rel="noopener">登録企業一覧(県)</a>。業種は、一覧に書かれていた会社だけ表示しています。登録企業は県内の中小・中堅の会社が中心で、県内の大きな会社が全部入っているわけではありません。</p>
+      </div>
+    </details>
+
+    <details class="ut-sec">
+      <summary>③ 市町の奨学金返還支援</summary>
+      <div class="ut-body">
+        <p>市や町ごとの制度です。条件がちがい、県の制度といっしょに使えない場合があります。くわしくは各市町に聞いてください。</p>
+        <div id="ut-town"></div>
+        <p class="ut-src">出典: <a href="https://www.pref.kagawa.lg.jp/chiiki/daigakurennkei/kagawakennnaiseido.html" target="_blank" rel="noopener">市町の奨学金返還支援制度(県・2026年8月3日公開)</a>。このページにのっていない市町(さぬき市・坂出市・三豊市・直島町・小豆島町・琴平町など)に制度があるかは、確認できていません。</p>
+      </div>
+    </details>
+
+    <details class="ut-sec">
+      <summary>④ 香川県大学生等奨学金(県の貸与型・無利息)</summary>
+      <div class="ut-body">
+        <p>保護者が香川県に住んでいる人が借りられる、県の奨学金です。県外の大学に進んでも借りられます。日本学生支援機構の奨学金とも、いっしょに借りられます。</p>
+        <p><b>毎月の貸与額(令和8年度の募集要項・大学)</b></p>
+        <div class="ut-table-wrap"><table class="ut-table"><thead><tr><th>区分</th><th>自宅</th><th>自宅外</th></tr></thead><tbody>
+          <tr><td>国公立</td><td>2万 / 3万 / 4.5万円<br>(県内の大学等なら5.5万円も)</td><td>2万 / 3万 / 4万 / 5.1万円<br>(県内の大学等なら6.1万円も)</td></tr>
+          <tr><td>私立</td><td>2万 / 3万 / 4万 / 5.4万円<br>(県内の大学等なら6.4万円も)</td><td>2万 / 3万 / 4万 / 5万 / 6.4万円<br>(県内の大学等なら7.4万円も)</td></tr>
+        </tbody></table></div>
+        <ul>
+          <li>短大・高専・専修学校の私立は、自宅5.3万円(県内6.3万円)、自宅外6万円(県内7万円)。国公立は大学の国公立と同じ額です。</li>
+          <li>大学院の金額は、表から読み取れなかったため、ここには入れていません。</li>
+          <li><b>返還が免除になるしくみ</b>(令和9年度募集要項): 卒業から3年以内に県内に住んで働き、3年つづけると、登録企業でなくても「2.5万円×貸与月数」が免除されます。登録企業に就職すれば、企業が選ぶ額(月5千・1万・1.5万円)×月数がさらに免除されます。</li>
+          <li>令和9年度の募集は、2026年7月6日〜9月25日で、もう終わっています。次の募集は、県の発表を確認してください。</li>
+          <li>問い合わせ: 地域活力推進課 奨学金担当 087-832-3105</li>
+        </ul>
+        <p class="ut-src">出典: <a href="https://www.pref.kagawa.lg.jp/documents/7590/01_r8kentanyoukou.pdf" target="_blank" rel="noopener">令和8年度 募集要項</a> / <a href="https://www.pref.kagawa.lg.jp/documents/7590/01_r9kentanyoukou.pdf" target="_blank" rel="noopener">令和9年度 募集要項</a></p>
+      </div>
+    </details>
+
+    <details class="ut-sec">
+      <summary>⑤ 理工系・観光分野: 第一種奨学金の返還支援</summary>
+      <div class="ut-body">
+        <ul>
+          <li>対象は<b>理工系の学部</b>(と、観光関連の仕事に就く予定で関連の学部に通う人)。募集は100人で、2026年7月6日〜9月25日(締切済)でした。</li>
+          <li>支援額: 借りた月数×1.5万円まで(大学48か月で72万円・大学院24か月で36万円が上限)。</li>
+          <li>県内に住み、県が決めた7分野(食品・バイオ、健康、ものづくり、エネルギー・環境、農産物、観光、情報通信)の仕事で働きます(公務員は除く)。県内出身者は3年、県外出身者は5年つづけます。</li>
+          <li>「かがわで働こう！奨学金返還支援」とのいっしょの利用について、この資料では確認できていません。</li>
+        </ul>
+        <p class="ut-src">出典: <a href="https://www.pref.kagawa.lg.jp/documents/7591/01_r9henkanyoukou.pdf" target="_blank" rel="noopener">令和9年度 募集要項(県)</a></p>
+      </div>
+    </details>
+
+    <details class="ut-sec">
+      <summary>⑥ 就職活動の交通費補助(県外の大学生)</summary>
+      <div class="ut-body">
+        <ul>
+          <li><b>対象</b>: 県外の大学・短大・高専・専修学校などに通い、「ワクサポかがわ」に登録した学生。</li>
+          <li><b>対象の活動</b>: 県が主催・共催する合同就職面接会や企業見学会。ワクサポかがわからエントリーした県内企業のインターンシップ・就業体験(5日未満もOK)。民間の就職サイトの説明会などは対象外です。</li>
+          <li><b>補助</b>: 電車・バスなど公共交通機関の往復の交通費。1回2万円まで、<b>3回まで(最大6万円)</b>。</li>
+          <li><b>申請</b>: 活動のあと30日以内、または3月20日のどちらか早い日まで。</li>
+        </ul>
+        <p class="ut-src">出典: <a href="https://www.pref.kagawa.lg.jp/documents/6065/r8reaflet.pdf" target="_blank" rel="noopener">リーフレット(令和8年4月1日改正)</a>。東京圏の大学の卒業生向けの「地方就職支援金」は、関西・中国地方の大学の人は対象になりません。</p>
+      </div>
+    </details>
+
+    <details class="ut-sec">
+      <summary>⑦ 県と就職支援協定を結んでいる県外の大学</summary>
+      <div class="ut-body">
+        <p>香川県が就職支援協定を結んでいる県外の大学・短大です(2026年6月29日現在・51校)。県内企業の情報提供、学内の合同企業説明会、保護者向けセミナー、インターンシップの受け入れ支援などをしています。協定があるかどうかと、実際にUターンした人の数は別の話です。</p>
+        <div class="nb-row" id="ut-kyotei" style="gap:6px"></div>
+        <p class="ut-src">出典: <a href="https://www.pref.kagawa.lg.jp/chiiki/uij-turn/w70fxc150724165803.html" target="_blank" rel="noopener">県外大学との就職支援協定(県)</a>。このほか、大阪経済大学とは2026年12月3日に協定を結んだと、県のページに書かれています。</p>
+      </div>
+    </details>
+
+    <details class="ut-sec">
+      <summary>⑧ 数字で見る「県外大学→県内就職」</summary>
+      <div class="ut-body">
+        <ul>
+          <li><b>県外の大学に進む人</b>: 令和6年度は、大学入学者4,801人のうち県外が3,950人(82.3%)。近畿が38.8%でいちばん多い。(文部科学省「学校基本調査」香川県分)</li>
+          <li><b>県内の大学を卒業した人の県内就職率</b>: 大学のみで、令和6年3月卒が40.1%(625人/1,560人)。短大は84〜90%、高専は32〜47%。(香川県調べ)</li>
+          <li><b>就職活動をした学生へのアンケート</b>(令和5年1〜2月、470人。県と協定を結ぶ大学の学生が対象で、県外大学生ぜんたいの数字ではありません): 県外の大学にいる香川出身者で県内に就職した人は 43.6%(48人/110人)。県内の大学に進んだ香川出身者は 80.2%(138人/172人)。</li>
+          <li><b>県外の大学の香川出身者のうち、県内就職を考えた人</b>: 86.1%(115人中)。</li>
+          <li><b>県内就職を考えたときの困りごと</b>(392人): 希望する業種・職種の会社が少なかった 48.2%(県外大学の人だけだと60.6%)、希望する待遇の会社が少なかった 24.5%、会社の情報が少なかった 18.9%。</li>
+          <li><b>県外に出る原因</b>(3つまで): 働きたい会社や仕事が少ない 54.0%、給与水準が低い 44.5%、若者が楽しめる場・活躍できる場が少ない 43.2%。</li>
+          <li><b>県内に就職した理由</b>(229人): 県内の生活に慣れている 41.0%、通勤が楽・交通が便利 39.7%、奨学金返還免除など金銭面の援助 20.5%。</li>
+          <li>大学ごとの「香川に就職した人数」は、調べた範囲では、ほとんどの大学が公表していません(公表していても、四国や中国などのまとめ方です)。たとえば岡山大学(令和6年度卒)は、就職者2,117人のうち四国が116人(約5.5%)で、香川だけの数字はありません。</li>
+        </ul>
+        <p class="ut-src">出典: <a href="https://www.pref.kagawa.lg.jp/documents/53783/2024youyaku.pdf" target="_blank" rel="noopener">学校基本調査 要約(県)</a> / <a href="https://chiiki-pf.kagawa-u.ac.jp/" target="_blank" rel="noopener">大学・地域共創プラットフォーム香川 調査報告書(2025年3月)</a> / <a href="https://www.ipec.okayama-u.ac.jp/shien/wp-content/uploads/sites/11/2025/09/careerg_2.pdf" target="_blank" rel="noopener">岡山大学 就職状況</a></p>
+      </div>
+    </details>
+
+    <div class="nb-note">
+      <b>この画面の見かた</b><br>
+      ・金額・条件は、確認した時点(2026年12月4日)のものです。年度が変わると、変わることがあります。<br>
+      ・ここに書いてあるのは「制度のあらまし」です。申しこむ人は、必ず香川県の公式ページと募集要項で確認してください。<br>
+      ・問い合わせ(県 地域活力推進課): 奨学金 087-832-3105 / U・Iターン・協定 087-832-3125
+    </div>
+  </section>
+
   <!-- ===================== 通学マップ ===================== -->
   <section class="panel" id="panel-commute" role="tabpanel" aria-label="通学マップ" tabindex="0">
-    <div class="seg-strip noprint" role="group" aria-label="進路に役立つ情報"><span class="seg-title">進路に役立つ情報</span><div class="seg-btns"><button type="button" data-goseg="career" aria-pressed="false">香川で叶うキャリア</button><button type="button" data-goseg="support" aria-pressed="false">奨学金・支援制度</button><button type="button" data-goseg="commute" aria-pressed="false">通学マップ</button></div></div>
+    <div class="seg-strip noprint" role="group" aria-label="進路に役立つ情報"><span class="seg-title">進路に役立つ情報</span><div class="seg-btns"><button type="button" data-goseg="career" aria-pressed="false">香川で叶うキャリア</button><button type="button" data-goseg="support" aria-pressed="false">奨学金・支援制度</button><button type="button" data-goseg="commute" aria-pressed="false">通学マップ</button><button type="button" data-goseg="nearby" aria-pressed="false">近県の大学</button><button type="button" data-goseg="uturn" aria-pressed="false">県外大学から香川で就職</button></div></div>
     <div class="section-head section-head-compact">
       <span class="eyebrow">Commute</span>
       <h2>通学マップ</h2>
@@ -3842,6 +4112,102 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     {uni:'香川県立保健医療大学(公立)', name:'看護学科', cats:['medical'], desc:'基礎看護学から地域生活支援まで学び、次代のチーム医療を担う看護師を養成。', cap:'定員: 70名(推薦35・一般前期30・一般後期5)', url:'https://www.kagawa-puhs.ac.jp/department/'},
     {uni:'香川県立保健医療大学(公立)', name:'臨床検査学科', cats:['medical','itai'], desc:'先端医療技術学や医療経済学など、検査のスペシャリストを育成。', cap:'定員: 20名(推薦10・一般前期8)', url:'https://www.kagawa-puhs.ac.jp/department/'}
   ];
+
+
+  /* ---- 県外(近県)の大学。「近県の大学」ページのデータ(ベネッセ 偏差値一覧の学部名)から作る。
+         興味のタイプ(cats)は、学部名から開発者が判断した参考情報で、大学が決めたものではない。判断できない学部名は、診断に入れない。 ---- */
+  var NEAR_PREF_ORDER = ['岡山','徳島','愛媛','高知','広島','兵庫','大阪'];
+  var NEAR_RULES = [
+    [/医療創成工/, ['medical','engineering']],
+    [/医療福祉マネジメント/, ['specialsupport','econbiz']],
+    [/経営情報|経済情報|ビジネスデータ/, ['econbiz','itai']],
+    [/ビジネスデザイン/, ['econbiz','design']],
+    [/ロボティクス/, ['engineering','design']],
+    [/芸術文化・観光/, ['design','tourism']],
+    [/生物理工/, ['engineering','agri']],
+    [/心理.*福祉|福祉.*心理/, ['psych','specialsupport']],
+    [/心理/, ['psych']],
+    [/子ども|こども|児童|保育/, ['edu','welfarechild']],
+    [/教育福祉/, ['edu','specialsupport']],
+    [/教育|学校教育|人間発達|次世代教育|人間教育|経営教育/, ['edu','specialsupport']],
+    [/学芸/, ['edu','lang']],
+    [/福祉/, ['specialsupport']],
+    [/獣医/, ['medical','agri']],
+    [/食文化/, ['agri','media']],
+    [/栄養|食物|食環境/, ['agri','medical']],
+    [/看護|リハビリ|医療技術|医療保健|保健医療|医療科|医療$|^医科|^医$|保健|^薬|薬$|^歯|^臨床/, ['medical']],
+    [/生命工|化学生命/, ['agri','engineering']],
+    [/農|生物資源|生物生産|生物環境|生命環境|生命科|生物地球|海洋/, ['agri']],
+    [/建築/, ['architecture','design','engineering']],
+    [/居住環境|環境都市|社会安全/, ['architecture']],
+    [/^環境|環境共生|環境人間|環境社会/, ['architecture','agri']],
+    [/デジタル|アニメ|ゲーム|情報デザイン/, ['design','itai']],
+    [/デザイン|芸術|音楽|文化表現|メディア芸術/, ['design']],
+    [/情報社会|社会情報/, ['itai','media']],
+    [/情報|データ|知能|ロボ|システム工|知的財産/, ['itai','engineering']],
+    [/理工|基礎工|^工|工$|システム理工/, ['engineering']],
+    [/^理$|理学|^理系/, ['engineering']],
+    [/政治経済|政策創造/, ['law','econbiz']],
+    [/総合政策/, ['law','tourism']],
+    [/法文/, ['law','lang']],
+    [/法|公共|政策/, ['law']],
+    [/観光/, ['tourism','econbiz']],
+    [/経済|経営|商|ビジネス|マネジメント|都市経営|地域経営/, ['econbiz']],
+    [/地域創造|地域協働|地域創生|社会共創|国際コミュニティ/, ['tourism','media']],
+    [/心理/, ['psych']],
+    [/国際|外国語|英語|グローバル|リベラルアーツ/, ['lang','tourism']],
+    [/体育|スポーツ|健康/, ['sports']],
+    [/人間科|人間社会|人間文化|国際人間|現代社会|社会科/, ['psych','media']],
+    [/社会|現代文化|文化|メディア/, ['media']],
+    [/文|人文|文芸/, ['lang']]
+  ];
+  function nearCats(raw){
+    var seg = String(raw).split('-'), key = seg[seg.length - 1];
+    for(var i = 0; i < NEAR_RULES.length; i++){ if(NEAR_RULES[i][0].test(key)) return NEAR_RULES[i][1]; }
+    return null;
+  }
+  function nearLabel(raw){
+    var seg = String(raw).split('-'), a = seg[0];
+    if(!/学$|学部|学群|学環|学域|学類/.test(a)) a += '学部';
+    var rest = seg.slice(1).filter(function(x){ return x && x !== seg[0]; });
+    return rest.length && !(seg.length === 2 && /^医/.test(seg[0]) && seg[1] === '医') ? a + ' ' + rest.join(' ') : a;
+  }
+  var nearCache = null;
+  function nearList(){
+    if(nearCache) return nearCache;
+    var D = window.vaylNearbyData; if(!D || !D.length) return [];
+    var out = [];
+    D.forEach(function(u){
+      var pn = u[0] === '大阪' ? '大阪府' : u[0] + '県';
+      u[3].forEach(function(fc){
+        if(!fc[0] || /夜|２$/.test(fc[0])) return;
+        var cats = nearCats(fc[0]); if(!cats) return;
+        out.push({
+          uni: u[1] + '(' + pn + '・' + u[2] + ')', uniName: u[1], pref: u[0], prefIdx: NEAR_PREF_ORDER.indexOf(u[0]),
+          name: nearLabel(fc[0]), cats: cats, near: true, hensachi: fc[1],
+          desc: pn + 'の' + u[2] + '大学です。偏差値の目安は ' + fc[1] + ' です(ベネッセ マナビジョン・第三者。学科や入試方式で変わります)。',
+          cap: '偏差値の目安 ' + fc[1] + '(第三者)', url: ''
+        });
+      });
+    });
+    nearCache = out; return out;
+  }
+  function pickMixed(arr, n){
+    var out = [], su = {}, sk = {};
+    arr.forEach(function(it){ var u = it.f.uniName || it.f.uni, k = it.f.cats.join(','); if(out.length < n && !su[u] && !sk[k]){ out.push(it); su[u] = 1; sk[k] = 1; } });
+    arr.forEach(function(it){ var u = it.f.uniName || it.f.uni; if(out.length < n && !su[u]){ out.push(it); su[u] = 1; } });
+    return out;
+  }
+  var KAG_N = 3, NEAR_N = 3;
+  function diagPicks(SC){
+    var kag = diagRank(SC).slice(0, KAG_N);
+    var near = nearList().map(function(f){
+      return { f:f, score: f.cats.reduce(function(sum, c, i){ return sum + (SC[c] || 0) * (i === 0 ? 1 : 0.5); }, 0) };
+    }).filter(function(it){ return it.score > 0; }).sort(function(a, b){
+      return (b.score - a.score) || (a.f.prefIdx - b.f.prefIdx) || (a.f.uniName < b.f.uniName ? -1 : a.f.uniName > b.f.uniName ? 1 : 0) || (a.f.name < b.f.name ? -1 : 1);
+    });
+    return { kag: kag, near: pickMixed(near, NEAR_N) };
+  }
 
   var INDUSTRIES = [
     {ico:'hard-hat', name:'建設機械・ものづくり', desc:'クレーンなど大型建設機械で世界的に知られるメーカーが本社を置く。', co:'例: タダノ(高松市)', cats:['engineering'], url:'https://ja.wikipedia.org/wiki/タダノ'},
@@ -4847,7 +5213,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
   });
 
   var SHINDAN_SUB = { suisen:1, diag:1, senmon:1, results:1 };   /* 3つの診断と診断結果は、メニューでは「診断」の下にまとめる */
-  var INFO_SUB = { career:1, support:1, commute:1 };   /* キャリア・奨学金・通学マップは、メニューでは「進路に役立つ情報」の下にまとめる */
+  var INFO_SUB = { career:1, support:1, commute:1, nearby:1, uturn:1 };   /* キャリア・奨学金・通学マップは、メニューでは「進路に役立つ情報」の下にまとめる */
   document.addEventListener('click', function(ev){ if(ev.target.closest && ev.target.closest('[data-goshindan]')) window.goTab('shindan'); var sg = ev.target.closest && ev.target.closest('[data-goseg]'); if(sg) window.goTab(sg.getAttribute('data-goseg')); });
   window.goTab = function(id, focusTab){
     if(id === 'dayplan'){ window.__futView = 'day'; id = 'future'; }
@@ -4871,6 +5237,8 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     if(id === 'results' && window.resRender) window.resRender();
     if(id === 'settings') KS.syncUI();
     if(id === 'commute' && window.cmShow) window.cmShow();
+    if(id === 'nearby' && window.nearbyShow) window.nearbyShow();
+    if(id === 'uturn' && window.uturnShow) window.uturnShow();
     if(id === 'future' && window.futShow) window.futShow();
     if(id === 'roadmaps' && window.futTrk) window.futTrk();
     try{ if(window.menuSync) window.menuSync(id); }catch(e){ /* no-op */ }
@@ -6498,7 +6866,8 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
       facts: [
         '特色: ' + f.desc,
         '定員: ' + f.cap,
-        '評定基準・配点・出願スケジュールなどの詳細データはこのアプリのこの診断にはないため、必ず公式サイト(' + f.url + ')や「予定表」タブで確認するよう案内すること。'
+        (f.near && window.vaylNearbySuisen && window.vaylNearbySuisen[f.uniName]) ? ('推薦入試(' + window.vaylNearbySuisen[f.uniName].y + '): ' + window.vaylNearbySuisen[f.uniName].s + ' 評定や日程は大学の最新の募集要項で確認するよう案内すること。') : '推薦入試: このアプリに情報なし',
+        f.near ? '香川県外(近県)の大学の候補。学部の当てはめは学部名からの参考判断で、偏差値は第三者の目安。定員・入試の詳細はこの診断にはないため、「近県の大学」ページの確認済みメモと、大学の公式サイトで確認するよう案内すること。' : '評定基準・配点・出願スケジュールなどの詳細データはこのアプリのこの診断にはないため、必ず公式サイト(' + f.url + ')や「予定表」タブで確認するよう案内すること。'
       ]
     };
   }
@@ -6514,14 +6883,11 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     var topCats = Object.keys(SC).sort(function(a,b){ return SC[b]-SC[a]; }).filter(function(k){ return SC[k]>0; }).slice(0,4);
     if(!o.readonly){ window.APP_STATE = window.APP_STATE || {}; window.APP_STATE.topCats = topCats.map(function(c){ return CATS[c] ? CATS[c].label : c; }); window.APP_STATE.reasonPicked = RP; }
 
-    var ranked = FACULTIES.map(function(f){
-      var s = f.cats.reduce(function(sum,c){ return sum + (SC[c]||0); }, 0);
-      return {f:f, score:s};
-    }).sort(function(a,b){ return b.score - a.score; });
-
-    var maxScore = ranked[0] ? ranked[0].score : 1;
-    if(maxScore <= 0) maxScore = 1;
-    var top5 = ranked.slice(0,5);
+    var picks = diagPicks(SC);
+    var top5 = picks.kag.concat(picks.near);
+    var maxKag = 1, maxNear = 1;
+    picks.kag.forEach(function(it){ if(it.score > maxKag) maxKag = it.score; });
+    picks.near.forEach(function(it){ if(it.score > maxNear) maxNear = it.score; });
 
     var printDate = new Date();
     var printDateStr = printDate.getFullYear()+'年'+(printDate.getMonth()+1)+'月'+printDate.getDate()+'日';
@@ -6544,23 +6910,41 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     }
 
     html += '<h3 style="margin-top:26px;font-family:\'Shippori Mincho\',serif;font-size:1.2rem;">関心マッチ度が高い学部・学科</h3>';
-    html += '<div class="matchlist">';
+    html += '<h4 class="grp-h">香川県内の大学・学部</h4><div class="matchlist">';
     top5.forEach(function(item, idx){
-      var pct = Math.max(8, Math.round((item.score / maxScore) * 100));
+      if(picks.near.length && idx === picks.kag.length){
+        html += '</div><h4 class="grp-h">県外(近県)の大学・学部</h4><p class="grp-n">「近県の大学」ページのデータ(岡山・徳島・愛媛・高知・広島・兵庫・大阪)から、学部の名前をもとに興味のタイプに当てはめて選んでいます。当てはめは、このアプリの開発者が学部名から判断した参考情報です。同じ点数のときは、香川に近い県の順に出しています。偏差値は進学情報サイトの値(第三者)で、定員や入試の詳細は、各大学の公式サイトで確認してください。</p><div class="matchlist">';
+      }
+      var pct = Math.max(8, Math.round((item.score / (item.f.near ? maxNear : maxKag)) * 100));
       var rid = 'roadmap-diag-' + idx;
       html += '<div class="matchcard mc-compact"' + (o.readonly ? '' : ' data-adopt-type="diag"') + '><div class="top"><div><div class="uni">'+item.f.uni+'</div><h4>'+item.f.name+'</h4></div><div class="pct">'+pct+'%</div></div>';
       html += '<div class="barbg"><i style="width:'+pct+'%"></i></div>';
       html += '<p class="desc mc-sum">'+item.f.desc+'</p>';
-      html += '<div class="foot"><span class="cap">'+item.f.cap+'</span><a class="gosite" href="'+item.f.url+'" target="_blank" rel="noopener">公式サイトを見る →</a></div>';
+      if(item.f.near && window.vaylNearbySuisen && window.vaylNearbySuisen[item.f.uniName]){
+        var sv = window.vaylNearbySuisen[item.f.uniName];
+        html += '<p class="desc mc-sum nb-sui-line"><b>推薦入試</b>(' + sv.y.split('(')[0] + '・' + (sv.st === '確認済み' ? '公式などで確認' : '一部のみ確認') + '): ' + sv.s.replace(/&/g,'&amp;').replace(/</g,'&lt;') + '</p>';
+      } else if(item.f.near){
+        html += '<p class="desc mc-sum nb-sui-line"><b>推薦入試</b>: このアプリにはまだ情報がありません。大学の公式サイトで確認してください。</p>';
+      }
+      if(item.f.near) html += '<div class="foot"><span class="cap">'+item.f.cap+'</span><a class="gosite noprint" href="#" data-near-go="'+encodeURIComponent(item.f.uniName)+'">近県の大学ページで見る →</a></div>';
+      else html += '<div class="foot"><span class="cap">'+item.f.cap+'</span><a class="gosite" href="'+item.f.url+'" target="_blank" rel="noopener">公式サイトを見る →</a></div>';
       if(window.vaylUniExtra) html += vaylUniExtra(item.f.uni, item.f.name);
-      html += '<div class="mc-actions noprint"><button class="btn ghost roadmap-btn" type="button" data-rid="'+rid+'"><svg class="ico-svg" aria-hidden="true"><use href="#i-info"/></svg> 詳しく見る</button>' + (o.readonly ? '' : '<button class="btn primary" type="button" data-mc-adopt="'+rid+'">目標にする</button>') + '</div>';
+      html += '<div class="mc-actions noprint"><button class="btn ghost roadmap-btn" type="button" data-rid="'+rid+'"><svg class="ico-svg" aria-hidden="true"><use href="#i-info"/></svg> 詳しく見る</button>' + (item.f.near ? '<button class="btn ghost" type="button" data-near-go="'+encodeURIComponent(item.f.uniName)+'">近県の大学ページ</button>' : '') + (o.readonly ? '' : '<button class="btn primary" type="button" data-mc-adopt="'+rid+'">目標にする</button>') + '</div>';
       html += '</div>';
     });
     html += '</div>';
     html += '<p class="disclaimer">この診断は関心・興味の傾向をもとにした参考情報であり、入試の合格可能性や難易度を示すものではありません。学部名・定員・入試制度は変更されることがあるため、必ず各大学の公式サイトで最新情報をご確認ください。</p>';
-    if(!o.readonly) html += '<div class="quiznav noprint" style="margin-top:18px; flex-wrap:wrap; gap:10px;"><button class="btn ghost" onclick="restartQuiz()">もう一度診断する</button><button class="btn ghost" onclick="jumpToSchedule()"><svg class="ico-svg" aria-hidden="true"><use href="#i-calendar"/></svg> 予定表を開く</button><button class="btn ghost" onclick="window.print()"><svg class="ico-svg" aria-hidden="true"><use href="#i-printer"/></svg> この結果を印刷する</button><button class="btn ghost" onclick="goTab(\'career\')">香川のキャリアを見る →</button></div>';
+    if(!o.readonly) html += '<div class="quiznav noprint" style="margin-top:18px; flex-wrap:wrap; gap:10px;"><button class="btn primary" type="button" data-goshindan="1">ほかの診断もしてみる →</button><button class="btn ghost" onclick="restartQuiz()">もう一度診断する</button><button class="btn ghost" onclick="jumpToSchedule()"><svg class="ico-svg" aria-hidden="true"><use href="#i-calendar"/></svg> 予定表を開く</button><button class="btn ghost" onclick="window.print()"><svg class="ico-svg" aria-hidden="true"><use href="#i-printer"/></svg> この結果を印刷する</button><button class="btn ghost" onclick="goTab(\'career\')">香川のキャリアを見る →</button></div>';
     html += '</div>';
     qa.innerHTML = html;
+    qa.querySelectorAll('[data-near-go]').forEach(function(a){
+      a.addEventListener('click', function(ev){
+        ev.preventDefault();
+        var nm = ''; try{ nm = decodeURIComponent(a.getAttribute('data-near-go')); }catch(e){ nm = ''; }
+        window.goTab('nearby');
+        if(window.nearbyFocus) window.nearbyFocus(nm);
+      });
+    });
 
     top5.forEach(function(item, idx){
       var rid = 'roadmap-diag-' + idx;
@@ -6577,6 +6961,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     renderQuestion();
   };
 
+  window.__diagRerender = function(){ if(qIndex >= QUESTIONS.length) renderQuestion(); };
   loadQuizState();
   renderQuestion();
   DIAGS.diag = {
@@ -6588,7 +6973,8 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     },
     hasResult: function(){ return qIndex >= QUESTIONS.length; },
     candidates: function(){
-      return diagRank(scores).slice(0, 5).map(function(it){ return { label:it.f.uni + ' ' + it.f.name, sub:it.f.cap, ctx:diagCtx(it.f) }; });
+      var pk = diagPicks(scores);
+      return pk.kag.concat(pk.near).map(function(it){ return { label:it.f.uni + ' ' + it.f.name, sub:it.f.cap, ctx:diagCtx(it.f) }; });
     },
     snapshot: function(){ return { scores: JSON.parse(JSON.stringify(scores)), reasonPicked: reasonPicked }; },
     renderSnapshot: function(c, snap){ renderResults({ container:c, scores:snap.scores, reasonPicked:snap.reasonPicked, readonly:true }); },
@@ -8867,7 +9253,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     var qa = document.getElementById('suisen-quiz-area');
     var html = '<div class="qcard">';
     html += '<span class="qtag">はじめに</span><h3>推薦入試 大学診断(ノーAI版)について</h3>';
-    html += '<p style="color:var(--ink-soft);margin-top:10px;line-height:1.8;">この診断はAIを一切使用せず、心理学のRIASEC理論(興味のタイプ)・学習スタイル・キャリア発達理論という3つの考え方にもとづいた、ルールベースのプログラムが香川県内9校・75の推薦系入試データと照合して結果を出します。最後の質問で選ぶ「学びたい分野」も、候補を絞るヒントとして使います。' +
+    html += '<p style="color:var(--ink-soft);margin-top:10px;line-height:1.8;">この診断はAIを一切使用せず、心理学のRIASEC理論(興味のタイプ)・学習スタイル・キャリア発達理論という3つの考え方にもとづいた、ルールベースのプログラムが香川県内9校・75の推薦系入試データと照合して結果を出します。県外の大学の推薦入試データは入っていないので、県外の大学は「一般診断」と「近県の大学」ページで探せます。最後の質問で選ぶ「学びたい分野」も、候補を絞るヒントとして使います。' +
       '結果は「唯一の正解」ではなく、<b>①興味にいちばん近い大学 ②学び方が合う大学 ③入試戦略で有利な大学</b> の3つの異なる視点で提示します。全'+SUISEN_QUESTIONS.length+'問、5分程度で終わります。</p>';
     html += '<div class="quiznav" style="justify-content:flex-end;margin-top:20px;"><button class="btn primary" id="suisen-start">診断をはじめる →</button></div>';
     html += '</div>';
@@ -8982,7 +9368,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     html += '</div>';
 
     html += '<p class="disclaimer">この診断はRIASEC理論・学習スタイル・キャリア発達理論にもとづくルールベースの参考情報であり、AIは使用していません。学部名・入試区分・配点等は変更されることがあるため、出願前に必ず各大学の公式サイトで最新情報をご確認ください。</p>';
-    if(!o.readonly) html += '<div class="quiznav noprint" style="margin-top:18px; flex-wrap:wrap; gap:10px;"><button class="btn ghost" onclick="restartSuisenQuiz()">もう一度診断する</button><button class="btn ghost" onclick="jumpToSchedule()"><svg class="ico-svg" aria-hidden="true"><use href="#i-calendar"/></svg> 予定表を開く</button><button class="btn ghost" onclick="goTab(\'career\')">香川のキャリアを見る →</button></div>';
+    if(!o.readonly) html += '<div class="quiznav noprint" style="margin-top:18px; flex-wrap:wrap; gap:10px;"><button class="btn primary" type="button" data-goshindan="1">ほかの診断もしてみる →</button><button class="btn ghost" onclick="restartSuisenQuiz()">もう一度診断する</button><button class="btn ghost" onclick="jumpToSchedule()"><svg class="ico-svg" aria-hidden="true"><use href="#i-calendar"/></svg> 予定表を開く</button><button class="btn ghost" onclick="goTab(\'career\')">香川のキャリアを見る →</button></div>';
     html += '</div>';
     qa.innerHTML = html;
 
@@ -9417,7 +9803,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
       if(res.third) res.third.items.forEach(function(k){ h += kindCardHtml(k, res.third.kind === 'years' ? '期間マッチ' : '視野を広げる', 'terra', res.third.kind, res.prefs); });
       h += '</div>';
       h += '<details class="sm-theory"><summary>この診断のしくみと注意点</summary><p>RIASEC理論(ホランド)では、人の興味を現実的・研究的・芸術的・社会的・企業的・慣習的の6タイプで表し、自分の興味と、学科・仕事のタイプが近いほど合いやすいと考えます。この診断は、あなたの6タイプの得点と、各学科の6タイプの重みを掛け合わせた「近さ」で並べています(全学科の中で最も近い学科を基準にした相対的な近さです)。</p><p>学科のタイプは、募集要項に書かれたものではなく、学科名・資格・内容をもとに、2名の評価者が別々に付けた判定を平均した参考情報です(主な興味タイプの一致率は91%、残りは判定が割れた学科です)。「どんな分野に惹かれるか」の答えは、選んだ分野の学科の並びを少し上げるために使っています(興味の近さが同じくらいなら、選んだ分野が先に来ます)。同じ近さの学科は、県内で選べる学科の数が多いほうを先に並べています。この診断の的中率は、まだ生徒での検証をしていません。学力・学費・通学のしやすさ・学校の雰囲気は含まれないので、結果は「近い学科の候補」として使い、必ず公式サイトで最新情報を確認してください。</p></details>';
-      h += o.readonly ? '</div>' : '<div class="quiznav noprint" style="margin-top:16px;flex-wrap:wrap;gap:10px;"><button class="btn primary" data-adopt="senmon">学校を目標にする</button><button class="btn ghost" id="sm-redo">もう一度診断する</button><button class="btn ghost" id="sm-apply">この結果の近い順に、学校の一覧を並べる ↓</button></div></div>';
+      h += o.readonly ? '</div>' : '<div class="quiznav noprint" style="margin-top:16px;flex-wrap:wrap;gap:10px;"><button class="btn primary" data-adopt="senmon">学校を目標にする</button><button class="btn ghost" id="sm-redo">もう一度診断する</button><button class="btn ghost" type="button" data-goshindan="1">ほかの診断もしてみる →</button><button class="btn ghost" id="sm-apply">この結果の近い順に、学校の一覧を並べる ↓</button></div></div>';
       box.innerHTML = h;
       if(o.readonly){ box.querySelectorAll('[data-goto]').forEach(function(b){ b.addEventListener('click', function(){ goTab('senmon'); smGoto(b.getAttribute('data-goto')); }); }); return; }
       document.getElementById('sm-redo').addEventListener('click', function(){ smState = {mode:null, qi:-1, ans:[]}; smClear(); smResult = null; smSort = false; smRender(); render(); });
@@ -9498,8 +9884,8 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     function savedOf(key){ var it = rmStoreLoad().items[key]; return (it && it.roadmap && it.roadmap.data) ? it : null; }
 
     var META = {
-      suisen:{ title:'大学の推薦診断', ico:'i-list-checks', tag:'イチオシ', desc:'21問に答えると、香川県内の大学の推薦系入試から、あなたに合う3つのパターンを提案します。AIを使わないルールベースの診断です。' },
-      diag:{ title:'一般診断', ico:'i-polaris', desc:'10問の質問で、興味・得意なことの傾向から、香川県内の大学・学部との関心マッチ度がわかります。' },
+      suisen:{ title:'大学の推薦診断', ico:'i-list-checks', tag:'イチオシ', desc:'21問に答えると、香川県内の大学の推薦系入試から、あなたに合う3つのパターンを提案します。AIを使わないルールベースの診断です。県外の大学は、一般診断で紹介します。' },
+      diag:{ title:'一般診断', ico:'i-polaris', desc:'10問の質問で、興味・得意なことの傾向から、香川県内の大学・学部と、県外(岡山・徳島・愛媛・高知・広島・兵庫・大阪)の大学・学部との関心マッチ度がわかります。県内と県外、両方の候補を紹介します。' },
       senmon:{ title:'専門学校診断', ico:'i-school', desc:'興味のタイプから、近い学科と専門学校を探します。診断のあとは、県内の専門学校を一覧・検索もできます。' }
     };
     var ORDER = ['suisen', 'diag', 'senmon'];
@@ -14447,5 +14833,322 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
   window.vaylFeatureReset = function(){ try{ if(origReset) origReset.apply(this, arguments); }catch(e){ /* no-op */ } window.vaylJourneyReset(); };
   function go(){ tick(); setInterval(tick, 1000); }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(go, 700); }); else setTimeout(go, 700);
+})();
+</script>
+<script>
+/* 近県の大学(岡山・徳島・愛媛・高知・広島・兵庫・大阪) ― ベネッセ マナビジョン 2027年度入試対応 偏差値一覧(2026年度3年生6月マーク) */
+(function(){
+  'use strict';
+  var D = [["岡山","岡山大学","国公立",[["文",63],["法",63],["経済",63],["教育",58],["医-医",71],["薬",62],["歯",61],["理",58],["農",58],["工",57],["医-保健",57]]],["岡山","岡山県立大学","国公立",[["保健福祉-子ども",54],["保健福祉-現代福祉",54],["保健福祉-看護",55],["保健福祉-栄養",54],["デザイン",52],["情報工",50]]],["岡山","新見公立大学","国公立",[["健康科",51]]],["岡山","ノートルダム清心女子大学","私立",[["人間生活",58],["文",57],["国際文化",57],["情報デザイン",57]]],["岡山","就実大学","私立",[["経営",54],["心理",53],["教育",50],["人文科",49],["薬",44]]],["岡山","岡山理科大学","私立",[["獣医",66],["経営",48],["生物地球",48],["アクティブラーナーズ",45],["理",44],["情報理工",44],["生命科",43],["工",43],["教育",44]]],["岡山","岡山商科大学","私立",[["法",47],["経済",46],["経営",44]]],["岡山","川崎医療福祉大学","私立",[["医療福祉",46],["医療福祉マネジメント",45],["保健看護",61],["リハビリテーション",52],["医療技術",51]]],["岡山","くらしき作陽大学","私立",[["音楽",46],["食文化",45],["子ども教育",44],["健康スポーツ教育",44]]],["岡山","美作大学","私立",[["生活科",46]]],["岡山","山陽学園大学","私立",[["地域経営",45],["総合人間",45],["看護",47]]],["岡山","吉備国際大学","私立",[["外国語",44],["アニメーション",44],["社会科",43],["農",49],["看護",47],["人間科",46]]],["岡山","中国学園大学","私立",[["国際教養",44],["現代生活",44],["子ども",44]]],["岡山","環太平洋大学","私立",[["国際経済経営",43],["経済経営",42],["次世代教育",42],["体育",42]]],["岡山","倉敷芸術科学大学","私立",[["芸術",42],["生命科",44]]],["岡山","川崎医科大学","私立",[["医-医",72]]],["岡山","岡山医療専門職大学","私立",[["健康科",46]]],["岡山","倉敷市立短期大学","短大",[["",46]]],["岡山","岡山短期大学","短大",[["",45]]],["岡山","川崎医療短期大学","短大",[["",45]]],["岡山","山陽学園短期大学","短大",[["",45]]],["岡山","作陽短期大学","短大",[["",44]]],["岡山","中国短期大学","短大",[["",43]]],["徳島","徳島大学","国公立",[["総合科",55],["医-医",69],["薬",63],["歯",62],["医-医科栄養",55],["医-保健",55],["理工",50],["生物資源産業",50],["理工夜",48]]],["徳島","鳴門教育大学","国公立",[["学校教育",51]]],["徳島","四国大学","私立",[["文",43],["経営情報",43],["生活科",43],["デジタル創生",42],["看護",49]]],["徳島","徳島文理大学","私立",[["文",43],["総合政策",43],["人間生活",43],["音楽",42],["保健福祉",46],["香川薬",45],["理工",43],["薬",43]]],["徳島","四国大学短期大学部","短大",[["",44]]],["徳島","徳島文理大学短期大学部","短大",[["",44]]],["徳島","徳島工業短期大学","短大",[["",42]]],["愛媛","愛媛大学","国公立",[["法文",54],["法文夜",54],["社会共創",54],["教育",52],["医-医",69],["医-看護",54],["理",51],["工",51],["農",51]]],["愛媛","愛媛県立医療技術大学","国公立",[["保健科",50]]],["愛媛","松山大学","私立",[["人文",52],["法",52],["経済",50],["経営",48],["情報",46],["薬",45]]],["愛媛","聖カタリナ大学","私立",[["健康社会",43],["看護",44]]],["愛媛","松山東雲女子大学","私立",[["人文科",42]]],["愛媛","聖カタリナ大学短期大学部","短大",[["",45]]],["愛媛","今治明徳短期大学","短大",[["",44]]],["愛媛","松山東雲短期大学","短大",[["",43]]],["愛媛","松山短期大学","短大",[["",41]]],["高知","高知大学","国公立",[["地域協働",53],["人文社会科",51],["教育",50],["医-医",69],["医-看護",52],["農林海洋科",51],["理工",50]]],["高知","高知工科大学","国公立",[["経済・マネジメント学群",51],["データ＆イノベーション学群",50],["システム工学群",50],["情報学群",49],["理工学群",49]]],["高知","高知県立大学","国公立",[["文化",51],["社会福祉",50],["看護",55],["健康栄養",50]]],["高知","高知学園大学","私立",[["健康科",44]]],["高知","高知リハビリテーション専門職大学","私立",[["リハビリテーション",44]]],["高知","高知健康科学大学","私立",[["健康科",44]]],["高知","高知学園短期大学","短大",[["",46]]],["広島","広島大学","国公立",[["文",63],["法",63],["経済",63],["総合科-総合科",62],["総合科-国際共創",61],["教育",60],["医-保健",56],["法夜",54],["経済夜",52],["医-医",71],["薬",63],["歯",61],["情報科",58],["理",57],["工",57],["生物生産",57]]],["広島","尾道市立大学","国公立",[["芸術文化",56],["経済情報",47]]],["広島","県立広島大学","国公立",[["地域創生-地域創生",56],["地域創生-情報",54],["保健福祉",54],["生物資源科",50]]],["広島","広島市立大学","国公立",[["国際",56],["芸術",54],["情報科",50]]],["広島","叡啓大学","国公立",[["ソーシャルシステムデザイン",55]]],["広島","福山市立大学","国公立",[["教育",54],["都市経営",51],["情報工",50]]],["広島","安田女子大学","私立",[["教育",57],["心理",54],["現代ビジネス",50],["文",48],["家政",48],["看護",57],["薬",51],["理工",50]]],["広島","広島修道大学","私立",[["商",50],["人文",49],["経済科",49],["法",48],["国際コミュニティ",48],["健康科",48],["農",51]]],["広島","広島文教大学","私立",[["教育",50],["人間科",45]]],["広島","広島国際大学","私立",[["健康スポーツ",50],["健康科",47],["看護",52],["総合リハビリテーション",51],["保健医療",50],["薬",45]]],["広島","広島経済大学","私立",[["メディアビジネス",46],["経済",45],["経営",45]]],["広島","YIC学院大学","私立",[["国際文化",45],["人間生活",45]]],["広島","広島都市学園大学","私立",[["子ども教育",45],["健康科",43]]],["広島","広島文化学園大学","私立",[["人間健康",43],["学芸",42],["看護",43]]],["広島","比治山大学","私立",[["現代文化",43],["健康栄養",43]]],["広島","福山大学","私立",[["人間文化",43],["経済",42],["薬",45],["生命工",43],["工",42]]],["広島","エリザベト音楽大学","私立",[["音楽",42]]],["広島","福山平成大学","私立",[["経営",42],["福祉健康",42],["看護",44]]],["広島","日本赤十字広島看護大学","私立",[["看護",48]]],["広島","広島工業大学","私立",[["情報",44],["工",43],["環境",43]]],["広島","山陽女子短期大学","短大",[["",43]]],["広島","広島文化学園短期大学","短大",[["",43]]],["兵庫","神戸大学","国公立",[["法",73],["経営",72],["経済",71],["文",70],["国際人間科",70],["医-医",73],["工",64],["理",63],["システム情報",63],["医-医療創成工",63],["農",63],["医-保健",60],["海洋政策科",58]]],["兵庫","神戸市外国語大学","国公立",[["外国語",64],["外国語２",60]]],["兵庫","兵庫県立大学","国公立",[["国際商経",61],["環境人間",58],["看護",56],["社会情報科",54],["工",54]]],["兵庫","神戸市看護大学","国公立",[["看護",55]]],["兵庫","芸術文化観光専門職大学","国公立",[["芸術文化・観光",55]]],["兵庫","兵庫教育大学","国公立",[["学校教育",52]]],["兵庫","関西学院大学","私立",[["国際",74],["商",68],["法",67],["社会",67],["文",66],["経済",66],["教育",64],["総合政策",63],["人間福祉",63],["神",61],["建築",61],["生命環境",60],["理",60],["工",60]]],["兵庫","甲南大学","私立",[["文",61],["経営",61],["グローバル教養学環",61],["経済",60],["法",58],["マネジメント創造",58],["フロンティアサイエンス",55],["知能情報",54],["理工",53]]],["兵庫","武庫川女子大学","私立",[["経営",60],["教育",60],["看護",61],["心理・社会福祉",59],["生活環境",59],["環境共生",58],["食物栄養科",57],["社会情報",54],["薬",52],["文",52],["健康・スポーツ科",52],["建築",50],["音楽",44]]],["兵庫","神戸学院大学","私立",[["心理",55],["栄養",49],["経済",49],["経営",51],["現代社会",50],["グローバル・コミュニケーション",47],["人文",46],["法",46],["総合リハビリテーション",46],["薬",45]]],["兵庫","神戸女学院大学","私立",[["心理",54],["生命環境",50],["国際",50],["文",49],["音楽",45]]],["兵庫","神戸女子大学","私立",[["家政",54],["教育",51],["看護",60],["文",49],["心理",49],["健康福祉",49]]],["兵庫","甲南女子大学","私立",[["医療栄養",56],["看護リハビリテーション",54],["心理",53],["文",50],["社会",50],["教育",49],["国際",49]]],["兵庫","関西福祉大学","私立",[["看護",60],["社会福祉",49],["教育",47]]],["兵庫","神戸芸術工科大学","私立",[["芸術工",48]]],["兵庫","園田学園女子大学","私立",[["人間健康",48],["こども",45],["経営",42]]],["兵庫","大手前大学","私立",[["国際看護",53],["情報",47],["建築＆芸術",47],["現代社会",46],["健康栄養",46],["経営",43],["国際日本",42]]],["兵庫","流通科学大学","私立",[["経済",47],["商",47],["人間社会",46]]],["兵庫","神戸松蔭女子学院大学","私立",[["文",46],["人間科",45]]],["兵庫","関西国際大学","私立",[["保健医療",49],["心理",46],["情報",46],["教育",45],["グローバル",45],["経営",44]]],["兵庫","神戸常盤大学","私立",[["看護",52],["保健科",47],["教育",46]]],["兵庫","姫路大学","私立",[["看護",47],["教育",45]]],["兵庫","姫路獨協大学","私立",[["医療保健",45],["看護",45],["人間社会学群",44]]],["兵庫","兵庫大学","私立",[["看護",51],["健康科",45],["現代ビジネス",43],["教育",43],["生涯福祉",43]]],["兵庫","神戸親和大学","私立",[["教育",44],["文",43],["心理",43]]],["兵庫","神戸医療未来大学","私立",[["人間社会",44],["健康スポーツ",44]]],["兵庫","神戸国際大学","私立",[["リハビリテーション",45],["経済",43]]],["兵庫","芦屋大学","私立",[["臨床教育",43],["経営教育",40]]],["兵庫","兵庫医科大学","私立",[["医-医",73],["看護",61],["リハビリテーション",55],["薬",45]]],["兵庫","神戸薬科大学","私立",[["薬",53]]],["兵庫","宝塚医療大学","私立",[["観光",51],["和歌山保健医療",49],["保健医療",47]]],["兵庫","関西看護医療大学","私立",[["看護",46]]],["兵庫","兵庫大学短期大学部","短大",[["",45]]],["兵庫","大手前短期大学","短大",[["",45]]],["兵庫","頌栄短期大学","短大",[["",44]]],["兵庫","関西学院短期大学","短大",[["",44]]],["兵庫","大阪芸術大学短期大学部","短大",[["",43]]],["兵庫","豊岡短期大学","短大",[["",43]]],["兵庫","湊川短期大学","短大",[["",43]]],["兵庫","神戸教育短期大学","短大",[["",42]]],["兵庫","東洋食品工業短期大学","短大",[["",42]]],["大阪","大阪大学","国公立",[["法",75],["経済",75],["文",74],["人間科",74],["外国語",68],["薬",69],["理",67],["工",67],["基礎工",66],["歯",66],["医-保健",62],["医-医",77]]],["大阪","大阪公立大学","国公立",[["文",70],["法",68],["商",68],["経済",67],["現代システム科学域-心理学類",67],["生活科-人間福祉",66],["獣医",66],["現代システム科学域-学域一括(文系)",65],["現代システム科学域-環境社会システム学類",65],["現代システム科学域-教育福祉学類",63],["生活科-居住環境",62],["生活科-食栄養",62],["工",61],["農",61],["理",60],["看護",60],["現代システム科学域-学域一括(理系)",60],["現代システム科学域-知識情報システム学類",60],["医-医",73],["医-リハビリテーション",57]]],["大阪","大阪教育大学","国公立",[["教育",53],["教育夜",50]]],["大阪","関西大学","私立",[["外国語",74],["法",71],["文",70],["経済",69],["政策創造",68],["商",68],["社会",67],["ビジネスデータサイエンス",67],["人間健康",66],["社会安全",65],["総合情報-総合情報",64],["化学生命工",62],["環境都市工",62],["システム理工",61]]],["大阪","関西外国語大学","私立",[["国際共生",70],["英語キャリア",63],["外国語",59],["英語国際",57]]],["大阪","近畿大学","私立",[["医-医",74],["経済",65],["総合社会",65],["法",64],["経営",64],["建築",63],["国際",62],["情報",62],["薬",62],["看護",62],["文芸",61],["農",59],["理工",56],["産業理工-情報",54],["産業理工-建築・デザイン",52],["工",50],["産業理工-生物環境化",50],["生物理工",49],["産業理工-経営ビジネス",49],["産業理工-電気電子工",48]]],["大阪","追手門学院大学","私立",[["心理",56],["文",55],["社会",55],["経済",54],["法",53],["経営",53],["地域創造",52],["国際",51],["理工",46]]],["大阪","大阪経済大学","私立",[["経済",56],["経営",55],["人間科",55],["情報社会",54],["国際共創",53],["経営２",49]]],["大阪","大和大学","私立",[["社会",58],["教育",57],["政治経済",56],["保健医療",54],["情報",52],["理工",50]]],["大阪","大阪工業大学","私立",[["情報科-情報システム",55],["知的財産",54],["情報科-データサイエンス",54],["情報科-情報メディア",54],["情報科-実世界情報",53],["情報科-情報知能",53],["ロボティクス＆デザイン工",52],["工",51]]],["大阪","大阪樟蔭女子大学","私立",[["健康栄養",53],["教育",47],["学芸",45]]],["大阪","大阪体育大学","私立",[["教育",53],["スポーツ科",49]]],["大阪","四天王寺大学","私立",[["教育",53],["看護",55],["経営",47],["社会",46],["文",45]]],["大阪","摂南大学","私立",[["現代社会",53],["経済",52],["経営",52],["法",50],["国際",49],["看護",58],["薬",51],["理工",49],["農",49]]],["大阪","桃山学院大学","私立",[["経営",52],["経済",49],["社会",49],["人間教育",48],["ビジネスデザイン",47],["法",46],["国際教養",45],["工",46]]],["大阪","大阪総合保育大学","私立",[["児童保育",52]]],["大阪","大阪経済法科大学","私立",[["経営",51],["法",50],["経済",49],["国際",48]]],["大阪","大阪商業大学","私立",[["総合経営",48],["経済",46],["公共",45]]],["大阪","阪南大学","私立",[["経済",48],["経営",48],["総合情報",47],["国際",46]]],["大阪","大阪成蹊大学","私立",[["教育",48],["経済",45],["経営",45],["国際観光",45],["芸術",45],["看護",53],["データサイエンス",45]]],["大阪","大阪国際大学","私立",[["経営経済",47],["人間科",47],["国際教養",46]]],["大阪","大阪産業大学","私立",[["スポーツ健康",47],["経済",46],["経営",46],["国際",44],["情報デザイン",45],["建築・環境デザイン",45],["システム工",44]]],["大阪","大阪大谷大学","私立",[["文",47],["人間社会",45],["教育",45],["薬",43]]],["大阪","大阪芸術大学","私立",[["芸術",46]]],["大阪","帝塚山学院大学","私立",[["総合心理",46],["リベラルアーツ",46],["食環境",44]]],["大阪","梅花女子大学","私立",[["情報メディア",46],["食文化",46],["総合心理",45],["文化表現",44],["看護保健",49]]],["大阪","大阪学院大学","私立",[["経営",45],["商",44],["外国語",43],["法",43],["経済",43],["国際",43],["情報",48]]],["大阪","相愛大学","私立",[["人文",44],["音楽",43],["人間発達",41]]],["大阪","大阪音楽大学","私立",[["音楽",44]]],["大阪","東大阪大学","私立",[["こども",44]]],["大阪","大阪女学院大学","私立",[["国際教養",45]]],["大阪","宝塚大学","私立",[["東京メディア芸術",45],["看護",46]]],["大阪","大阪人間科学大学","私立",[["心理",45],["人間科",42],["保健医療",46]]],["大阪","大阪常磐会大学","私立",[["こども教育",43]]],["大阪","羽衣国際大学","私立",[["現代社会",43],["食物栄養",43],["人間生活-人間生活",41]]],["大阪","大阪青山大学","私立",[["子ども教育",43],["健康科",43],["看護",51]]],["大阪","太成学院大学","私立",[["経営",46],["人間",43],["看護",49]]],["大阪","関西福祉科学大学","私立",[["社会福祉",46],["教育",46],["心理科",45],["健康福祉",45],["保健医療",47]]],["大阪","大阪信愛学院大学","私立",[["教育",47],["看護",48]]],["大阪","滋慶医療科学大学","私立",[["医療科",47]]],["大阪","大阪医科薬科大学","私立",[["医-医",75],["看護",60],["薬",57]]],["大阪","関西医科大学","私立",[["医-医",74],["看護",61],["リハビリテーション",54]]],["大阪","森ノ宮医療大学","私立",[["看護",60],["総合リハビリテーション",54],["医療技術",52]]],["大阪","関西医療大学","私立",[["保健看護",59],["保健医療",49]]],["大阪","大阪歯科大学","私立",[["歯",57],["看護",48],["医療保健",45]]],["大阪","大阪電気通信大学","私立",[["デジタルゲーム",54],["総合情報-情報",50],["建築・デザイン",47],["健康情報",45],["情報通信工",45],["工",43]]],["大阪","大阪行岡医療大学","私立",[["医療",45]]],["大阪","大阪物療大学","私立",[["保健医療",44]]],["大阪","大阪保健医療大学","私立",[["保健医療",48]]],["大阪","大阪医療大学","私立",[["医療看護",50]]],["大阪","和泉大学","私立",[["リハビリテーション",46]]],["大阪","藍野大学","私立",[["看護",52],["医療保健",47]]],["大阪","四條畷学園大学","私立",[["リハビリテーション",49],["看護",49]]],["大阪","千里金蘭大学","私立",[["栄養",45],["教育",44],["看護",55]]],["大阪","近畿大学短期大学部","短大",[["",55]]],["大阪","大阪キリスト教短期大学","短大",[["",46]]],["大阪","四天王寺大学短期大学部","短大",[["",46]]],["大阪","藍野大学短期大学部","短大",[["",45]]],["大阪","大阪成蹊短期大学","短大",[["",45]]],["大阪","関西女子短期大学","短大",[["",45]]],["大阪","四條畷学園短期大学","短大",[["",45]]],["大阪","東大阪大学短期大学部","短大",[["",45]]],["大阪","大阪学院大学短期大学部","短大",[["",44]]],["大阪","大阪女学院短期大学","短大",[["",44]]],["大阪","大阪常磐会短期大学","短大",[["",44]]],["大阪","大阪国際大学短期大学部","短大",[["",43]]],["大阪","大阪総合保育大学短期大学部","短大",[["",43]]],["大阪","大阪夕陽丘学園短期大学","短大",[["",43]]],["大阪","堺女子短期大学","短大",[["",43]]],["大阪","大阪音楽大学短期大学部","短大",[["",42]]],["大阪","大阪千代田短期大学","短大",[["",42]]],["大阪","関西外国語大学短期大学部","短大",[["",42]]],["大阪","大阪健康福祉短期大学","短大",[["",41]]]];
+  /* 大学ごとの確認済みメモ(公式ページなどで確認できたものだけ。確認日 2026-12-04) */
+  var DET = {"岡山大学":{"facts":[["学部","10学部とGDPがある。法・経済の夜間主は2026年度から募集停止(2024年6月6日付の大学の通知)。",""],["学部","工学部は4系と情報工学先進コース(2024年度〜)で構成される。",""],["部活","公式一覧に津島キャンパス84団体・鹿田キャンパス40団体・同好会44団体(重複を除く、数えた結果)。","https://support.st.okayama-u.ac.jp/clubs/"],["部活","体育系・文化系の区分と、一覧がいつの年度のものかは、公式ページに書かれていない。",""]],"tuition":[["授業料","日本人の学部生は、2027年4月入学から年642,960円に値上げ(今は535,800円)。在学生は変わらない。","公式","https://www.okayama-u.ac.jp/user/st/nyushika/2027/pdf/tuituon-fees-ja.pdf"],["大学院の授業料","博士前期・修士・専門職は2031年4月入学から642,960円。博士後期と法科大学院は据え置き。","公式","https://www.okayama-u.ac.jp/user/st/nyushika/2027/pdf/tuituon-fees-ja.pdf"],["留学生の授業料","外国人留学生(学部・大学院)は2027年4月入学から年1,339,500円。","公式","https://www.okayama-u.ac.jp/tp/admission_news/admission_news_id266.html"]]},"岡山県立大学":{"facts":[["学部・定員","3学部10学科。2027年度入学の定員は保健福祉140・情報工140・デザイン90で合計370(テレメール)。",""],["キャンパス","住所は総社市窪木111。",""],["部活","学友会登録は体育会19(部16+サークル3)・文化会28(部21+サークル7)。令和8年7月1日時点。","https://www.oka-pu.ac.jp/life/page-819/page-830/"]],"tuition":[["入学料","2026年度入学者: 県内188,000円/県外282,000円(香川は県外)。","第三者",""],["授業料","年535,800円。ほかに後援会費64,000円などの諸費がある。","第三者",""],["初年度の合計","県内 約802,000〜803,000円、県外 約896,000〜897,000円。","第三者",""]]},"ノートルダム清心女子大学":{"facts":[["学部・学科","4学部8学科(文3学科・人間生活3学科・国際文化・情報デザイン)。現代社会学科は現代社会学と社会史の2コース。",""],["定員","2027年度入学: 文180、人間生活270、国際文化100、情報デザイン90(テレメール)。",""],["学部の設置","国際文化学部と情報デザイン学部は、公式に「2024(令和6)年度設置」と書かれている。",""],["キャンパス","住所は岡山市北区伊福町2-16-9。岡山駅から徒歩約10分(西口から北へ約900m)。",""],["部活","体育系12・文化系22・ボランティア4・同好会11(数えた結果)。公式は「約50団体」と書き、数えると49。",""]],"tuition":[]},"就実大学":{"facts":[["学部・学科","5学部7学科。人文科学部は表現文化・実践英語・総合歴史の3学科。ほかに教育・心理・経営・薬。",""],["定員","2027年度入学: 人文科学235、教育110、心理100、経営160、薬70(テレメール)。",""],["学科","表現文化学科は、公式では日本文学・日本語・表現創造(言語/身体)に分かれている。",""],["キャンパス","住所は岡山市中区西川原1-6-1。西川原駅から徒歩1分。",""],["部活","文化部27・運動部16・同好会7(文化系4+運動系3)。学友会の「なでしこ祭実行委員会」は別枠。数えた結果。",""]],"tuition":[["初年度の費用","2027年度予定: 人文科学1,150,000円/教育・心理・経営1,180,000円/薬1,780,000円。","第三者",""],["奨学金","特待生制度と経済修学支援奨学金がある。","第三者",""]]},"岡山理科大学":{"facts":[["学部","8学部(理・工・情報理工・生命科学・生物地球・教育・経営・獣医)。公式本文は「8学部20学科1コース」。","https://www.ous.ac.jp/admission/department/"],["募集停止","理学部の臨床生命科学科と、工学部の生命医療工学科は募集停止(公式の学科一覧)。",""],["学科","情報理工学科は3コース(AI・コンピュータサイエンス/AIロボットデザイン/ゲーム・メディア)。2年次にコースを選ぶ。",""],["構想","「グローバルサイエンス・マネジメント学部(仮称)」などを設置構想中(2026.11.11更新)。開設年度は未記載。",""],["アクセス","岡山キャンパスは岡電バス47番で約20分。今治キャンパスは高松駅〜今治駅が約110分。",""],["部活","体育局25団体(2023年11月現在)。愛好会は2025年5月26日時点で、継続確実な26団体だけ掲載。",""]],"tuition":[["初年度の費用","2027年度予定: 理・工・情報理工・生命科学・生物地球1,530,000円/教育・経営1,200,000円/獣医学科2,500,000円。","第三者",""],["奨学金","入試特待生(最大240名)は授業料が全額免除。獣医学科には四国獣医師養成奨学制度がある。","第三者",""]]},"岡山商科大学":{"facts":[["学部・学科","法学部(法学科)・経済学部(経済学科)・経営学部(経営学科・商学科)。経済学科には経済データサイエンスコースなどがある。",""],["キャンパス","住所は岡山市北区津島京町2-10-1。岡山駅から「岡山商大前」まで岡電バス・中鉄バスで約20分。岡山ICから車で5分。",""],["部活","体育系18・文化系14・学友会執行本部1(公式、数えた結果)。",""]],"tuition":[]},"川崎医療福祉大学":{"facts":[["学部・学科","5学部17学科。医療福祉経営学科は2026年度入試から募集停止なので、募集中は16学科。","https://w.kawasaki-m.ac.jp/dept/"],["新設","医療コミュニケーション学科は2026年4月に誕生(公式)。",""],["アクセス","最寄りはJR中庄駅。駅から「川崎医大前」へバスがあり、タクシーは約5分、倉敷ICから約10分。",""],["部活","公式の団体は合計54。部32(体育会24+文化会8)、同好会22(体育会10+文化会12)。年度の記載なし。",""]],"tuition":[["授業料等","2027年度、入学金30万円が別。医療福祉105万/保健看護150万/リハ・医療技術140万円/医療福祉マネジメント105〜130万円。","第三者",""]]},"倉敷芸術科学大学":{"facts":[["学科","6学科(芸術・環境生命科学・生命医科学・動物生命科学・健康科学・危機管理)。2025年に生命科学科が環境生命科学科へ改称。",""],["定員","公式の2026年度募集人数: 芸術150、環境生命40、生命医科55、動物生命50、健康科学55。危機管理学科は表に行がない。",""],["コース","芸術学科はアート/メディアデザイン/先端メディアの3コース。危機管理学科は現代ビジネス/行政マネジメント/警察・消防キャリアの3コース。",""],["キャンパス","住所は倉敷市連島町西之浦2640。",""],["部活","公式の一覧1ページ目に30件(部・サークル28+委員会2)。ほかのページは未確認で、全体の数は不明。",""]],"tuition":[]},"環太平洋大学":{"facts":[["学部・定員","4学部8学科。2027年度入学の定員は次世代教育200・体育360・経済経営170・国際経済経営230で合計960(テレメール)。",""],["新設・構想","デザイン経営学科は2027年4月新設(定員80)。農学部は2028年4月開設予定で、設置構想中。",""],["キャンパス","第1(709-0863)、第2(703-8211)、岡山駅前(700-0907)と、東京(千葉県市川市二俣625-1)がある。",""],["部活","体育会は18クラブ(公式「IPU 18 clubs」)。サークルは公式に一覧がなく未確認。",""]],"tuition":[]},"徳島大学":{"facts":[["学部","6学部(総合科学・医・歯・薬・理工・生物資源産業)。総合科学部は国際教養/心身健康/地域デザインの3コース。","https://www.tokushima-u.ac.jp/highedu/docs/70281.html"],["医・歯・薬","医学部は医学科・医科栄養学科・保健学科。歯学部は歯学科・口腔保健学科。薬学部は薬学科のみ。","https://www.tokushima-u.ac.jp/highedu/docs/70281.html"],["薬学部","令和3年度に創製薬科学科と薬学科を融合し、薬学科1学科になった(公式)。",""],["理工学部","8つの履修コースと医光/医工融合プログラム。夜間主は5コースのみで、授業料は半額、卒業要件は131単位。",""],["生物資源産業学部","公式のカリキュラムは応用生命・食料科学・生物生産システムの3コース。","https://www.bb.tokushima-u.ac.jp/about/curriculum/"],["部活","公認サークル(令和8年度)は体育系 常三島37・蔵本13、文化系 常三島38・蔵本7(数えた結果)。","https://www.tokushima-u.ac.jp/campus/extracurricular/"]],"tuition":[]},"愛媛大学":{"facts":[["学部","7学部。教育学部は1課程2コース6サブコース。社会共創学部は4学科。法文学部は昼間主3コース・夜間主2コース。",""],["農・工学部","農学部は3学科と特別コース3つ(募集7/7/5人)。工学部の公式編成表は11件(学部長挨拶は「10の教育コース」)。",""],["部活","公式ページに体育系38・文化系29・全学団体2。医学部は運動系25・文化系14。法文学部の文化系6(数えた結果)。",""]],"tuition":[["授業料","年535,800円(令和7年度の納付額)。「令和8年度は改定になる場合があります」との注記あり。","公式","https://www.ehime-u.ac.jp/wp-content/uploads/2025/09/2_1_jugyoryoR8.pdf"]]},"松山大学":{"facts":[["学部・学科","公式は「6学部7学科」(2026年3月現在)。経済・経営・人文・法・薬・情報。","https://nyushi.matsuyama-u.ac.jp/about/feature/"],["新学科","人文学部グローバル・コミュニケーション学科が2027年4月開設(定員110)。英語英米文学科は募集停止。","https://www.matsuyama-u.ac.jp/topics/topics-14278/"],["学部の特色","経営学部は4コースで、2年次に所属する。情報学部情報学科は2025年4月開設で2分野。",""],["キャンパス","文京・樋束の郵便番号は共通で790-8578。入試サイトに「中心街から自転車で約10分」とある。",""],["部活","学生自治会4・文化会24・体育会43・同好会11・学生支援団体5(入試サイトの「主な団体」、数えた結果)。",""]],"tuition":[["初年度の費用","2026年度参考: 経済・経営・人文・法108万円。情報は入学金20万円+118万円、薬は入学金20万円+180万円。","第三者",""]]},"高知大学":{"facts":[["教育学部","学校教育教員養成課程で14コース(幼児教育・教育科学・教科10・科学技術教育・特別支援教育)。","https://akebono.ei.kochi-u.ac.jp/curriculum/course/index.html"],["学部","人文社会科学部は3コース。理工学部は数学物理・情報科学・生物科学・化学生命理工・地球環境防災の5学科(Kei-Net)。","https://search.keinet.ne.jp/1395/outline/department"],["学部","農林海洋科学部は農林資源科学科と海洋資源科学科。医学部は医学科・看護学科(Kei-Net)。","https://search.keinet.ne.jp/1395/outline/department"],["学科の統合","農林資源環境科学科と農芸化学科を統合し、農林資源科学科にした(令和5年4月、学部長メッセージ)。",""],["新学科","地域協働学部のパブリックイノベーション学科は、大学資料(2026年4月版)で「設置申請中」「2027年度開設予定」「定員30」。",""],["部活","公式ガイド(2025年4月)で、公認団体1・体育系サークル11・文化系サークル13・同好会(体育系5・文化系7)=合計37。","https://www.kochi-u.ac.jp/_files/00538305/CROSSPOINTbessi.pdf"]],"tuition":[]},"高知工科大学":{"facts":[["学群・専攻","5学群・20専攻(システム工5・理工3・情報3・データ&イノベーション2・経済・マネジメント7)。20は数えた結果。","https://www.kochi-tech.ac.jp/entrance_info/admission/bachelors/exam05.html"],["キャンパス","香美は、システム工・理工・情報の学群と、データ&イノベーション・経マネの1年生。永国寺は両学群の2〜4年生。",""],["学群の変更","情報学群は令和5年度入学生から3専攻(令和4年度入学生までは4専攻)。",""],["部活","体育系クラブ20・同好会8、文化系クラブ12・同好会20、委員会3(年度の記載なし、数えた結果)。",""]],"tuition":[["入学料","2027年度予定: 高知県内在住15万円/県外30万円。","第三者",""],["授業料","年535,800円。そのほかの費用が54,660円。","第三者",""],["特待生","特待生Sは入学料・授業料が全額免除で月10万円(共通テスト得点率80%以上)。特待生Aは月5万円。","第三者",""]]},"高知県立大学":{"facts":[["学部・定員","4学部4学科で合計340(文化150[夜間主30]・看護80・社会福祉70・健康栄養40)。更新は2024年4月。","https://www.u-kochi.ac.jp/site/education/education-research-org.html"],["キャンパス","池キャンパスは看護・社会福祉・健康栄養、永国寺キャンパスは文化(公式ページの更新は2015年)。",""],["部活","公式(2026年11月30日更新)は「文化系」「体育系」の2区分。数えると体育系20・文化系40。","https://www.u-kochi.ac.jp/site/gakuseiseisatsu-syusyoku/student-club.html"]],"tuition":[["入学料","2027年度予定: 県内141,000円/県外282,000円(夜間主は半額)。","第三者",""],["授業料","年535,800円(夜間主は267,900円)。","第三者",""]]},"広島大学":{"facts":[["学部","12学部。法・経済に夜間主(定員30・45)。情報科学部は計算機科学・データ科学・知能科学(Kei-Net)。","https://search.keinet.ne.jp/1360/outline/department"],["教育学部","5類・16プログラム(第一類2・第二類4・第三類4・第四類4・第五類2)。",""],["工学部","第一類=機械システム・輸送システム・材料加工・エネルギー変換。第二類=電気システム情報・半導体システム。",""],["工学部","第三類=応用化学・生物工学・化学工学。第四類=社会基盤環境工学・建築。",""],["総合科学部","総合科学科(定員120)と国際共創学科(定員40)。",""],["部活","公式一覧に体育会約90団体、全体で230以上。年度や区分別の団体数は書かれていない。","https://momiji.hiroshima-u.ac.jp/momiji-top/life/2.html"]],"tuition":[["寮の費用","池の上学生宿舎(令和7年4月入学の募集、金額は令和6年12月現在): 男子Aは月7,500円+共通経費1,900円(約70名)。","公式","https://www.hiroshima-u.ac.jp/system/files/250742/2025_ikenoue_bosyu.pdf"],["寮の費用","女子Dは月4,700円+共通経費2,000円(約70名)。全タイプでほかに光熱水費など約10,000円/月がかかる。","公式","https://www.hiroshima-u.ac.jp/system/files/250742/2025_ikenoue_bosyu.pdf"],["寮の条件","入居は2年間。応募は、通学に概ね2時間以上かかり、経済的に困っている人。","公式","https://www.hiroshima-u.ac.jp/system/files/250742/2025_ikenoue_bosyu.pdf"]]},"県立広島大学":{"facts":[["学部・学科","3学部5学科(カリキュラムページ、令和8年4月23日更新)。",""],["地域創生学部","定員200=地域創生学科160(国際共生75・経営50・健康科学35)+情報学科40。2026年度入学から。",""],["注意","上の定員は、公式プレスリリースで「設置構想中」「変更の可能性」とある。教職課程は「認定申請中」。",""],["部活","広島31団体(令和8年7月)・庄原25団体・三原26団体(令和8年6月)。",""]],"tuition":[["授業料","年535,800円。","公式","https://www.pref.hiroshima.lg.jp/site/daigakuportal/nyuugakukin.html"],["入学料","地域創生学部: 県内282,000円/県外394,800円(香川は県外)。","公式","https://www.pref.hiroshima.lg.jp/site/daigakuportal/nyuugakukin.html"],["初年度の合計","地域創生学部: 県内817,800円/県外930,600円。生物資源科学部: 県内833,400円/県外946,200円。","公式","https://www.pref.hiroshima.lg.jp/site/daigakuportal/nyuugakukin.html"]]},"広島市立大学":{"facts":[["学部・定員","2027年度入学: 国際100、情報科学210(学部一括募集)、芸術80、合計390(テレメール)。",""],["キャンパス","住所は広島市安佐南区大塚東3-4-1。広島市中心部からバス最短12分。",""],["アクセス","大塚駅からバス1分で「沼田料金所前」、そこから徒歩8分(公式)。",""],["部活","公式(2026年7月現在): 体育系16・文化系25・文化系サークル3・その他1、合計45。",""]],"tuition":[["入学料","令和8年4月施行の規程: 市内282,000円/市外423,000円。","公式",""],["授業料","年535,800円。","公式",""],["学生寮","学生寮の使用料は月5,900円、国際学生寮は月20,000円。","公式",""]]},"尾道市立大学":{"facts":[["定員","経済情報200(経済・経営・情報の3コース)、日本文学50、美術50(芸術文化は計100)。合計300。",""],["美術の分野","美術は日本画・油絵(油画)・デザイン。",""],["キャンパス","住所は722-8506。尾道駅からタクシー約15分、新尾道駅からタクシー約10分(公式)。",""],["部活","公式: 文化系17・スポーツ系16・同好会19、合計52。文化系の2つは委員会。",""]],"tuition":[]},"福山市立大学":{"facts":[],"tuition":[["入学料","2027年度: 市内253,800円/市外423,000円(香川は市外)。","第三者",""],["授業料","年535,800円。","第三者",""]]},"安田女子大学":{"facts":[["学部・学科","公式は「8学部18学科4研究科」。2027年度入学の定員は合計1,465(テレメール)。",""],["定員","理工180・文190・教育190・心理150・現代ビジネス220・家政315・薬100・看護120(テレメール)。",""],["アクセス","アストラムライン安東駅から徒歩約4分。中心部から約20分。屋根つきの通学エスカレーターがある(公式)。",""],["部活","公式は「約20の体育系、約50の文化系」と記載。数えると体育系部活14・同好会4、文化系部活35・同好会13。",""]],"tuition":[["初年度の費用","2026年度: 文・教育・心理・現代ビジネス1,249,000円/英語英米・国際観光1,369,000円/理工1,499,000円。","第三者",""],["初年度の費用","家政(生活デザイン)1,289,000円、(管理栄養・造形デザイン)1,389,000円/薬1,989,000円/看護1,739,000円。","第三者",""],["別の費用","英語英米文学科は、留学のホームステイ費用など別に50〜70万円。YASUDAパスポート奨学金あり。","第三者",""]]},"広島修道大学":{"facts":[["学部・学科","公式は現在「7学部13学科」。農学部は2027年4月開設、人間環境学部は2027年度から募集停止。",""],["定員","2027年度入学: 商295・人文295・法195・経済科学230・健康科学160・国際コミュニティ150・農260、合計1,585(テレメール)。",""],["キャンパス","住所は〒731-3195 広島市安佐南区大塚東1-1-1。",""],["部活","体育局40・文化局32・書記局7・学友会委員会10(公式、日付なし、数えた結果)。",""]],"tuition":[["初年度の費用","2026年度予定: 13学科が1,231,000〜1,351,000円。公式の最新の表は未確認。","第三者",""]]},"広島工業大学":{"facts":[["学部・学科","3学部11学科。2027年度入学の定員は工500・情報310・環境290で合計1,100(テレメール)。",""],["改組","公式案内は「2025年度 11学科3つの領域へ改組」と書く。アクセスページには古い学部名が残る。",""],["キャンパス","住所は〒731-5193 広島市佐伯区三宅2-1-1。",""],["部活","体育系クラブ34・同好会愛好会10、文化系サークル24・その他4、学生団体5(公式、数えた結果)。",""]],"tuition":[["初年度の費用","2027年度: 1,640,000円(臨床工学コースは1,740,000円)。","第三者",""],["特待生","入試特待生Iは年100万円(5年間)。","第三者",""],["遠隔地の奨学金","遠隔地学生給付奨学金は年10万円(4年間)。近畿以東・九州沖縄の出身者が対象で、四国は対象外。","第三者",""]]},"福山大学":{"facts":[["学部・学科","公式は「5学部14学科」(経済3・人間文化3・工学4・生命工学3・薬学1)。",""],["定員","2027年度入学: 経済270・人間文化170・工学210・生命工学200・薬学110、合計960(テレメール)。",""],["アクセス","住所は福山市学園町1番地三蔵。松永駅北口から徒歩3分の乗り場に、無料スクールバス(10〜15分)がある。",""],["部活","公式: 体育系22・文化系17。学友会執行部と三蔵祭運営委員会は団体数に含まれない。",""]],"tuition":[["初年度の費用","2027年度予定、入学金20万円込み: 経済・人間文化106.5万円/工132.5万円/生命工137.5万円/薬208.5万円。","第三者",""]]},"福山平成大学":{"facts":[],"tuition":[["初年度の費用","2027年度予定: 経営106.5万円/福祉健康112.5万円/看護166.5万円。","第三者",""]]},"神戸大学":{"facts":[["学部","11学部(公式「11の学部」)。","https://www.kobe-u.ac.jp/ja/academics/outline/general/"],["定員","令和9年度(2027年度)入試: 文100・国際人間科学370・法180・経済270・経営260・理153。","https://www.kobe-u.ac.jp/ja/admissions/undergraduate/quotas/"],["定員","同: 医288・工443・システム情報150・農160・海洋政策科学200。医学科113は文科省の届出で変わることがある。","https://www.kobe-u.ac.jp/ja/admissions/undergraduate/quotas/"],["部活","公式の索引表に、文化総部36・体育会54・応援団2・学生学会7(日付なし、数えた結果)。","https://www.kobe-u.ac.jp/ja/campus-life/general/clubs/official/"],["部活","学生学会は国際問題研究会・法律相談部・アイセック・書道研究会・総合ボランティアセンター・Truss・学生震災救援隊。",""]],"tuition":[["授業料","年535,800円(2026年度入学者用)。2027年度の改定は読んだ資料に記載なし。","第三者",""],["寮","入寮資格は自宅から片道2時間以上(令和5年度4月期の募集で古い)。寮費の金額は読み取れなかった。","公式",""]]},"神戸市外国語大学":{"facts":[["学科・定員","2027年度入試: 英米140・ロシア40・中国50・イスパニア40・国際関係80で昼間350、第2部英米80。",""],["キャンパス","住所は西区学園東町9-1。最寄りは「学園都市駅」で徒歩すぐ。",""],["体育会","公式の一覧は15団体。女子バスケと女子バレーは休部。",""],["文化総部","公式の文化総部は「24のクラブ」。2部サークル連合は「6つ」。",""]],"tuition":[["入学料","2027年度: 学部423,000円(神戸市民は282,000円)。","公式","https://www.kobe-cufs.ac.jp/admissions/2027jisshiyoukou.pdf"],["授業料","年535,800円。","公式","https://www.kobe-cufs.ac.jp/admissions/2027jisshiyoukou.pdf"],["そのほか","伸興会費60,000円、楠ヶ丘会入会金30,000円、生協出資金20,000円(返金あり)、学生自治会費5,000円、保険料3,300円。","公式","https://www.kobe-cufs.ac.jp/admissions/2027jisshiyoukou.pdf"]]},"兵庫県立大学":{"facts":[["学部・キャンパス","6学部。神戸商科=国際商経・社会情報科学、姫路工学=工、播磨理学=理、姫路環境人間=環境人間、明石看護=看護。","https://www.u-hyogo.ac.jp/academics/"],["定員","テレメール: 国際商経300・社会情報科学160・工352・理175・看護105。",""],["環境人間学部","2027年度から4学科体制になると大学が発表。定員は65/50/50/40で合計205。","https://www.u-hyogo.ac.jp/shse/koho/reform/index.html"],["部活","公式一覧は数えて86。神戸商科38・姫路工学37・明石看護8(日付と総数の記載なし)。","https://www.u-hyogo.ac.jp/campuslife/club/"]],"tuition":[["授業料・入学金","授業料535,800円、入学金282,000円。","第三者",""],["授業料の免除","県内に3年以上住む学生(本人と生計維持者)は、入学金と授業料が全額免除。令和8年度から全学年。","公式","https://web.pref.hyogo.lg.jp/kk35/kennritudaigakumushouka.html"],["県外生の入学金","令和8年度入学生から、県外生の入学金が423,000円から282,000円に下がった。","公式","https://web.pref.hyogo.lg.jp/kk35/kennritudaigakumushouka.html"]]},"関西学院大学":{"facts":[["学部・定員","14学部。学部・学科・定員は2027年度入学のテレメールと一致する。",""],["キャンパス","西宮上ケ原=神・文・社会・法・経済・商・人間福祉・国際。西宮聖和=教育。","https://www.kwansei.ac.jp/access/"],["キャンパス","神戸三田=総合政策・理・工・生命環境・建築。","https://www.kwansei.ac.jp/access/"],["部活","公式は「160以上の課外活動団体」。体育会は本文で「42部・約2,500名」、文化総部は「36部約1,600名」。","https://www.kwansei.ac.jp/campuslife/club/"],["部活","大学登録団体は上ケ原41・神戸三田17。西宮聖和キャンパスにも5団体ある。",""]],"tuition":[["初年度(文系)","2026年度入学生・入学金200,000円込み: 神・文・社会・法・経済・商 約1,179,000〜1,182,000円。","公式","https://www.kwansei.ac.jp/admissions/assets/2027_guidebook_common.pdf"],["初年度(学部別)","文学部 総合心理科学1,361,000円/人間福祉1,396,000円/国際1,488,500円/教育1,492,700円/総合政策1,522,000円。","公式","https://www.kwansei.ac.jp/admissions/assets/2027_guidebook_common.pdf"],["初年度(理系)","工・生命環境・建築・理(数理除く)1,751,000円。理学部 数理科学科1,711,000円。","公式","https://www.kwansei.ac.jp/admissions/assets/2027_guidebook_common.pdf"],["2年目以降","年額は文系1,155,000円、理系1,727,000円など。","公式","https://www.kwansei.ac.jp/admissions/assets/2027_guidebook_common.pdf"],["奨学金","2027年度入学生の奨学金は「未定」。入学金半額(系列高校推薦入学など)の制度がある。","公式","https://www.kwansei.ac.jp/admissions/assets/2027_guidebook_common.pdf"]]},"甲南大学":{"facts":[["学部・学科","8学部1学環。理工学部は2026年4月に3学科を開設し、物理学科・機能分子化学科は募集停止(公式)。",""],["定員","文: 日本語日本文70・英語英米90・社会90・人間科学95・歴史文化60。経済335・法330・経営335・知能情報120。",""],["定員","理工: 環境・エネルギー工40・宇宙理学・量子物理工45・物質化学45・生物45。マネジメント創造170・グローバル教養学環25。",""],["キャンパス","岡本658-8501、西宮663-8204、ポートアイランド650-0047。",""],["部活","公式のしおり(2026年5月)の区分は「課外活動団体(体育会・文化会)」と「任意団体」。団体数は未確認。",""]],"tuition":[["初年度の費用","2026年度: 文・経済・法・経営1,186,000円/マネジメント創造・グローバル教養1,222,000円。ほかに諸費を代理徴収。","第三者","https://manabi.benesse.ne.jp/daigaku/school/3696/gakuhi/"],["初年度の費用","理工・知能情報1,571,000円/フロンティアサイエンス1,746,000円。","第三者","https://manabi.benesse.ne.jp/daigaku/school/3696/gakuhi/"],["奨学金","2027年度予定: 甲南の星奨学金は文系 年30万円・理系 年42万円(採用候補者100名)。","第三者","https://manabi.benesse.ne.jp/daigaku/school/3696/gakuhi/"],["奨学金","立野純三奨学金(公募制推薦・中国四国出身者)は50万円(入学年度のみ、4名)。","第三者","https://manabi.benesse.ne.jp/daigaku/school/3696/gakuhi/"]]},"武庫川女子大学":{"facts":[["名称変更","2027年4月に全13学部21学科を共学化し「武庫川大学」へ名称変更予定(公式)。附属中・高は女子校のまま。",""],["定員","2027年度入学: 文430・教育240・心理・社会福祉220・健康・スポーツ科学280・生活環境195・社会情報180(テレメール)。",""],["定員","食物栄養科学280・建築85・音楽50・薬165・環境共生80・看護80・経営200。13学部合計2,485(足し算)。",""],["キャンパス","中央663-8558、浜甲子園663-8179、上甲子園663-8121。西宮北口キャンパスは学部がない施設。",""],["部活","公式: 運動部系32・文化系26・委員会6。コンディショニング研究部は2026年11月に「MUKORISE」へ改称。",""]],"tuition":[["初年度の費用","2027年度、入学金200,000円込み: 文1,343,700円/経営1,247,700円/社会情報1,418,700円/教育・心理社会福祉1,477,700円。","第三者",""],["初年度の費用","健康・スポーツ科学1,503,700円/生活環境1,499,700円/食物栄養1,552,700〜1,560,700円/環境共生1,690,700円。","第三者",""],["初年度の費用","建築1,760,700円/音楽1,688,700〜1,818,700円/薬1,767,700〜2,137,700円/看護1,943,700円。","第三者",""]]},"神戸学院大学":{"facts":[["学部・定員","10学部13学科。2027年度入学の定員は合計2,560(足し算)。法450・経済340・経営340・人文300など。",""],["キャンパス","ポートアイランド(KPC1 650-8586、KPC2 650-0045)と有瀬651-2180。",""],["部活","体育会34団体・文化会25団体(2026年4月1日現在、公式の表記)。",""],["部活","自治会等7・独立団体4もある。独立団体は学生放送局・吹奏楽部・新聞会(休会中)・チアリーダー部。",""]],"tuition":[["初年度の費用","2027年度入学者: 法・経済・経営(経営会計)1,264,300円/人文1,296,300円/心理1,363,300円/現代社会1,330,300円。","第三者",""],["初年度の費用","総合リハ(PT/OT)2,016,300円/栄養1,583,300〜1,783,300円/薬2,147,700円。","第三者",""],["2年次以降","年額は法1,055,000円、薬1,912,000円など。","第三者",""]]},"神戸女学院大学":{"facts":[["学部・学科","6学部9学科。国際学部は英語学科とグローバル・スタディーズ学科(ともに2024年4月開設)。心理学部も2024年4月開設。",""],["学部・学科","生命環境学部は2025年4月開設。人間科学部は心理・行動科学科などで、環境・バイオサイエンス学科の所属は公式内で断定できない。",""],["キャンパス","住所は西宮市岡田山4-1。阪急今津線 門戸厄神駅から徒歩7〜10分。",""],["部活","公式の本文は「28の文化部会と12の体育部会」。一覧の実数は文化部会22・体育部会10(計32)。",""]],"tuition":[]},"甲南女子大学":{"facts":[["学部・学科","公式トップは「7学部9学科」(ページの説明文だけ「7学部10学科」と書かれ、ゆれている)。",""],["2027年4月","文学部「日本語日本文化学科」は「日本文化学科」に。国際学部「国際学科」を開設し、入学定員は190。",""],["キャンパス","住所は神戸市東灘区森北町6-2-23。JR甲南山手駅から徒歩は上り約15分・下り約10分(坂・階段あり)。",""],["スクールバス","無料スクールバスは本山エリア(JR摂津本山・阪急岡本)と阪神芦屋エリア(2026年4月運行開始)から。",""],["部活","公式の一覧は運動部18・文化部21・自治会2。別の公式ページは運動部17・文化部19で、どちらが新しいか不明。",""]],"tuition":[]},"関西国際大学":{"facts":[],"tuition":[["初年度の費用","2026年度: グローバル・心理・教育・経営1,367,000円/情報(2026年開設)1,519,000円/保健医療1,797,000円。","第三者",""]]},"兵庫医科大学":{"facts":[["学部","医学部・薬学部(医療薬学科)・看護学部・リハビリテーション学部(理学療法・作業療法)。",""],["入試","2027年度の前期A日程の募集は、医療薬学25・看護24・理学療法7・作業療法5。年間総数ではない。",""],["キャンパス","医学部は西宮(武庫川町1-1)。薬・看護・リハビリは神戸(中央区港島1丁目3番地6)。梅田キャンパスもある。",""],["アクセス","神戸キャンパスは、ポートライナーのみなとじま駅から徒歩約10分(バスは約12分)。三宮から約15分。",""],["部活","公式: 西宮29団体・神戸15団体(クラブ8+サークル7)、合計44団体。",""]],"tuition":[]},"神戸薬科大学":{"facts":[["学部","薬学部(6年制)。住所は658-8558 東灘区本山北町4-19-1。",""],["アクセス","JR摂津本山・阪急岡本から徒歩約15分。JR甲南山手から徒歩約13分。阪神深江から徒歩約20分(公式)。",""],["部活","公式: 運動部14・文化部6・同好会2・自治会執行部1・ききょう祭実行委員会1、計24(数えた結果)。",""]],"tuition":[]},"大阪大学":{"facts":[["学部","11学部(R8.4.1時点)。外国語学部は日本語を含む25言語。","https://www.sfs.osaka-u.ac.jp/major/"],["定員","2026年度: 文165・人間科学137・外国語580・法170・国際公共政策80・経済220・歯53・薬80(テレメール)。","https://telemail.jp/shingaku/university/10003443/faculty"],["定員","理は数学47・物理76・化学77・生物55。医学科98、保健学科160(看護80・放射線40・検査40)(テレメール)。","https://telemail.jp/shingaku/university/10003443/faculty"],["部活","公式一覧(令和8年6月10日現在): 体育系59団体・文化系72団体。","https://www.osaka-u.ac.jp/ja/campus/circle-club/kounin"],["部活","医学部の体育会は15団体。","https://www.med.osaka-u.ac.jp/education/students/faculty/groups"]],"tuition":[]},"大阪公立大学":{"facts":[["学部","1学域と11学部。文は森之宮、法・経済・商は杉本、農・現代システムは中百舌鳥。","https://www.omu.ac.jp/academic/undergraduate"],["キャンパス","工は中百舌鳥・杉本にあり、2024〜2028年度に中百舌鳥へ順次移転。獣医はりんくう、医学科・看護は阿倍野。","https://www.omu.ac.jp/academic/undergraduate"],["定員","2027年度入学: 現代システム260・法180・経済295・理299・工741・農150・獣医40・看護160(テレメール)。","https://telemail.jp/shingaku/university/10011502/faculty"],["定員","医140(90+25+25)・生活科学153。文160・商270は学科別の数字なし(テレメール)。","https://telemail.jp/shingaku/university/10011502/faculty"],["部活","学生自治会の表(2025年度春の承認結果)で、公認191団体(体育会所属65など)+登録団体48。","https://union.omu-zichikai.jp/wp-content/uploads/2025/11/9353c0f317ea87eff242f1399af6b833.pdf"]],"tuition":[]},"関西大学":{"facts":[["学部・定員","14学部、入学定員の合計は6,942(2027年度入学、テレメールのみ。公式の表は閲覧できず未確認)。",""],["新設","ビジネスデータサイエンス学部は2025年4月開設(定員350)。グリーンエレクトロニクス工学科は2026年4月開設(定員62)。",""]],"tuition":[["初年度の費用","2026年度入学者、入学金260,000円込み: 法・文・経済・商・社会1,277,000円/政策創造1,297,000円/外国語1,603,000円。","第三者","https://manabi.benesse.ne.jp/daigaku/school/3644/gakuhi/"],["初年度の費用","人間健康1,317,000円/総合情報・社会安全・ビジネスデータサイエンス1,649,000円/システム理工・環境都市工・化学生命工1,840,000円。","第三者","https://manabi.benesse.ne.jp/daigaku/school/3644/gakuhi/"],["注意","授業料と施設費の内訳は読み取れず、公式の学費表との照合もしていない。","第三者","https://manabi.benesse.ne.jp/daigaku/school/3644/gakuhi/"]]},"近畿大学":{"facts":[["学部","16学部50学科と短大(公式)。看護学部は2026年4月開設、おおさかメディカルキャンパス、定員110。","https://kindai.jp/academics/"],["学科名の変更","2027年4月に5件: デザイン学科・農学科・「食品・生命科学科」・情報学科・「建築・人間工学科」(公式の注記)。","https://kindai.jp/academics/"],["部活","体育会は一覧49件(体育会本部を含む)。文化会は文化会総務+27団体。吹奏楽部は「独立団体」。",""]],"tuition":[["初年度(文系)","2026年度入学生: 法・経済・経営・総合社会・文芸(一部)1,359,500円/国際904,500円(留学中は留学先の費用が別)。","公式","https://www.kindai.ac.jp/files/campus-life/tuition-scholarships/tuition/gakuhi_r8.pdf"],["初年度(理系)","理工・建築・情報・農・生物理工・文芸(芸術)1,716,500円/工1,652,500円/産業理工1,518,500円(経営ビジネスは1,143,500円)。","公式","https://www.kindai.ac.jp/files/campus-life/tuition-scholarships/tuition/gakuhi_r8.pdf"],["初年度(薬・医)","薬(創薬)1,716,500円/薬(6年制)2,306,500円/医6,804,500円。","公式","https://www.kindai.ac.jp/files/campus-life/tuition-scholarships/tuition/gakuhi_r8.pdf"],["入学金","250,000円(医学部は1,000,000円)。奨学金・寮・下宿は、読んだ資料に書かれていない。","公式","https://www.kindai.ac.jp/files/campus-life/tuition-scholarships/tuition/gakuhi_r8.pdf"]]},"関西外国語大学":{"facts":[["定員","2027年度入学: 国際共生80(予定)・英語キャリア170・外国語1,380・英語国際700、合計2,330で8学科(テレメール)。",""],["キャンパス","中宮573-1001、御殿山573-1008、片鉾573-1156(いずれも枚方市)。",""]],"tuition":[["初年度の費用","2026年度実績: 1,420,300円(入学金100,000円含む)。学部別の記載なし。","第三者",""],["奨学金","グローバル人材育成特待生奨学金(授業料全額免除)がある。","第三者",""]]},"追手門学院大学":{"facts":[["学部・キャンパス","9学部。茨木総持寺と茨木安威の2キャンパス。心理・理工は2年次以上が安威。",""],["定員","2026年度入学: 文220・国際150・心理220・社会350・法230・経済400・経営443・地域創造230・理工200(テレメール)。",""],["学部","心理学部の4コースは社会・犯罪心理学/認知・脳神経科学/発達・教育心理学/臨床心理学(公式)。",""],["部活","公式は「本学には46の公認クラブ」。トップアスリート8・アスリート19・文化18・応援団3。",""]],"tuition":[["初年度の費用","2026年度: 理工1,572,000円/文系学部1,257,000〜1,297,000円。","第三者",""],["別の費用","国際学部グローバルスタディーズ専攻は、語学実習費120万円が別にかかる。","第三者",""],["奨学金","桜みらい奨学金(授業料相当額、85万円〜)がある。","第三者",""]]},"大阪経済大学":{"facts":[["定員","2027年度入学(テレメールのみ): 経済680・経営第1部430・ビジネス法200・情報社会300・人間科学200・国際共創120。",""],["注意","経営学部の第2部(夜間)の定員は50だが、公式ページが見つからず、いま募集中かは未確認。",""],["部活","公式: 体育会35・芸術会7・学術会8・独立総部4・総部会2。",""]],"tuition":[["初年度の費用","2026年度: 第1部1,113,000〜1,128,000円/国際共創1,213,000円/第2部経営613,000円。","第三者",""]]},"大和大学":{"facts":[["定員","2027年度入学(テレメール): 情報250・理工295・政治経済295・社会260・教育190・保健医療220、合計1,510。",""],["新設","公式は、情報学部の5コースを2027年開設と記載。",""],["キャンパス","公式では吹田キャンパス(吹田市片山町2-5-1)のみ。JR大阪駅から9分、JR吹田駅からすぐ。",""],["部活","公式: クラブ16・サークル21。",""]],"tuition":[]},"大阪工業大学":{"facts":[["学部・学科","4学部17学科(工8・ロボティクス&デザイン工3・情報科学5・知的財産1)。",""],["注意","公式の学部ページに、情報科学部ネットワークデザイン学科(4月募集停止)の表示がある。",""],["定員","2026年度入学の情報: 工900・ロボ&デザイン280・情報科学460・知財140、合計1,780(テレメール)。",""],["キャンパス","大宮535-8585、梅田530-8568、枚方573-0196。",""],["部活","体育会系39・文化会系48(本部を含む)。ほかにサークル34(大宮18・梅田5・枚方11)(公式、2026.05.15)。",""]],"tuition":[]},"大阪樟蔭女子大学":{"facts":[],"tuition":[["初年度の費用","2027年度予定: 学芸1,497,010〜1,547,010円/児童教育1,497,010円/健康栄養1,517,010〜1,547,010円。","第三者",""]]},"大阪体育大学":{"facts":[["定員","公式の学則(2026年9月印刷): スポーツ科学科520、教育学科125、2学科合計645。",""],["教育学部","「50名」は、保育士資格を取れる人数の上限(学則第28条)。幼児教育コースの定員ではない。",""],["アクセス","住所は熊取町朝代台1-1。熊取駅から南海ウイングバスで約15分(公式)。",""],["クラブ","公式は6区分・46団体(球技22・武道・格闘技7・その他7など)。「強化」表示は24団体。",""]],"tuition":[]},"摂南大学":{"facts":[["学部・定員","9学部17学科。2027年度入学の定員は合計2,585(足し算)。理工585・農340・法280・経済280・経営280など。",""],["学科の改称","理工学部の電気電子情報工学科は、2026年4月に改称(公式・テレメール)。",""],["キャンパス","寝屋川572-8508、枚方573-0101。",""],["部活","体育会は寝屋川32・枚方8、文化会は寝屋川20・枚方5(本部を含む、公式、数えた結果)。",""]],"tuition":[["入学金","2026年度入学は250,000円。2027年度から200,000円に引き下げ。","公式","https://www.setsunan.ac.jp/upload/app_require/content/2027system_fee.pdf"],["1年次(法学部の例)","授業料900,000円+教育充実費50,000円+入学金250,000円=1,200,000円(こちらの計算)。2回払い。","公式","https://www.setsunan.ac.jp/upload/app_require/content/ippan/2026system_fee.pdf"],["2年次以降(年額)","法1,050,000円/国際1,130,000円/経済・経営1,070,000円/現代社会1,095,000円/理工1,490,000円。","公式","https://www.setsunan.ac.jp/upload/app_require/content/ippan/2026system_fee.pdf"],["2年次以降(年額)","薬2,000,000円/看護1,750,000円/農1,500,000円(食品栄養1,530,000円、食農ビジネス1,200,000円)。","公式","https://www.setsunan.ac.jp/upload/app_require/content/ippan/2026system_fee.pdf"],["そのほか","委託徴収金は1年次13,700円、2年次以降13,200円。消費税はかからない。","公式","https://www.setsunan.ac.jp/upload/app_require/content/ippan/2026system_fee.pdf"]]},"桃山学院大学":{"facts":[["学部・定員","8学部9学科。2027年度入学の定員は合計1,960。経済340・社会340・人間教育270・経営280など(テレメール)。",""],["学部の設置","ビジネスデザイン学部は2021年設置。2024年4月開設は同学部の情報テクノロジーコース。",""],["注意","社会福祉学科への名称変更(2027年4月)は「予定」「構想中」の表記で、確定とは言えない。",""],["キャンパス","和泉594-1198 まなび野1-1、あべの545-0011 昭和町3-1-57。",""],["部活","文化会22(本部を含む)。2026年11月に「文化サークル連合」から「文化会」へ改称。体育会は「およそ40のクラブ」。",""]],"tuition":[]},"大阪芸術大学":{"facts":[["学科","芸術学部15学科(公式学科ページ)。住所は585-8555 河南町東山469。",""],["定員","2027年度入学: 美術70・デザイン190・工芸30・写真50・建築50・映像80・キャラクター造形160・文芸60(テレメール)。",""],["定員","放送140・芸術計画45・舞台芸術170・音楽55・演奏65・アートサイエンス50・初等芸術教育30、合計1,245(足し算)。",""],["部活","体育会12・文化倶楽部連合27(在校生サイト、数えた結果)。",""]],"tuition":[]},"大阪医科薬科大学":{"facts":[["学部","医学部医学科(6年)・薬学部薬学科(6年)・看護学部看護学科(4年)。2021年に統合(公式)。",""],["看護学部","看護師は全員が目指す。保健師(40名程度)と助産師(6名程度)は選択。",""],["キャンパス","本部は医学部・看護学部、阿武山は薬学部。本部は、JR高槻駅南口から徒歩8分。",""],["部活","本部・本部北は運動部22・文化部17。阿武山は25団体(体育局17・文化局8)。",""]],"tuition":[]},"森ノ宮医療大学":{"facts":[["学部・学科","3学部8学科。2024年4月に言語聴覚学科を開設。鍼灸学科のアスレティックトレーナーコースは2025年4月開設。",""],["アクセス","住所は559-8611 住之江区南港北1-26-16。コスモスクエア駅2番出口から徒歩約1分。",""],["部活","公式「全19団体」: 強化指定1・体育系11・文化系4・区分なし3(学生会・大学祭実行委員会・男子サッカー部)。",""]],"tuition":[]},"吉備国際大学":{"facts":[["学部・学科","6学部9学科。人間科学科は心理・理学療法・作業療法の3専攻。",""],["学科の改組","公式の学科一覧は「2027年4月、外国語学部外国学科から社会科学部外国学科へ改組」と読める。トップは旧表記のまま。",""],["キャンパス","高梁716-8508(社会科学・看護・人間科学・アニメーション)、南あわじ志知656-0484(農学)、岡山700-0931(外国学科)。",""],["部活","公式: 高梁は体育18・文化9、志知は体育6・文化12、岡山は体育2・文化4、合計51。","https://kiui.jp/campus/club/"]],"tuition":[["学費","2026年度、入学金30万円が別: 社会科学103〜111万円/看護135万円/アニメーション103万円/農115万円。","第三者",""],["学費","外国語103万円/人間科学115.3万円。","第三者",""],["特待生","入試特待生S(授業料全額免除)〜Cがある。","第三者",""]]}};
+  /* 推薦入試(学校推薦型・総合型)。各大学の公式ページ等で確認(確認日 2026-12-04)。y=年度, st=確認状況, s=まとめ, e=[種類,対象,条件,専願/併願,日程,公式/第三者,URL] */
+  var SUI = {"岡山大学":{"y":"2027年度入学","st":"確認済み","s":"学校推薦型選抜(Ⅰ共通テストなし/Ⅱ共通テストあり)と総合型選抜があり、いずれも合格したら必ず入学する前提。指定校制の記載は確認できなかった。","e":[["学校推薦型選抜(公募制)","教育・経済・理(生物)・工・農・歯学部(学部ごとにⅠ/Ⅱの別あり)","高校卒業(見込)、学習成績の状況4.3以上(学部により基準が異なる)、校長推薦。経済・工は学校ごとの人数上限あり。経済・農・教育の一部は英語検定スコア等が必要","専願","Ⅰ:出願2026/11/4-10、試験12/5。Ⅱ(教育・歯):同出願、試験2027/1/30-31。Ⅱ(経済):出願2027/1/18-22、試験1/30","公式","https://www.okayama-u.ac.jp/user/st/nyushika/2027/pdf/kansuruyoko/2027-037_suisen.pdf"],["総合型選抜","文・教育(養護教諭養成)・法・理(4学科)・医(保健学科)・薬学部","評定の基準は記載なし。共通テストの指定教科受験が必要。英語外部検定は任意。合格したら必ず入学すること","専願","出願2026/11/4-10、試験12/5(教育は2027/1/31ほか)、発表2027/2/10","公式","https://www.okayama-u.ac.jp/user/st/nyushika/2027/pdf/kansuruyoko/2027-033_sougou.pdf"]]},"岡山県立大学":{"y":"2027年度入学","st":"一部のみ","s":"大学公式の募集要項PDFは取得エラーで読めず、進学情報サイト掲載分のみ。学校推薦型(全学科単願・現役のみ・1校あたり人数制限あり)と総合型(単願)がある。","e":[["その他","学校推薦型選抜: 情報工学部3学科、保健福祉学部(栄養・看護・現代福祉・子ども)、デザイン学部3学科","評定は学科により3.6〜4.3(看護・福祉・子ども4.0、栄養4.3)。志望理由書など。多くの学科で1校2〜3名の人数制限。公募か指定校かの明記なし","専願","出願2026/11/1-6、試験11/28-29、発表12/11","第三者","https://manabi.benesse.ne.jp/daigaku/school/2245/nyushi/hoshiki/gakkou-suisen/"],["総合型選抜","保健福祉学部 現代福祉学科、デザイン学部(工芸工業デザイン・ビジュアルデザイン・建築)","志望理由書が必須。現代福祉は共通テスト指定科目の受験も必須(専門・総合学科の卒業見込者を除く)。デザインは受験が望ましい","専願","出願2026/9/1-7、試験10/3-4","第三者","https://manabi.benesse.ne.jp/daigaku/school/2245/nyushi/hoshiki/sougou/"]]},"ノートルダム清心女子大学":{"y":"2027年度入学","st":"確認済み","s":"学校推薦型は公募(併願、小論文型・基礎学力型)と指定校・姉妹校(専願)、総合型は専願・併願の各型がある。詳細条件は入学者選抜要項で確認が必要。","e":[["学校推薦型選抜(公募制)","文・人間生活・国際文化・情報デザイン学部(募集は学科により異なる)","高校長推薦が必要。小論文型(面接なし)と基礎学力型(面接なし)。評定基準の記載なし","併願可","出願2026/11/1-16、試験11/21または22、発表12/4","公式","https://www.ndsu.ac.jp/admission/exam/exam_about.html"],["学校推薦型選抜(指定校制)","同上(指定校・姉妹校・カトリック校)","指定された高校のみ。校長推薦と学校ごとの基準を満たすこと","専願","出願2026/11/1-16、試験11/21または22、発表12/4","公式","https://www.ndsu.ac.jp/admission/exam/exam_about.html"],["総合型選抜","文・人間生活・国際文化・情報デザイン学部","専願は小論文型・基礎学力型・プレゼン型。評定基準の記載なし","専願","出願2026/9/4-30、試験10/10または11、発表11/2","公式","https://www.ndsu.ac.jp/admission/exam/exam_about.html"],["総合型選抜","併願型は全学部。面接型は国際文化学科・情報デザイン学科のみ","基礎学力型(併願)。姉妹校・カトリック校向け面接型もあり","併願可","基礎学力型は専願と同日程。面接型Ⅰ期:出願2027/1/26-2/10、試験2/17。Ⅱ期:出願2/13-3/10、試験3/16","公式","https://www.ndsu.ac.jp/admission/exam/exam_about.html"]]},"就実大学":{"y":"2027年度入学","st":"一部のみ","s":"学校推薦選抜(基礎学力型・小論文型、併願可)と総合型選抜(専願の自己アピール型等、併願の基礎学力型)がある。公募か指定校かの区別と出願期間の一部は記載なし。","e":[["その他","学校推薦選抜: 基礎学力型は人文科学・教育・心理・経営・薬学部、小論文型は人文科学・経営・薬学部","高校からの推薦が必要。評定基準・公募/指定校の別は記載なし","併願可","試験:基礎学力型2026/11/19、小論文型11/20。出願は11/2開始(終了日の記載なし)","公式","https://www.shujitsu.ac.jp/admissions_site/examination_system/"],["総合型選抜","自己アピール型:人文科学・教育・心理。資格・検定型:経営。基礎学力型:人文科学・教育・心理・経営・薬学部","自己アピール型・資格検定型はオープンキャンパス登録と自己推薦書が必要。基礎学力型は志望理由書が必要","専願・併願あり","自己アピール・資格検定型(専願):1次9/19、2次10/17。基礎学力型(併願可):10/17。出願期間の記載なし","公式","https://www.shujitsu.ac.jp/admissions_site/common/files/2027_schedule.pdf"]]},"岡山理科大学":{"y":"2027年度入学","st":"一部のみ","s":"公式ページでは特別推薦(専願)・推薦B日程(併願)・総合型選抜の存在のみ確認。日程等は画像・要項で読めず、日程・条件は進学情報サイト掲載分。指定校の有無は不明。","e":[["その他","推薦A/B日程・特別推薦・専門学科等推薦(詳細確認は理学部のみ。他学部は未確認)","推薦A・B日程は出願条件なし。特別推薦は評定3.4以上(普通科)/3.7以上(専門・総合学科)、専願。公募/指定校の別は記載なし","専願・併願あり","推薦A:出願2026/10/30-11/9、試験11/18-19。特別推薦:出願10/27-11/4、試験11/14。推薦B:出願11/26-12/10、試験12/19","第三者","https://manabi.benesse.ne.jp/daigaku/school/3777/nyushi/hoshiki/gakkou-suisen/"],["総合型選抜","理・工・情報理工・生命科学部(詳細掲載分)。他学部は項目のみ","オープンキャンパス利用方式、外部検定利用型、課外活動・スポーツ自己推薦型、総合評価型。評定基準の記載なし","専願","総合評価方式:出願2026/9/1-15、試験10/10、発表11/2。オープンキャンパス方式:出願7/31まで、試験8/29","第三者","https://manabi.benesse.ne.jp/daigaku/school/3777/nyushi/hoshiki/sougou/"]]},"岡山商科大学":{"y":"2027年度入学","st":"確認済み","s":"一般公募制推薦(併願)、指定校推薦(専願)、総合型選抜(第1回は専願、第2回は専願・併願選択)がある。公募ページに年度表記は『2026年度』とあるが、日程は2026年秋。","e":[["学校推薦型選抜(公募制)","法・経済・経営学部(対象学部の個別記載は未確認)","出願資格は別ページ記載で未確認。評定は100点満点換算で評価と記載","併願可","前期AB:出願2026/11/2-6、試験11/14(A)・15(B)。後期:出願11/20-12/1、試験12/12","公式","https://www.osu.ac.jp/news/7444/"],["学校推薦型選抜(指定校制)","法・経済・経営学部(特待生制度の表に記載)","大学が定める指定校であること。面接・口頭試問。学習成績に応じた授業料減免あり","専願","前期:出願2026/11/2-6、試験11/21。後期:出願2027/2/1-12、試験2/18","公式","https://www.osu.ac.jp/admissions/entrance-exam/exam/school-nomination/"],["総合型選抜","学部別の記載は未確認(経営学部商学科のコース記載あり)","高校卒業(見込)等。評定基準の記載なし","専願・併願あり","第1回(専願):出願2026/9/24-10/7、試験10/17。第2回:出願2027/1/4-2/1、試験2/12","公式","https://www.osu.ac.jp/admissions/entrance-exam/exam/comprehensive-selection/"],["その他","専門能力推薦入試A・B(部活動スポーツ推薦型を含む)","名称のみ確認。条件は未確認","不明","","公式","https://www.osu.ac.jp/admissions/entrance-exam/exam/"]]},"川崎医療福祉大学":{"y":"2027年度入学","st":"確認済み","s":"総合型選抜(公募含む)・学校推薦型選抜前期(公募と指定校)は専願、後期A・B日程は併願可。公募制・指定校の両方がある。","e":[["学校推薦型選抜(公募制)","医療福祉大学の全学科(医療福祉・保健看護・リハビリテーション・医療技術・医療福祉マネジメント各学部)","在学校長の推薦と学園が定める出願資格。評定平均の基準は掲載なし。既卒者も学校長推薦があれば可。","専願","前期: 出願2026/11/2~11/6、試験11/14。後期A・B日程(併願可): 出願2026/11/20~12/3、試験12/13・12/14","公式","https://w.kawasaki-m.ac.jp/exam/dept_recommend01/"],["学校推薦型選抜(指定校制)","学校推薦型選抜前期の枠内で実施(学科の詳細は読めず)","対象高校には6月中旬頃に文書で通知されるとの記載。","専願","前期と同じ: 出願2026/11/2~11/6、試験11/14","公式","https://w.kawasaki-m.ac.jp/exam/dept_schedule/"],["総合型選抜","公募・有資格・探究学習利用型・大学体験型の各区分(全学科と読めるが、区分別の対象学科は未確認)","大学体験型は出願資格証明書が必要(2026年度に高3以上が対象)。評定基準は掲載なし。","専願","出願2026/9/1~9/16、試験10/3、合格発表11/2","公式","https://w.kawasaki-m.ac.jp/exam/dept_schedule/"],["学校推薦型選抜(公募制)","医療福祉大学の全学科","在学校長の推薦と学園が定める出願資格。併願数の制限なし。公募・指定校の区分はない。","併願可","後期A日程: 出願2026/11/20~12/3、試験12/13。B日程: 試験12/14(出願期間は読めず)","公式","https://w.kawasaki-m.ac.jp/exam/dept_recommend04/"]]},"倉敷芸術科学大学":{"y":"2027年度入学","st":"確認済み","s":"指定校選抜(専願)、推薦A・B方式、推薦K方式(広域型)、総合型選抜(専願)を実施。評定の最低基準は掲載なし。","e":[["学校推薦型選抜(指定校制)","芸術学部芸術学科、生命科学部(環境生命科学・生命医科学・動物生命科学・健康科学)","指定校限定。","専願","出願2026/11/2~11/10、試験11/21","公式","https://www.kusa.ac.jp/exam/exam-schedule/"],["その他","推薦A・B方式: 芸術学部芸術学科、生命科学部4学科","学校長の推薦が必要。評定平均は点数化(×10)されるが最低基準の記載なし。公募か指定校かの明記なし。","不明","A方式: 出願2026/11/10~11/19、試験11/28","公式","https://www.kusa.ac.jp/exam/pdf/04.pdf"],["学校推薦型選抜(公募制)","推薦K方式(広域型): 芸術学部芸術学科、生命科学部4学科","学校長推薦が必要。評定の最低基準は記載なし。岡山理科大学を第2志望にできる。","不明","出願2026/11/26~12/10、試験12/19","公式","https://www.kusa.ac.jp/exam/pdf/05.pdf"],["総合型選抜","芸術学科、環境生命科学科、生命医科学科、動物生命科学科、健康科学科","明確な目的意識と強い入学意欲。評定基準の記載なし。事前面談型は出願許可が必要。","専願","事前面談型Ⅰ期: 出願2026/10/5~10/15(適性確認8/28)。ほかⅡ~Ⅳ期、面接型(2027/3/19)、言語活動型あり","公式","https://www.kusa.ac.jp/exam/pdf/01.pdf"]]},"環太平洋大学":{"y":"2027年度入学","st":"一部のみ","s":"学校推薦入試(前期・後期、専願・併願あり)とIPU-AO入試(専願)を実施。指定校は見出しに出るのみで詳細未確認。評定・学部別の条件は読めず。","e":[["その他","学部別の対象は未確認(全学部名の掲載のみ)","評定等の条件は掲載ページで確認できず。公募か指定校かの明記なし。","専願・併願あり","前期: 2026/11/1出願開始、試験11/24。後期: 出願12/1~12/15、試験12/22","公式","https://ipu-japan.ac.jp/dp/2027/application_requirements_Ver2/pageindices/index4.html"],["総合型選抜","IPU-AO入試(全6タイプ)。対象学部の詳細は未確認","条件は読めず。IPUパスポートで検定料免除の制度あり。","専願","Ⅰ期: 試験9/26。Ⅱ期: 試験10/24。Ⅲ期: 出願2026/12/1~12/15、試験12/22","公式","https://ipu-japan.ac.jp/dp/2027/application_requirements_Ver2/pageindices/index4.html"],["学校推薦型選抜(指定校制)","","入試情報の見出しに指定校の記載があるのみで、詳細は読めず。","不明","","公式","https://ipu-japan.ac.jp/exam-news/"]]},"吉備国際大学":{"y":"2027年度入学","st":"一部のみ","s":"2027年度の日程は読めた(指定校・特別推薦・推薦総合選抜・AO総合選抜)。専願/併願、対象学部、評定条件は未確認。","e":[["学校推薦型選抜(指定校制)","未確認","","不明","前期: 願書2026/11/1~11/7、入試11/14。後期: 願書11/24~12/5、入試12/13","公式","https://kiui.jp/nyushi/gakubu/youkou/"],["その他","推薦総合選抜(A日程・B日程)。対象学部は未確認","公募か指定校かの明記なし。","不明","A日程: 願書2026/11/1~11/7、入試11/14・11/15。B日程: 願書11/20~12/5、入試12/12","公式","https://kiui.jp/nyushi/gakubu/youkou/"],["総合型選抜","AO総合選抜(Ⅰ~Ⅲ期、随時AO)。対象学部は未確認","エントリーと面接が必要。評定基準の記載なし。","不明","Ⅰ期: 願書2026/10/9~10/24。Ⅱ期: 願書11/27~12/11。Ⅲ期: 願書2027/1/5~3/17","公式","https://kiui.jp/nyushi/gakubu/youkou/"],["その他","特別推薦Ⅰ(スポーツ推薦・自己推薦)、特別推薦Ⅱ(スポーツ推薦)","","不明","Ⅰ期: 願書2026/11/1~11/7、入試11/15。Ⅱ期: 入試12/13","公式","https://kiui.jp/nyushi/gakubu/youkou/"]]},"徳島大学":{"y":"2027年度入学","st":"確認済み","s":"総合型選抜と学校推薦型選抜(Ⅰ:共通テストなし、Ⅱ:共通テストあり)を実施。県外出身者も出願できる枠があるが、一部に県内限定枠あり。国公立は1大学1学部のみ出願可。","e":[["学校推薦型選抜(公募制)","推薦Ⅰ: 総合科学部、医学部医科栄養学科、理工学部、生物資源産業学部","評定3.8~4.5以上(学部・型により異なる)。1校あたりの推薦人数に上限あり。生物資源産業学部の地域定着枠は徳島県内の学校出身者等に限定、全国枠・一般枠あり。","専願","出願登録2026/11/2~11/9、試験11/19~11/28(学部別)","公式","https://www.tokushima-u.ac.jp/fs/5/1/2/6/0/5/_/R9bosyu_sui1.pdf"],["学校推薦型選抜(公募制)","推薦Ⅱ(共通テストを課す): 総合科学部、医学部、歯学部、薬学部、理工学部、生物資源産業学部(学科・コースにより実施有無が異なる)","推薦要件の詳細は未読(要項で確認が必要)。薬学部に地方貢献枠、医学科に地域枠あり。","専願","事前相談期限2027/1/5。出願期間・試験日は読めず(共通テスト後の実施)","公式","https://www.tokushima-u.ac.jp/fs/5/1/0/6/8/4/_/R9senbatsuyoukou2.pdf"],["総合型選抜","総合科学部、医学部、歯学部、薬学部、理工学部、生物資源産業学部(学科・コースにより異なる)","共通テストを課さない型と課す型がある。詳細な出願条件は未読。","不明","事前相談期限: 共通テストを課す型は2026/10/9、課さない型は2027/1/5。出願期間・試験日は読めず","公式","https://www.tokushima-u.ac.jp/fs/5/1/0/6/8/4/_/R9senbatsuyoukou2.pdf"]]},"愛媛大学":{"y":"2027年度入学","st":"確認済み","s":"総合型選抜Ⅰ・Ⅱと学校推薦型選抜Ⅰ・Ⅱを実施。要項に一般的な県外制限の記載はなく、愛媛県内就業を条件とする枠のみ県と関係する。","e":[["学校推薦型選抜(公募制)","推薦Ⅰ: 教育・法文・理・医(医学科・看護)・工・農の各学部(共通テストなし)。推薦Ⅱ: 教育・理・医・工・農(共通テストあり)","学校長の推薦が必要。評定基準は医学科ⅡAが概評A、電気電子工学コースⅡが概評A・Bなど、多くは優秀な成績と人物。医学科ⅡAは愛媛県内の医療機関に3年以上勤務する意思が条件。","専願","推薦Ⅰ: 出願2026年10月中旬~11月上旬、試験11/21~22頃。推薦Ⅱ: 出願11月下旬~12月中旬、共通テスト2027/1/16~17","公式","https://www.ehime-u.ac.jp/wp-content/uploads/2026/04/00_2027_senbatsu.pdf"],["総合型選抜","総合型Ⅰ: 教育・社会共創・医(看護)・工。総合型Ⅱ: 教育・社会共創・法文・医(医学科)・工・農(特別コースのみ)","教育学部の地域教員希望枠は評定平均3.5以上で、愛媛県で教員になる意思が必要。","専願","Ⅰ: 出願8月下旬~9月下旬、選抜10月。Ⅱ: 出願10月中旬~12月上旬、法文・農は2027/1/30","公式","https://www.ehime-u.ac.jp/wp-content/uploads/2026/04/00_2027_senbatsu.pdf"]]},"松山大学":{"y":"2027年度入学","st":"一部のみ","s":"公式の募集人員・日程ページで、総合型選抜、学校推薦型の一般公募型(法・社会)、指定校推薦型、スポーツ専願型の設置を確認。評定などの出願資格は要項未読で不明。","e":[["学校推薦型選抜(公募制)","一般公募型は法学部(55人)・人文学部社会学科(10人)。ほかにスポーツ専願型(経済・経営・人文GC・法)あり","","不明","","公式","https://nyushi.matsuyama-u.ac.jp/admission/overview/selection/"],["学校推薦型選抜(指定校制)","経済・経営・人文(GC・社会)・法・薬・情報。出願期間2026/10/16〜10/27、試験は経済・経営11/14、人文GC11/15(他は未確認)","出願資格(評定等)は対象高校への要項で示され、ページに数値なし","不明","出願 2026/10/16〜10/27、合格発表 12/1","公式","https://nyushi.matsuyama-u.ac.jp/admission/youkou/selection/"],["総合型選抜","経済・経営・人文GC・社会・法・薬・情報(Ⅰ期基礎学力型/自己推薦型、法専用型、Ⅱ期)","評定基準はページに記載なし。トップページでは併願可と記載","併願可","Ⅰ期 出願9/18〜9/28・試験10/10,11/Ⅱ期 出願10/16〜10/27・試験11/14,15","公式","https://nyushi.matsuyama-u.ac.jp/admission/overview/selection/"]]},"高知大学":{"y":"2027年度入学","st":"一部のみ","s":"総合型選抜Ⅰ・Ⅱ、学校推薦型選抜Ⅰ・Ⅱを実施。Ⅱは評定3.8〜4.0以上など。公募/指定校の区分語は要項にない。Ⅰの要項は取得エラーで未読。","e":[["その他","学校推薦型選抜Ⅱ(共通テスト課す): 人文社会(社会科学)、教育(一般枠・高知県枠)、理工(数学物理)、農林海洋(海洋資源科学)、医学部医学科","評定 人文社会4.0・教育3.8・理工3.8・海洋は3.8〜4.3または指定なし。学校長推薦、1校の推薦人数に上限あり","不明","日程は概要資料から読み取れず","公式","https://p1.ssl-dl.jp/dl/91197-15722215693a2acde8850acc4b30780a"],["総合型選抜","総合型Ⅰ: 人文社会(社会科学)、理工(数物・地球環境防災)、医(医・看護)、農林海洋(農林資源)、地域協働。Ⅱは農林海洋フィールド科学コース","人文社会は評定基準なし。入学確約が条件で実質専願","不明","人文社会Ⅰ: 出願 9/1〜9/4、一次9/11、二次10/10","公式","https://p1.ssl-dl.jp/dl/91170-64447844a764b663a882051912308533"],["その他","学校推薦型選抜Ⅰ(共通テスト課さない): 人文社会・教育・理工・医学部看護・農林海洋・地域協働(地域協働学科)。パブリックイノベーション学科は別要項","要項は取得エラーで未読","不明","","公式","https://nyusi.kochi-u.ac.jp/nyushi/admissions"]]},"高知工科大学":{"y":"2027年度入学","st":"確認済み","s":"学校推薦型(一般区分)と総合型選抜を実施。推薦は評定4.0以上で、理工と経済・マネジメントに県内高校枠がある。総合型は入学確約が必要。","e":[["学校推薦型選抜(公募制)","システム工学群・データ&イノベーション学群(女子のみ若干名)、理工学群10名(県内枠5)、経済・マネジメント学群20名(県内枠15)","評定全体4.0以上、学校長推薦、入学確約。システム工・D&Iは女子限定","不明","出願 2026/11/2〜11/9、試験 11/29","公式","https://www.kochi-tech.ac.jp/entrance_info/img/R9yoko%28gakkosuisen.ippan%29.pdf"],["総合型選抜","システム工学群、理工学群、情報学群(A面接/B適性検査)、データ&イノベーション学群、経済・マネジメント学群(一般・スポーツ区分)","情報学群A・経済マネジメント一般/スポーツは評定4.0以上(スポーツ実績要件あり)。入学確約が条件で実質専願","不明","出願 2026/9/1〜9/9、試験 10/10・10/11","公式","https://www.kochi-tech.ac.jp/entrance_info/img/R9bosyuyoko.pdf"]]},"高知県立大学":{"y":"2027年度入学","st":"確認済み","s":"学校推薦型選抜のみ実施(県内・全国の区分あり、評定4.0以上)。総合型選抜は選抜区分一覧に記載なし。","e":[["学校推薦型選抜(公募制)","文化学部、看護学部、社会福祉学部、健康栄養学部(県内・全国の推薦区分あり)","評定全体4.0以上、学校長推薦、高校ごとに人数上限。国公立の推薦は1大学1学部のみ","不明","出願 2026/11/2〜11/9、試験 11/21・11/22","公式","https://www.u-kochi.ac.jp/uploaded/attachment/11301.pdf"]]},"広島大学":{"y":"2027年度入学","st":"確認済み","s":"光り輝き入試として総合型選抜Ⅰ・Ⅱ型と学校推薦型選抜Ⅱ型(教育・経済・生物生産)等を実施。公募/指定校の区分語は要項になく、推薦は評定3.8〜4.3以上で高校ごとに人数上限。","e":[["その他","学校推薦型Ⅱ型(共通テスト利用): 教育(国語文化・家政)、経済(昼間・夜間主)、生物生産。ほかⅠ型は情報科学部(地方創生枠)","評定 教育3.8、経済4.0、生物生産4.3(水産・農業・理数系在籍)。1校の推薦人数に上限","不明","出願 2026/11/1〜11/6、選考 11/19〜11/22","公式","https://www.hiroshima-u.ac.jp/index.php/system/files/297566/00_R9_gakkousuisen_youkou.pdf"],["総合型選抜","Ⅰ型(共通テストなし): 総合科学・教育・法・生物生産。Ⅱ型(共通テストあり): 文・教育・法・理・医・歯・薬・工・生物生産・情報科学","入学確約が出願資格。学部別に追加要件あり(英語資格等)。理・工の女子枠は一般枠との併願扱い","不明","出願 9/3〜9/8(一部学部)・10/2〜10/7(その他)、最終発表 11/2〜2/10","公式","https://www.hiroshima-u.ac.jp/index.php/system/files/297638/00_R9_1_2gata_youkou20260731.pdf"]]},"県立広島大学":{"y":"2027年度入学","st":"確認済み","s":"学校推薦型選抜(県内・全国の区分あり)と総合型選抜(2学科・コース)を実施。入学確約が出願要件。","e":[["学校推薦型選抜(公募制)","地域創生(国際共生・経営・健康科学・情報)、生物資源科学(地域資源開発・生命環境)、保健福祉(看護・理学療法・作業療法・コミュニケーション障害・人間福祉)。全国枠のないコースもある","評定 3.5〜4.0以上(生物資源科学は記載なし)、学校長推薦、入学確約。広島県内高校は県内推薦のみ","不明","出願 2026/11/1〜11/8、試験 11/20、発表 12/10","公式","https://www.pu-hiroshima.ac.jp/uploaded/attachment/24915.pdf"],["総合型選抜","地域創生学部 地域創生学科 国際共生コース(10名)、生物資源科学部 地域資源開発学科(9名)","評定基準は示されず、共通テスト不要。入学手続後は他の国公立の合格者になれない","不明","出願 2026/9/1〜9/8、面接 10/3、発表 11/1","公式","https://www.pu-hiroshima.ac.jp/uploaded/attachment/24833.pdf"]]},"広島市立大学":{"y":"2027年度入学","st":"確認済み","s":"国際学部・情報科学部で公募制(市内公募・全国公募)の学校推薦型選抜あり。総合型選抜は国際・情報科学・芸術の3学部。指定校制の記載は見当たらず。","e":[["学校推薦型選抜(公募制)","国際学部(市内10・全国10名)、情報科学部(市内25・全国25名)。芸術学部は推薦の記載なし","国際学部は全体の評定4.0以上(市内公募は市内在住も必要)。情報科学部は数値基準なし(情報・数学・理科に優れること)","不明","出願2026/11/4~11/11、試験2026/11/21","公式","https://www.hiroshima-cu.ac.jp/uploads/2025/07/2027gakusui_youkou-20260830234319567.pdf"],["総合型選抜","国際学部5名、情報科学部10名、芸術学部(日本画・油絵・彫刻・デザイン工芸)","評定の数値条件なし。合格したら必ず入学できること","不明","国際・情報:出願2026/9/2~9/9、試験10/17。芸術:出願10/7~10/15、試験11/21~22","公式","https://www.hiroshima-cu.ac.jp/uploads/2025/07/senbatuyoukou_2027-20260729234606108.pdf"]]},"尾道市立大学":{"y":"2027年度入学","st":"一部のみ","s":"学校推薦型選抜は学校ごとの人数制限がなく、公募制に近い形。公式資料では総合型選抜の記載は確認できず。","e":[["学校推薦型選抜(公募制)","経済情報学科(一般35・特別推薦A7・B28名)、日本文学科15名、美術学科15名","評定 経済情報一般3.5以上・特別推薦A3.7以上(尾道市内)・B4.0以上(商業系等)、日本文学3.6以上、美術は3教科平均3.4以上と美術の能力","不明","出願2026/11/2~11/9、試験11/21~22(学科で異なる)","公式","https://www.onomichi-u.ac.jp/_files/00223096/2027gakkousuisenboshuyouko20260901.pdf"]]},"福山市立大学":{"y":"2027年度入学","st":"確認済み","s":"学校推薦型選抜(地域枠・全国枠、学校ごとの人数制限なし)と情報工学部の総合型選抜あり。公募・指定校の語は要項にない。","e":[["学校推薦型選抜(公募制)","教育学部児童教育学科20名、都市経営学部25名(各地域枠・全国枠)","評定平均4.0以上。要項に公募・指定校の区分表記はなし","不明","出願2026/11/2~11/9、試験11/28","公式","https://www.fcu.ac.jp/guide/faculty/post_28.html"],["学校推薦型選抜(公募制)","情報工学部(推薦人数の制限なしと記載)","評定平均4.0以上。公募・指定校の区分表記はなし","不明","出願2026/11/2~11/9、試験11/28","公式","https://www.fcu.ac.jp/guide/gakkosuisengatayoko-joho-202607.pdf"],["総合型選抜","情報工学部情報工学科(15名)","評定の基準なし。2027年3月卒業見込み等。合格者は他の国公立を受験しても入学許可なし","不明","出願2026/9/3~9/9、試験2026/10/17","公式","https://www.fcu.ac.jp/guide/sogogatayoko-joho-202606-2.pdf"]]},"安田女子大学":{"y":"2027年度入学","st":"確認済み","s":"女子大。学校推薦型は指定校制のみ掲載(公募制の記載なし)。総合型選抜は専願・併願あり。","e":[["学校推薦型選抜(指定校制)","全学科","基準は在学校の進路指導部に確認とあり","不明","前期:出願2026/11/1~11/7、試験11/15。後期:出願12/1~12/14、試験12/20","公式","https://www.yasuda-u.ac.jp/admissions/exam/system/"],["総合型選抜","文・教育・心理・現代ビジネス・家政・薬・看護・理工の各学部(女子)","評定の条件の記載なし。専願は合格したら必ず入学すること","専願・併願あり","前期:出願2026/10/23~11/7、試験11/15。後期:出願12/1~12/14、試験12/20","公式","https://www.yasuda-u.ac.jp/admissions/upload/docs/3_yasuda_yoko2027_12-37.pdf"]]},"広島修道大学":{"y":"2027年度入学","st":"確認済み","s":"公募制(専願・併願)の学校推薦型選抜、総合型選抜、指定校推薦のいずれもあり。","e":[["学校推薦型選抜(公募制)","専願:商・人文・法・経済科学・健康科学・国際コミュニティ・農。併願:全学部・学科","学校長の推薦が必要。評定の数値は掲載ページになく学部別資料で確認","専願・併願あり","出願2026/11/2~11/11、試験11/28","公式","https://www.shudo-u.ac.jp/admissions/exam/koubo_heigan.html"],["総合型選抜","商・人文・法・経済科学・健康科学・国際コミュニティ・農","入学の意思が明確であること、各学部学科の出願資格を満たすこと","専願","出願2026/9/24~10/2、試験10/24・10/25","公式","https://www.shudo-u.ac.jp/admissions/exam/sougou.html"],["学校推薦型選抜(指定校制)","","出願基準は各高校の進路指導部に確認とあり","不明","出願2026/11/2~11/11、試験11/29","公式","https://www.shudo-u.ac.jp/admissions/exam/schedule.html"]]},"広島工業大学":{"y":"2027年度入学","st":"確認済み","s":"公募制の学校推薦型選抜(前期・後期)と総合型選抜(専願・併願)あり。指定校制は要項への案内のみで詳細未確認。","e":[["学校推薦型選抜(公募制)","工学部、情報学部、環境学部","学校長の推薦。評定の基準は記載なし","併願可","前期:出願2026/11/1~11/9、試験11/21。後期:出願11/24~12/3、試験12/12","公式","https://www.it-hiroshima.ac.jp/admission/recommend-early/"],["総合型選抜","工学部、情報学部、環境学部","専願前期は本学専願が条件。評定の基準は記載なし","専願・併願あり","専願前期・併願:出願2026/9/1~9/25、試験10/10。専願後期:出願11/24~12/3、試験12/12","公式","https://www.it-hiroshima.ac.jp/admission/ao-early/"]]},"福山大学":{"y":"2027年度入学","st":"一部のみ","s":"公募推薦型選抜(A・B日程)、指定校推薦型選抜、総合型選抜(一般・スポーツ)がある。公募の評定・専願併願は公式ページに記載なし。","e":[["学校推薦型選抜(公募制)","経済学部、人間文化学部、工学部、生命工学部、薬学部","","不明","A日程:出願11/2〜11/10、試験11/17・18選択。B日程:出願11/24〜12/8、試験12/12(2026年)","公式","https://www.fukuyama-u.ac.jp/entrance/entrance-examination-recommended/"],["学校推薦型選抜(指定校制)","全学部・全学科","大学指定の高校の生徒が対象、学校長推薦が必要","不明","","公式","https://www.fukuyama-u.ac.jp/entrance/entrance-examination-designation/"],["総合型選抜","","","不明","一般:第Ⅰ期出願10/1〜10/9・面接10/20、第Ⅱ期出願11/6〜11/16・面接11/25(2026年)","公式","https://www.fukuyama-u.ac.jp/entrance/entrance-examination-ao/"]]},"福山平成大学":{"y":"2027年度入学","st":"確認済み","s":"公募推薦型(A・B日程)、指定校推薦型、総合型選抜(一般・スポーツ)がある。総合型(一般)は評定3.0以上で専願。","e":[["学校推薦型選抜(公募制)","経営学部、福祉健康学部、看護学部","評定・専願併願はページに記載なし。学校長推薦書と調査書等で判定","不明","A日程:出願11/2〜11/10、試験11/17・18選択。B日程:出願11/24〜12/8、試験12/12(2026年)","公式","https://www.heisei-u.ac.jp/entrance/exam/suisen-a/"],["学校推薦型選抜(指定校制)","全学部・全学科(資格者枠は経営学科)","大学指定の高校が対象、学校長推薦が必要","不明","","公式","https://www.heisei-u.ac.jp/entrance/exam/shitei/"],["総合型選抜","経営、福祉(福祉・こども・健康スポーツ科学)、看護","全体の学習成績の状況3.0以上","専願","第Ⅰ期出願10/1〜10/9・面接10/20、第Ⅱ期出願11/6〜11/16・面接11/25(2026年)","公式","https://www.heisei-u.ac.jp/img/entrance/2027 総合型選抜(一般)案内.pdf"]]},"神戸大学":{"y":"2027年度入学","st":"一部のみ","s":"国際人間科学部で学校推薦型(校長推薦・1校2名以内)、総合型「志」特別選抜を実施。他学部の推薦は今回未確認。","e":[["学校推薦型選抜(公募制)","国際人間科学部グローバル文化学科","評定4.0以上、校長推薦(1校2名以内)、英語資格、共通テスト受験。出身校の限定は記載なし","不明","出願11/2〜11/6、第2次選抜12/5(2026年)","公式","https://www.fgh.kobe-u.ac.jp/system/files/2026-06/admission_2027_sogosuisen.pdf"],["総合型選抜","文、国際人間科(環境共生)、法、医(保健)、システム情報、農、海洋政策科学","文・法・医保健は評定4.0以上。環境共生は数学・理科の履修要件。合格時の入学確約が必要","不明","出願9/1〜9/7、第1次9/26、最終10/31(2026年)","公式","https://www.office.kobe-u.ac.jp/stdnt-examinavi/wp-content/uploads/2026/06/2027kokorozashi_bosyuyoukou.pdf"],["総合型選抜","国際人間科学部発達コミュニティ学科","","不明","出願9/1〜9/7、最終選抜10/31・11/1(2026年)","公式","https://www.fgh.kobe-u.ac.jp/ja/ao"]]},"神戸市外国語大学":{"y":"2027年度入学","st":"確認済み","s":"学校推薦型(全国枠・神戸市内枠)と総合型選抜がある。全国枠は居住地・出身地の制限なし、評定3.8以上。","e":[["学校推薦型選抜(公募制)","外国語学部(英米・ロシア・中国・イスパニア・国際関係)。全国枠は26人","評定3.8以上、校長推薦(全国枠は推薦人数の制限なし)、共通テスト出願必須","専願","出願11/4〜11/10、試験11/28(2026年)","公式","https://www.kobe-cufs.ac.jp/admissions/2027gakko_youkou.pdf"],["総合型選抜","外国語学部全学科、第2部英米(30人)","評定基準の記載なし。合格時の入学確約が必要","不明","出願9/1〜9/7、二次選考10/24・25(2026年)","公式","https://www.kobe-cufs.ac.jp/admissions/files/2027sougou_youkou_1.pdf"]]},"兵庫県立大学":{"y":"2027年度入学","st":"確認済み","s":"学校推薦型選抜を多学部で実施し、県外校も出願可(推薦人数に上限あり)。環境人間学部で総合型選抜あり。国公立の推薦は1大学のみ出願可。","e":[["学校推薦型選抜(公募制)","国際商経、社会情報科学、工(女子特別・1月出願)、理、環境人間、看護","国際商経4.0以上等、社会情報3.8以上。1校の推薦人数に上限(看護は県外1名)","専願","11月出願11/2〜11/11、考査11/27〜29。工学部は1/18〜1/25出願(2026〜27年)","公式","https://www.u-hyogo.ac.jp/hyogoon/s_bosyuyoukou2027.pdf"],["学校推薦型選抜(指定校制)","社会情報科学部(附属・指定校5名)、環境人間学部(附属・指定校28名)","","不明","","公式","https://www.u-hyogo.ac.jp/hyogoon/senbatu2027.pdf"],["総合型選抜","環境人間学部、看護学部(社会人)","環境人間は主体的な学習や地域での主導的役割の経験がある人。社会人は25歳以上・社会人経歴3年以上","不明","","公式","https://www.u-hyogo.ac.jp/hyogoon/senbatu2027.pdf"]]},"関西学院大学":{"y":"2027年度入学","st":"一部のみ","s":"総合型選抜(探究評価型・グローバル・学部特色・スポーツ)は確認。公募制推薦は公式の入試案内に記載なし、指定校は専願との言及のみ。","e":[["総合型選抜","探究評価型・グローバル・スポーツは全学部、学部特色は神・文・経済・商・人間福祉・国際・教育・総合政策・理・工・生命環境・建築","評定基準の記載なし。本学第一志望で合格したら入学。審査日以降は辞退不可","専願","出願9/1〜9/8、第一次審査9/26(2026年)","公式","https://www.kwansei.ac.jp/admissions/assets/2027_guidebook_common.pdf"],["学校推薦型選抜(指定校制)","","Q&Aに指定校推薦は専願との記載のみ。対象校・条件は記載なし","専願","","公式","https://www.kwansei.ac.jp/admissions/faq/comprehensive.html"]]},"甲南大学":{"y":"2027年度入学","st":"一部のみ","s":"公募制推薦（教科科目型・AO型個性重視方式）があり、いずれも専願ではなく併願可。指定校制・総合型選抜の独立した募集は公式ページで確認できなかった。","e":[["学校推薦型選抜(公募制)","文・経済・法・経営・マネジメント創造・グローバル教養学環・理工・知能情報・フロンティアサイエンス（教科科目型）","2025年3月以降の卒業者または2027年3月卒業見込み。評定平均の基準なし。外部英語試験活用方式は英語基準あり","併願可","出願2026/10/1〜10/13（消印有効）、試験2026/11/7","公式","https://ch.konan-u.ac.jp/themes/konan/admission/assets/pdf/2027/koubo-kyoukakamoku-youkou.pdf"],["学校推薦型選抜(公募制)","文学部歴史文化学科、経営学部、マネジメント創造学部、グローバル教養学環（AO型個性重視方式）","学習成績は歴史文化3.5以上・経営3.6以上（資格要）・グローバル教養3.5以上（英語基準要）。第1志望。学校長推薦書は不要","併願可","","公式","https://ch.konan-u.ac.jp/admission/other/AO/"]]},"武庫川女子大学":{"y":"2027年度入学","st":"確認済み","s":"公募制推薦（前期・後期）、専願制の未来教育総合型選抜、指定校推薦がある。総合型は公募制推薦との併願が可能。","e":[["学校推薦型選抜(公募制)","","","不明","前期：出願10/1〜10/21・試験11/3／後期：出願10/22〜11/11・試験11/23","公式","https://www.mukogawa-u.ac.jp/~nyushi/exam/"],["総合型選抜","文・教育・心理社会福祉・健康スポーツ科学・生活環境・社会情報・食物栄養科学・音楽・薬・環境共生・経営（建築・看護は募集なし）","2027年3月までに高校卒業（見込）等。評定基準は要項に記載なし","専願","出願2026/9/1〜9/8、第二次選考10/11、合格発表11/1","公式","https://www.mukogawa-u.ac.jp/~nyushi/pamphlet/pdf/miraikyouiku.pdf"],["学校推薦型選抜(指定校制)","","対象者のみ（要項で確認とある）","不明","","公式","https://www.mukogawa-u.ac.jp/~nyushi/exam/"]]},"神戸学院大学":{"y":"2027年度入学","st":"確認済み","s":"公募制推薦（併願可）、指定校推薦、総合型選抜（全10学部）がある。評定基準は公募制では記載なし。","e":[["学校推薦型選抜(公募制)","全学部（グローバル・コミュニケーション学部日本語コースを除く）","2026年3月卒または2027年3月卒業見込みで高校長等が推薦。評定基準の記載なし","併願可","出願2026/11/2〜11/10（消印有効）、試験11/21・11/22（選択制）","公式","https://admission.kobegakuin.ac.jp/kobegakuin_cms/wp-content/uploads/2027youkou.pdf"],["学校推薦型選抜(指定校制)","","","不明","","公式","https://admission.kobegakuin.ac.jp/kobegakuin_cms/wp-content/uploads/2027youkou.pdf"],["総合型選抜","法・経済・経営・人文・心理・現代社会・グローバル・コミュニケーション・総合リハビリテーション・栄養・薬の全10学部","高校卒業または2027年3月卒業見込み等。薬学部は化学・生物・物理のいずれか履修が必要","併願可","出願2026/9/17〜9/30（現代社会学部は第1次9/1〜9/8）、試験10/17","公式","https://admission.kobegakuin.ac.jp/nyushi/sougou/"]]},"神戸女学院大学":{"y":"2027年度入学","st":"確認済み","s":"公募制推薦（A・B・S日程）と総合型選抜（前期・後期）がある。評定の数値基準は公募制では明記なし。指定校の記載は確認できず。","e":[["学校推薦型選抜(公募制)","国際学部(英語・グローバル・スタディーズ)、文学部総合文化、音楽学部、心理学部、生命環境学部","評定の数値基準は明記なし。調査書の学習成績を点数化して判定。既卒1年以内も可","不明","A:出願10/1〜10/19・試験11/6／B:同出願・試験11/7／S:出願11/1〜11/24・試験12/5","公式","https://www.kobe-c.ac.jp/admissions/info/suisen/"],["総合型選抜","国際学部、文学部総合文化、音楽学部、心理学部、生命環境学部","評定条件は当ページに記載なし","不明","前期：出願9/11〜9/24・試験10/10／後期(総合文化のみ確認)：出願11/1〜11/24・試験12/5","公式","https://www.kobe-c.ac.jp/admissions/info/sougou/"]]},"甲南女子大学":{"y":"2027年度入学","st":"確認済み","s":"学校推薦型選抜に専願・併願があり、他大学との併願可。総合型選抜は専願。出願は女子のみ。指定校の記載は確認できず。","e":[["学校推薦型選抜(公募制)","文・国際・心理・教育・社会・看護リハビリテーション・医療栄養","学校長推薦の女子。卒業者は評定平均入りの調査書が必要。専願は入学確約が条件","専願・併願あり","Ⅰ:出願10/13〜10/21・選抜11/7／Ⅱ:〜10/29・11/14／S:〜11/20・11/27／Ⅲ:11/21〜12/3・12/12","公式","https://www.konan-wu.ac.jp/admission/exam/recommendation/ab/"],["総合型選抜","文・国際・心理・教育・社会・看護リハビリテーション・医療栄養","女子。事前エントリー（学科面談含む）が必要。入学を確約できる者","専願","エントリー6/1〜9/6、出願9/1〜9/15、選抜10/3","公式","https://www.konan-wu.ac.jp/admission/exam/ao/"]]},"関西国際大学":{"y":"2027年度入学","st":"一部のみ","s":"総合型選抜（前期は専願、中期・後期は併願可）と併願の公募制入試がある。対象学部・出願資格・指定校の記載は読めた範囲に無い。","e":[["総合型選抜","","前期はエントリーが必要","専願・併願あり","前期A出願7/1〜8/5・実施8/19／中期A出願10/7〜11/24・実施11/29／後期A出願1/18〜2/16・実施2/21（B日程あり）","公式","https://www.kuins.ac.jp/admission/guide/"],["学校推薦型選抜(公募制)","","","併願可","前期出願10/7〜10/26・実施11/1／中期11/2〜11/24・11/29／後期11/25〜12/8・12/13","公式","https://www.kuins.ac.jp/admission/guide/"]]},"兵庫医科大学":{"y":"2027年度入学","st":"確認済み","s":"医学部・薬・看護・リハビリで公募制と総合型があり、いずれも専願中心。薬・リハビリには指定校制もあるとされる。","e":[["学校推薦型選抜(公募制)","医学部医学科","評定平均4.0以上。高校長の推薦が必要","専願","出願2026/11/1〜11/6(消印有効)、試験2026/11/15","公式","https://www.hyo-med.ac.jp/admission/outline/nishinomiya/preferred_open/"],["学校推薦型選抜(公募制)","薬学部(医療薬学科)、看護学部、リハビリテーション学部(理学療法・作業療法)","高校長の推薦、現役生。評定の基準は未記載(調査書の成績を点数化)。併願A日程は薬・看護のみ","専願・併願あり","出願2026/11/1〜11/9(消印有効)、試験2026/11/14(神戸)","公式","https://www.hyo-med.ac.jp/admission/outline/kobe/recommend-sengan-first/"],["総合型選抜","医学部(一般枠・卒業生子女枠ほか)","一般枠は医療従事者の推薦、卒業生子女枠は緑樹会の推薦などが必要。評定の基準は未記載","専願","出願2026/10/1〜10/15(消印有効)、1次11/15、2次12/6","公式","https://www.hyo-med.ac.jp/admission/outline/nishinomiya/ao/"],["総合型選抜","薬学部(6名)、看護学部(7名)、リハビリ学部(理学4名・作業5名)=一般枠。ほかに探究評価枠・卒業生子女枠あり","現役生など。薬学部は化学基礎・化学の履修が必要。評定の基準は未記載","専願","出願2026/9/7〜9/24(消印有効)、試験10/3(看護・リハビリは2次10/24)","公式","https://www.hyo-med.ac.jp/admission/outline/kobe/ao-general/"]]},"神戸薬科大学":{"y":"2027年度入学","st":"一部のみ","s":"公式の入試日程ページで、総合型(専願型)・公募制(専願型/併願型)・指定校制の実施と日程を確認。募集要項PDFは取得不可で条件は未確認。","e":[["総合型選抜","薬学部","","専願","出願2026/9/15〜9/25、1次10/4、2次10/18","公式","https://www.kobepharma-u.ac.jp/exam/admissions/"],["学校推薦型選抜(公募制)","薬学部","評定などの条件は未確認(要項PDFが取得できず)。専願型と併願型は同時に併願不可","専願・併願あり","出願2026/10/23〜10/30、専願型1次11/8・2次(面接)11/22、併願型11/8","公式","https://www.kobepharma-u.ac.jp/exam/admissions/"],["学校推薦型選抜(指定校制)","薬学部","本学が指定する高校からの推薦が必要","不明","出願2026/11/2〜11/10、試験11/22","公式","https://www.kobepharma-u.ac.jp/exam/admissions/"]]},"大阪大学":{"y":"2027年度入学","st":"一部のみ","s":"令和9年度要項で、総合型は文・人間科・外国語・法・経済・理、学校推薦型は医・歯・薬・工・基礎工。評定や公募/指定の別は読めず。","e":[["総合型選抜","文学部、人間科学部、外国語学部、法学部、経済学部、理学部","評定の基準は要項に記載なし。総合型と学校推薦型はどちらか一方・1学部のみ出願可","不明","出願2026/11/2〜11/7、1次12/4、2次12/20","公式","https://www.osaka-u.ac.jp/en/admissions/faculty/files/R9_senbatsuyoukou.pdf/@@download/file"],["その他","学校推薦型選抜: 医学部、歯学部、薬学部、工学部、基礎工学部(公募/指定の別は記載を読めず)","評定の基準は記載なし。推薦書が必要。他大学の学校推薦型との併願不可(受験サイト要項)","不明","出願2026/11/2〜11/7。歯・工は1次12/4・2次12/20、医・薬・基礎工は共通テスト後の2027/2/4〜2/7","公式","https://www.nyusi.icho.osaka-u.ac.jp/up/pdf/R9sougougakusui_bosyuyoukou.pdf"]]},"大阪公立大学":{"y":"2027年度入学","st":"確認済み","s":"多くの学部・学科で学校推薦型と総合型を実施。一部は地域制限や指定校制あり。学校推薦型の評定は未確認。","e":[["学校推薦型選抜(公募制)","現代システム科学域、経済、商、理、工(5学科)、農、獣医、医(リハビリ)、看護、生活科学の各学科","評定は未確認。商学部商業科等・工学部都市学科・医学部医学科は地域等の制限あり(要項記載)","不明","出願2026/11/2〜11/5(郵送必着)、試験2026/11/21・11/28、2027/2/7(学科で異なる)","公式","https://www.omu.ac.jp/admissions/assets/6_SR2027.pdf"],["学校推薦型選抜(指定校制)","工学部建築学科、生活科学部食栄養学科","本学が指定する高校のみ出願可","不明","","公式","https://www.omu.ac.jp/admissions/assets/2027sennbatuyoukou.pdf"],["総合型選抜","工学部(海洋システム工学科・都市学科)","都市学科は調査書の学習成績4.0以上。海洋は数値基準なし。専願制ではない(合格すれば入学辞退は原則不可)","併願可","出願2026/9/3〜9/7(郵送必着)、2次選考2026/10/3・10/4","公式","https://www.omu.ac.jp/admissions/assets/3_Sougou_Engineering2027.pdf"],["総合型選抜","医学部医学科","調査書の学習成績4.3以上、志願者評価書、共通テスト受験が必要。国公立総合型は1校のみ、一般選抜との併願は可","併願可","出願2027/1/18〜1/21(郵送必着)、試験2027/2/7","公式","https://www.omu.ac.jp/admissions/assets/4_Sougou_SR_med2027.pdf"]]},"関西大学":{"y":"2027年度入学","st":"一部のみ","s":"理工系3学部の公募制、AO入試、SF入試を確認。商学部の公募制ページはアクセスが遮断され未確認。評定の基準は記載なし。","e":[["学校推薦型選抜(公募制)","システム理工学部、環境都市工学部、化学生命工学部","評定は本文に記載なし(入試要項PDFで確認と案内)","不明","出願2026/11/2〜11/6(消印有効)、選考2026/11/29","公式","https://www.nyusi.kansai-u.ac.jp/admission/recommendation_science/"],["学校推薦型選抜(公募制)","商学部","ページが閲覧不可のため未確認(公募制の区分があることのみ確認)","不明","","公式","https://www.nyusi.kansai-u.ac.jp/admission/"],["総合型選抜","AO入試: 法学部、文学部、経済学部、外国語学部など(全学部の一覧は未確認)","評定の基準なし。志望学部での勉学を強く希望する者。AO内の複数学部併願は不可","不明","出願9月1日(火)〜9月7日(月)、2次選考10月18日(日)(政策創造学部は10/17)","公式","https://www.nyusi.kansai-u.ac.jp/admission/ao/"],["総合型選抜","SF入試(競技成績等)。2027年度の対象学部一覧は未確認","公募制。競技成績資料が必要。事前に体育会クラブへの連絡が必要","併願可","12月募集: 出願2026/12/7〜12/8、2次選考2027/1/10","公式","https://www.nyusi.kansai-u.ac.jp/admission/sf/"]]},"近畿大学":{"y":"2027年度入学","st":"確認済み","s":"一般公募の推薦入試(併願制)と学部別の総合型選抜を実施。指定校制は読めたページに記載なし。","e":[["学校推薦型選抜(公募制)","法・経営・建築・薬・情報・生物理工・工・短大(11月)、経済・理工・文芸・総合社会・国際・農・産業理工・看護(12月)、医(2段階)","評定の数値基準なし。高校長の推薦が必要","併願可","出願2026/11/1〜11/14(11月組)・11/28(12月組)、試験11/21・22、12/5・6(医は11/22・12/6)","公式","https://kindai.jp/exam/system/recommend/"],["総合型選抜","看護、法、経済、経営、理工、文芸、総合社会ほか(国際・情報・農・生物理工・工・産業理工・短大は日程未掲載)","評定は法3.5以上、経営(B方式)4.0以上、理工3.0以上など学部で異なる","専願・併願あり","出願2026/9/1〜9/15の間(学部別)、2次審査10/10〜10/24(看護は専願のみ)","公式","https://kindai.jp/exam/system/ao/"],["総合型選抜","工学部(広島キャンパス)","評定の基準は記載なし。専願/併願も記載なし","不明","出願2026/9/18〜10/1(必着)、試験10/17","公式","https://www.kindai.ac.jp/engineering/admissions/ao/"]]},"関西外国語大学":{"y":"2027年度入学","st":"一部のみ","s":"公式サイトは取得エラーで読めず、ベネッセの情報で確認。公募制推薦(前期・後期)と総合型選抜(国際共生学部のみ)あり。指定校は未確認。","e":[["学校推薦型選抜(公募制)","国際共生・英語キャリア・外国語・英語国際の各学部(学科により前期のみ／前期・後期)","評定基準の記載なし。入学前教育プログラムの受講が原則必要、大学入学希望理由書を提出","不明","前期:出願2026/10/22〜11/2、試験11/14〜15 後期:出願11/26〜12/8、試験12/19","第三者","https://manabi.benesse.ne.jp/daigaku/school/3646/nyushi/hoshiki/gakkou-suisen/"],["総合型選抜","国際共生学部 国際共生学科(グローバルチャレ、募集12人)","志望理由・学修計画書の提出と大学指定の英語資格の取得が必要。評定基準の記載なし","不明","出願2026/9/24〜10/1、試験10/18(1次のみ)","第三者","https://manabi.benesse.ne.jp/daigaku/school/3646/nyushi/hoshiki/sougou/"]]},"追手門学院大学":{"y":"2027年度入学","st":"確認済み","s":"公式の入試ナビで、総合型選抜(専願)と公募制推薦入試(前期・後期、併願可)を確認。指定校の記載は読めた範囲になし。","e":[["学校推薦型選抜(公募制)","国際学部独自型など型ごとに設定(対象学部の一覧は記載なし)","評定基準の記載なし。調査書を点数化するか選べる","併願可","前期:出願10/26〜11/5、試験11/18・19 後期:出願11/20〜12/2、試験12/12","公式","https://nyushi.otemon.ac.jp/lp/challenge/index.html"],["総合型選抜","アサーティブ入試は全学部、理工学部独自入試は理工学部","アサーティブ入試は評定平均3.0以上とMANABOSSで各教科300問以上の解答","専願","アサーティブ:1次10/3、2次10/17 理工学部独自:出願9/25〜10/2、試験10/17","公式","https://nyushi.otemon.ac.jp/lp/challenge/index.html"]]},"大阪経済大学":{"y":"2027年度入学","st":"確認済み","s":"公式で公募推薦(併願可)と学部AO入試を確認。指定校推薦は確認できた資料が2026年度分のみ。","e":[["学校推薦型選抜(公募制)","経済・経営(第1部・第2部)・情報社会・人間科学・国際共創の各学部","出身学校長の推薦が必要。評定の最低基準の記載なし","併願可","出願2026/11/1〜11/13、試験11/25・26(試験日自由選択制)","公式","https://www.osaka-ue.ac.jp/entrance/admissions/suisen/koubosuisen.html"],["総合型選抜","経済(経済学科)・経営(ビジネス法学科)・情報社会・人間科学・国際共創の各学部(学部AO入試)","経済学部は学習成績3.5以上、ビジネス法学科は国語4.0以上。他学部は読めず","専願・併願あり","出願2026/9/1〜9/16、2次選考10/24","公式","https://www.osaka-ue.ac.jp/entrance/file/general/4230"],["学校推薦型選抜(指定校制)","経済・経営(第1部・第2部)・情報社会・人間科学・国際共創の各学部","本学指定高校の生徒のみ。2026年度は学習成績3.8以上(職業学科等は4.0以上)、第一志望","専願","2026年度:出願2025/11/1〜11/11","公式","https://www.osaka-ue.ac.jp/entrance/file/general/4214"]]},"大和大学":{"y":"2027年度入学","st":"確認済み","s":"公式の出願ガイドで、学校推薦型選抜(公募制・全学部)と総合型選抜(一部学科)を確認。指定校制は定員注記に名称のみ。","e":[["学校推薦型選抜(公募制)","全学部","学校長の推薦が必要。評定の最低基準の記載なし","併願可","出願2026/11/2〜11/9、試験11/14","公式","https://www.yamato-u.ac.jp/assets/pdf/entrance/ee.pdf"],["総合型選抜","政治経済学部(経済経営・グローバルビジネス学科)、保健医療学部(総合リハビリテーション学科)","経済経営学科は日商簿記2級以上等、グローバルビジネス学科は英語能力の要件あり。評定基準の記載なし","不明","1次エントリー2026/9/2〜9/15、2次出願10/1〜10/16、試験10/24","公式","https://www.yamato-u.ac.jp/assets/pdf/entrance/ee.pdf"],["学校推薦型選抜(指定校制)","","","不明","","公式","https://www.yamato-u.ac.jp/assets/pdf/entrance/ee.pdf"]]},"大阪工業大学":{"y":"2027年度入学","st":"確認済み","s":"公式で公募制推薦(併願制)と総合型選抜(AO入試2種)を確認。ほかに特別推薦(併願制)あり。指定校は記載なし。","e":[["学校推薦型選抜(公募制)","全学部・全学科(学力検査2教科と調査書で判定)","評定基準の記載なし。総合評価方式は調査書の評定を点数化","併願可","出願2026/11/1〜11/11、試験11/23(高松など各地で受験可)","公式","https://www.oit.ac.jp/admission/outline/schedule.html"],["総合型選抜","工学部、ロボティクス&デザイン工学部、情報科学部、知的財産学部(学部学科特色型)","学科により指定教科の評定平均3.5以上(例:工学部は数学・理科・外国語の3教科平均)","専願・併願あり","1次出願2026/9/1〜9/7、面接9/19 2次(専願)出願9/28〜10/2","公式","https://www.oit.ac.jp/admission/outline/pdf/document_2027/ao_01-youkou2027.pdf"],["総合型選抜","工学部(電気電子・電子情報・応用化学・環境・生命)、情報科学部の各学科(課外活動評価型)","学科により指定教科または全体の評定平均3.5以上","専願・併願あり","1次出願2026/9/1〜9/7、面接9/19 2次(専願)出願9/28〜10/2","公式","https://www.oit.ac.jp/admission/outline/pdf/document_2027/ao_02-youkou2027.pdf"],["その他","普通科高校特別推薦・専門高校特別推薦・女子特別推薦","普通科高校の高3など区分ごとに対象が異なる。評定基準は読めず","併願可","出願2026/11/1〜11/5、試験11/15","公式","https://www.oit.ac.jp/admission/exam/admission_guide.html"]]},"大阪樟蔭女子大学":{"y":"2027年度入学","st":"一部のみ","s":"公式の入学試験要項で総合型選抜(専願)と自己推薦入試(専願・併願)を確認。公募制の明記はなく、学校推薦型選抜は併設校・指定校等と記載。","e":[["総合型選抜","学芸学部、教育学部(子ども教育学科)、健康栄養学部(学科により型が異なる)","女子であること、学科を強く志望、専願、オープンキャンパスか授業体験の受講など。評定基準の記載なし","専願","Ⅰ期出願9/1〜10/5、試験10/11 Ⅱ期10/13〜11/9、試験11/14 Ⅲ期11/16〜12/7、試験12/12 Ⅳ期12/17〜1/18、試験1/23","公式","https://cheer.osaka-shoin.ac.jp/assets/pdf/admissions/exam_guide.pdf"],["その他","学芸学部、教育学部、健康栄養学部(自己推薦入試〈基礎力判定テスト〉)","評定基準の記載なし","専願・併願あり","A:出願9/1〜10/9、試験10/17 B:10/13〜11/9、試験11/14 C:11/16〜12/7、試験12/12","公式","https://cheer.osaka-shoin.ac.jp/assets/pdf/admissions/exam_guide.pdf"],["学校推薦型選抜(指定校制)","","併設校、指定校、スポーツ/文化・芸術活動(書道)を実施と記載のみ。詳細なし","不明","","公式","https://cheer.osaka-shoin.ac.jp/assets/pdf/admissions/exam_guide.pdf"]]},"大阪体育大学":{"y":"2027年度入学(方式一覧)／総合型の条件は2026年度入学","st":"一部のみ","s":"公式の方式ページに学校推薦型(学校長推薦が必要)と総合型選抜の記載あり。公募制・指定校制の区別、2027年度の日程は読めず(日程PDFは取得不可)。","e":[["学校推薦型選抜(公募制)","スポーツ科学部・教育学部(方式:自己表現型・体力評価型・教科型から選択)","出身高校等の学校長の推薦が必要。評定の基準は当該ページに記載なし。公募制/指定校制の区別も記載なし。","不明","","公式","https://www.ouhs.jp/nyushi/admission/exam"],["総合型選抜","スポーツ科学部(自己表現型・体力評価型・アスリート型)、教育学部(自己表現型)","方式ページに評定の記載なし。","不明","","公式","https://www.ouhs.jp/nyushi/admission/exam"],["総合型選抜","スポーツ科学部(アスリート型・自己表現型)、教育学部(自己表現型)【2026年度入学の要項】","評定3.0以上、合格すれば入学を確約できること。アスリート型は指定大会の出場・成績が必要。","専願","2026年度入学分: 出願2025/9/1~9/11、試験2025/10/2","公式","https://www.ouhs.jp/nyushi/wp/wp-content/uploads/Sougou2026_bo_A4.pdf"]]},"摂南大学":{"y":"2027年度入学","st":"確認済み","s":"公募制推薦(前期、併願可)と総合型選抜(AO入試)がある。指定校制の有無は読んだ資料に記載なし。","e":[["学校推薦型選抜(公募制)","全学部(理工・法・国際・経済・経営・現代社会・薬・看護・農)","出願資格(評定等)は要項P.34とされ、読めた範囲に記載なし。","併願可","前期: 出願2026/11/1~11/9、試験11/19・20","公式","https://www.setsunan.ac.jp/upload/app_require/content/2027koubozen.pdf"],["総合型選抜","法・国際・経済・経営・現代社会・理工・薬・看護・農(AO入試)","経営3.2以上、理工・看護・農は全体3.0以上、薬は全体3.0以上かつ化学基礎・化学3.0以上。法・経済・現代社会は評定基準の記載なし。","専願・併願あり","第1次: 出願9/1~9/5(試験9/13、一部書類審査)、第2次: 出願9/19~9/29、試験10/10。第1次は併願可、第2次は原則専願","公式","https://www.setsunan.ac.jp/admission/faculty/requirements/files/comprehensive/2027sougou_youkou.pdf"]]},"桃山学院大学":{"y":"2027年度入学","st":"確認済み","s":"公募制推薦(前期・後期、併願)と総合型選抜(学科別選考・専願/併願)がある。指定校推薦と評定条件は読めたページに記載なし。","e":[["学校推薦型選抜(公募制)","全学部・学科(工・経済・経営・ビジネスデザイン・社会・法・国際教養・人間教育)","評定条件は当該ページに記載なし(要項で確認)。","併願可","前期: 出願11/1~11/5、試験11/14・15。後期: 出願12/1~12/11、試験12/18","公式","https://www.andrew.ac.jp/nyushi/admission/"],["総合型選抜","工・経済・経営・ビジネスデザイン・社会・法・国際教養・人間教育(学科別選考。11月・3月はビジネスデザイン学部のみ)","評定条件は当該ページに記載なし。","専願・併願あり","10月(専願): 第1次出願9/16~9/30・試験10/17、第2次試験10/25。12月(併願): 出願12/1~12/10、試験12/19","公式","https://www.andrew.ac.jp/nyushi/admission/"]]},"大阪芸術大学":{"y":"2027年度入学","st":"確認済み","s":"総合型選抜(1期・2期、専願)が中心。推薦は学校推薦型スポーツ選抜とクラシック音楽系選抜(高校長推薦、専願)のみで、公募制/指定校制の記載は読めたページになし。","e":[["総合型選抜","芸術学部の学科(学科により内容が異なる。学外試験は札幌・那覇で一部学科)","高校の成績評定は問わない。","専願","1期: 出願2026/9/18~9/25、試験9/12・13。2期: 出願10/17~10/22、試験10/11・12","公式","https://www.osaka-geidai.ac.jp/nyusi/exam/composite"],["その他","学校推薦型スポーツ選抜: 芸術学部全学科(若干名)","高校長または所属クラブ責任者の推薦、競技実績基準を満たすこと。","専願","出願2026/11/1~11/3、選考日11/6(資格審査10/7~10/9)。他の本学入試との併願は可","公式","https://www.osaka-geidai.ac.jp/nyusi/exam/sports"],["その他","学校推薦型クラシック音楽系選抜: 演奏学科クラシック音楽コース(若干名)","出身高校長の推薦と本学教員の推薦が必要。","専願","出願2026/11/1~11/3、試験11/6(ページ上は募集終了表示)","公式","https://www.osaka-geidai.ac.jp/nyusi/exam/scout"]]},"大阪医科薬科大学":{"y":"2027年度入学","st":"確認済み","s":"公募制推薦(薬学部は専願・併願、医学部は専願、現役のみ)と指定校制がある。総合型選抜は医学部の「至誠仁術」入試(併願)。","e":[["学校推薦型選抜(公募制)","薬学部(専願制・併願制)","全体の学習成績の状況3.2以上。","専願・併願あり","専願制: 1次(適性検査)2026/11/15、2次(面接)11/28。併願制: 試験11/15(出願期間は読めず)","公式","https://www.ompu.ac.jp/admission/undergraduate/pharm/ss_summary.html"],["学校推薦型選抜(公募制)","医学部(公募制推薦・専願制)","既卒者は出願不可。評定の記載は読めず。","専願","出願2026/12/9~2027/1/15(消印有効・表の対応は推定)","公式","https://www.ompu.ac.jp/admission/undergraduate/qt931k000000801q-att/afif3u000000fsvj.pdf"],["学校推薦型選抜(指定校制)","薬学部(指定校制推薦入試の実施を確認)","","不明","","公式","https://www.ompu.ac.jp/admission/undergraduate/pharm/index.html"],["総合型選抜","医学部(「至誠仁術」入試)","卒後1年までの者が出願可。活動報告書等を提出。評定の記載は読めず。","併願可","出願2026/11/1~11/7(消印有効・表の対応は推定)","公式","https://www.ompu.ac.jp/admission/undergraduate/qt931k000000801q-att/afif3u000000fsvj.pdf"]]},"森ノ宮医療大学":{"y":"2027年度入学","st":"確認済み","s":"公募推薦選抜【自己推薦型】(併願可、I・II期)、指定校推薦、総合型選抜(学習成果重視型は専願・スポーツ実績重視型)がある。評定の基準は読めず。","e":[["学校推薦型選抜(公募制)","看護・理学療法・作業療法・言語聴覚・臨床検査・臨床工学・診療放射線・鍼灸の8学科","評定基準は当該ページに記載なし。2024年4月以降の高校卒業者または2027年3月卒業見込みの者など。","併願可","I期: 出願(WEB)2026/10/27~11/4、試験11/15。II期: 出願11/25~12/3、試験12/13","公式","https://www.morinomiya-u.ac.jp/entrance/youkou.html"],["学校推薦型選抜(指定校制)","8学科(指定校推薦選抜)","詳細は在籍高校に問い合わせる旨の記載。","不明","試験2026/11/11","公式","https://www.morinomiya-u.ac.jp/entrance/youkou.html"],["総合型選抜","学習成果重視型: 8学科(看護・理学療法・作業療法・言語聴覚・臨床検査・臨床工学・診療放射線・鍼灸)","2024年4月以降の高校卒業者または2027年3月卒業見込みの者。第1志望学科は合格したら入学を確約すること。","専願","出願(WEB)2026/9/28~10/7、試験10/18","公式","https://www.morinomiya-u.ac.jp/entrance/ao.html"],["総合型選抜","スポーツ実績重視型(対象学科はページで特定できず)","合格者は原則入学辞退不可。","専願","出願(WEB)2026/9/28~10/7、試験10/15","公式","https://www.morinomiya-u.ac.jp/entrance/youkou.html"]]}};
+  window.vaylNearbySuisen = SUI;
+  var PREFS = ['岡山','徳島','愛媛','高知','広島','兵庫','大阪'];
+  var KINDS = ['国公立','私立','短大'];
+  var st = { pref:'', kind:'', q:'' };
+  var built = false;
+  function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function $(id){ return document.getElementById(id); }
+  function range(u){
+    var v = u[3].map(function(f){ return f[1]; });
+    if(!v.length) return '';
+    var lo = Math.min.apply(null, v), hi = Math.max.apply(null, v);
+    return lo === hi ? ('偏差値 ' + hi) : ('偏差値 ' + lo + '〜' + hi);
+  }
+  function top(u){ return Math.max.apply(null, u[3].map(function(f){ return f[1]; }).concat([0])); }
+  function pills(box, items, key, allLabel){
+    var h = '<button type="button" class="nb-pill" data-k="" aria-pressed="true">' + allLabel + '</button>';
+    items.forEach(function(x){ h += '<button type="button" class="nb-pill" data-k="' + esc(x) + '" aria-pressed="false">' + esc(x) + '</button>'; });
+    box.insertAdjacentHTML('beforeend', h);
+    box.addEventListener('click', function(ev){
+      var b = ev.target.closest && ev.target.closest('.nb-pill'); if(!b) return;
+      st[key] = b.getAttribute('data-k');
+      box.querySelectorAll('.nb-pill').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      draw();
+    });
+  }
+  function matches(u){
+    if(st.pref && u[0] !== st.pref) return false;
+    if(st.kind && u[2] !== st.kind) return false;
+    if(st.q){
+      var q = st.q.toLowerCase();
+      var hay = (u[1] + ' ' + u[3].map(function(f){ return f[0]; }).join(' ')).toLowerCase();
+      if(hay.indexOf(q) < 0) return false;
+    }
+    return true;
+  }
+  function row(u){
+    var h = '<details class="nb-uni"><summary><span class="nb-name">' + esc(u[1]) + '</span><span class="nb-tag">' + esc(u[0] === '大阪' ? '大阪府' : u[0] + '県') + '</span><span class="nb-tag">' + esc(u[2]) + '</span><span class="nb-range">' + esc(range(u)) + '</span></summary><div class="nb-body">';
+    u[3].slice().sort(function(a,b){ return b[1] - a[1]; }).forEach(function(f){
+      var w = Math.max(4, Math.min(100, (f[1] - 35) / 45 * 100));
+      h += '<div class="nb-fac"><span class="nb-fn">' + (f[0] ? esc(f[0]) : '(短大全体)') + '</span><span class="nb-fv">' + f[1] + '</span><span class="nb-bar" aria-hidden="true"><i style="width:' + w.toFixed(0) + '%"></i></span></div>';
+    });
+    h += detail(u[1]);
+    return h + '</div></details>';
+  }
+  function linkOf(url){ return url ? ' <a href="' + esc(url) + '" target="_blank" rel="noopener">出典</a>' : ''; }
+  function detail(name){
+    var d = DET[name]; if(!d) return '';
+    var h = '';
+    if(d.facts && d.facts.length){
+      h += '<div class="nb-det"><b>公式ページなどで確認できたこと</b><ul>';
+      d.facts.forEach(function(f){ h += '<li><span class="nb-dl">' + esc(f[0]) + '</span>' + esc(f[1]) + linkOf(f[2]) + '</li>'; });
+      h += '</ul></div>';
+    }
+    if(d.tuition && d.tuition.length){
+      h += '<div class="nb-det"><b>学費</b><ul>';
+      d.tuition.forEach(function(t){ h += '<li><span class="nb-dl">' + esc(t[0]) + '</span>' + esc(t[1]) + ' <span class="nb-src' + (t[2] === '第三者' ? ' third' : '') + '">' + esc(t[2]) + '</span>' + linkOf(t[3]) + '</li>'; });
+      h += '</ul></div>';
+    }
+    var sv = SUI[name];
+    if(sv){
+      h += '<div class="nb-det"><b>推薦入試(学校推薦型・総合型)</b>';
+      h += '<p class="nb-sui-s">' + esc(sv.s) + ' <span class="nb-src' + (sv.st === '確認済み' ? '' : ' third') + '">' + esc(sv.st === '確認済み' ? '確認できた範囲' : '一部のみ確認') + '</span></p><ul>';
+      sv.e.forEach(function(e){
+        var bits = [];
+        if(e[1]) bits.push('対象: ' + e[1]);
+        if(e[2]) bits.push('出願条件: ' + e[2]);
+        if(e[3] && e[3] !== '不明') bits.push(e[3]);
+        if(e[4]) bits.push('日程: ' + e[4]);
+        h += '<li><span class="nb-dl">' + esc(e[0]) + '</span>' + esc(bits.join(' / ')) + ' <span class="nb-src' + (e[5] === '第三者' ? ' third' : '') + '">' + esc(e[5]) + '</span>' + linkOf(e[6]) + '</li>';
+      });
+      h += '</ul><p class="nb-sui-n">' + esc(sv.y) + 'の情報です。推薦入試は毎年変わり、出願には高校の先生の推薦が必要です。日程が過ぎている場合もあるので、必ず大学の最新の募集要項で確認してください。「書いていない」は「ない」という意味ではありません。</p></div>';
+    }
+    return h;
+  }
+  function draw(){
+    var list = D.filter(matches);
+    var q = st.q;
+    list.sort(function(a,b){ return top(b) - top(a); });
+    $('nb-count').textContent = list.length + '校が見つかりました(偏差値が高い順)';
+    $('nb-list').innerHTML = list.length ? list.map(row).join('') : '<div class="nb-empty">条件に合う大学がありません。しぼりこみを変えてみてください。</div>';
+    if(q && list.length > 0 && list.length <= 3){ $('nb-list').querySelectorAll('details').forEach(function(d){ d.open = true; }); }
+  }
+  function build(){
+    if(built) return; built = true;
+    pills($('nb-pref'), PREFS.map(function(p){ return p; }), 'pref', 'ぜんぶ');
+    $('nb-pref').querySelectorAll('.nb-pill').forEach(function(b){ var k = b.getAttribute('data-k'); if(k) b.textContent = k; });
+    pills($('nb-kind'), KINDS, 'kind', 'ぜんぶ');
+    $('nb-q').addEventListener('input', function(){ st.q = this.value.trim(); draw(); });
+  }
+  window.nearbyShow = function(){ build(); draw(); };
+  window.nearbyFocus = function(name){
+    build();
+    st.pref = ''; st.kind = ''; st.q = name || '';
+    var q = $('nb-q'); if(q) q.value = st.q;
+    ['nb-pref','nb-kind'].forEach(function(id){ var b = $(id); if(b) b.querySelectorAll('.nb-pill').forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-k') === '' ? 'true' : 'false'); }); });
+    draw();
+  };
+  window.vaylNearbyData = D;
+  try{ if(window.__diagRerender) window.__diagRerender(); }catch(e){ /* no-op */ }
+})();
+</script>
+<script>
+/* 香川に戻って働く支援 ― 香川県などの公式ページで確認した内容(確認日 2026-12-04) */
+(function(){
+  'use strict';
+  /* [会社名, 業種(一覧に書かれていた会社のみ), 返還分の月額(万円。なしはnull), 県の奨学金分(万円。なしはnull)] */
+  var CORPS = [
+    ['百十四銀行','',2,null],['サンキ','',2,null],['香川県漁連','',4,null],['XEN GROUP','',2,null],['チェリーコンサルタント','',2,null],
+    ['穴吹エンタープライズ','',2,null],['喜多猿八','',2,null],['大紀商事','',4,null],['勇心酒造','',2,null],['アルペジオ','',2,null],
+    ['瑞祥会','',3,null],['増田地質工業','',2,null],['味のちぬや','',4,null],['ちぬや冷食','',4,null],['ちぬや物流サービス','',4,null],
+    ['中央メディカル','',2,null],['丸善工業','',2,null],['ホワイトフーズ','',3,null],['レクザム香川工場','',3,null],['喜勝会','',2,null],
+    ['フソウ','',4,null],['四国化成ホールディングス','',null,3.5],['四国化成工業','',null,3.5],['四国化成建材','',null,3.5],['四国化成コーポレートサービス','',null,3.5],
+    ['パブリック','',2,null],['厳選','',2,null],['後藤設備工業','',2,null],['エヌビーエム','',2,null],['観音寺信用金庫','',4,null],
+    ['四国興業','金融',2,null],['香川県農協','複合サービス',4,null],['川西水道機器','製造',4,null],['たかせんテレコム','卸売・小売',2,3],['ヒカリ','建設',2,3],
+    ['ヒカリグループHD','',2,3],['コープかがわ','卸売・小売',2,null],['フードテック','製造',2,null],['琴参バス','運輸',3,3.5],['五星','学術研究・専門技術',4,4],
+    ['山英電機','製造',2,3],['坂出聖マルチン病院','医療・福祉',4,4],['大川自動車','運輸',3,3.5],['カミイソ','製造',4,3],['スマイル・ステーション','サービス',3,4],
+    ['笑愛会','医療・福祉',3,4],['英仁会','',3,4],['清見福祉協会(小豆島)','',2,3],['讃光工業','製造',2,null],['木村建設','建設',2,3],
+    ['スター薬局','卸売・小売',4,3],['松内建設','建設',4,4],['ユニコム','製造',2,3],['アスタスケア','医療・福祉',2,null],['讃商','建設',2,3],
+    ['安藤工業','',3,null],['藤田商店','卸売・小売',4,null],['五色会','医療・福祉',2,null],['しん治歯科医院','医療・福祉',2,3],['山本鋼業','卸売・小売',2,3.5],
+    ['吉野川電線','製造',2,3.5]
+  ];
+  /* [市町, 内容, 問い合わせ] */
+  var TOWNS = [
+    ['高松市','年12万円×5年(最大60万円)。香川県内出身で県外の大学等を卒業した人、または県外出身で県内の大学等を卒業した人が、県内の中小企業・社会福祉法人・医療法人・学校法人などに正規雇用で就職。県の制度とはいっしょに使えません。','政策課 087-839-2143'],
+    ['丸亀市','最大80万円(年8万円×10年)。丸亀市に3年以上住民登録があり、年度末に40歳未満などの条件。','政策課 0877-24-8839'],
+    ['善通寺市','年5万円まで(元金と利息の少ないほう)、最長3年。卒業後3年以内、40歳未満、市内に居住。','政策課 0877-63-6303'],
+    ['観音寺市','市内に本社がある会社に就職で最大80万円(20万円×4年)、市外本社は最大60万円(20万円×3年)。30歳未満、正規雇用、5年以上市に住む予定。県の制度といっしょに使えます。','ふるさと活力創生課 0875-23-7803'],
+    ['東かがわ市','年12万円まで×3年。30歳未満、卒業後3年以内に就職・創業、市内に居住。県の制度といっしょに使えます。','地域創生課 0879-26-1276'],
+    ['土庄町','町の奨学金を借りた人向け。卒業後1年以上町内に住み、登録企業に就職。','教育総務課 0879-62-7012'],
+    ['三木町','三木町育英資金の返還額の2分の1(月額に直して1万円まで)。','教育総務課 087-891-3313'],
+    ['宇多津町','年15万円まで×3年。卒業後3年以内、40歳未満。県の制度といっしょに使えます。','学校教育課 0877-49-8007'],
+    ['綾川町','綾川町の育英資金の返還額を2分の1に減らします。','学校教育課 087-876-1180'],
+    ['多度津町','年12万円まで。29歳以下、10年以上住む意思があること。','政策課 0877-33-1116'],
+    ['まんのう町','最大12万円/年(返還額の2分の1か12万円の少ないほう)、5年間、40歳未満。','地域振興課 0877-73-0122']
+  ];
+  /* 県と就職支援協定を結ぶ県外の大学(令和8年6月29日現在 51校)[大学名, 締結日] */
+  var KYOTEI = [
+    ['龍谷大学','H24.10'],['立命館大学','H24.11'],['関西学院大学','H24.11'],['神戸学院大学','H24.12'],['関西大学','H25.4'],['武庫川女子大学','H26.2'],['同志社大学','H26.7'],['京都女子大学','H26.8'],['大阪商業大学','H26.12'],['桃山学院大学','H26.12'],
+    ['京都産業大学','H27.11'],['中央大学','H27.12'],['東海大学','H28.3'],['京都橘大学','H28.7'],['近畿大学','H28.7'],['日本大学','H28.12'],['明治大学','H29.3'],['岡山理科大学','H29.10'],['佛教大学','H29.12'],['神戸女子大学','H30.2'],
+    ['美作大学','H30.7'],['甲南大学','H31.1'],['追手門学院大学','H31.2'],['神戸芸術工科大学','R1.6'],['関西福祉大学','R1.7'],['流通科学大学','R1.8'],['専修大学','R2.1'],['就実大学','R2.2'],['大阪経済法科大学','R3.10'],['京都外国語大学','R4.1'],
+    ['大阪学院大学','R4.4'],['国士舘大学','R5.1'],['拓殖大学','R5.2'],['駒澤大学','R5.6'],['神奈川大学','R5.8'],['法政大学','R5.12'],['広島工業大学','R5.12'],['安田女子大学','R5.12'],['松山大学・松山短期大学','R6.2'],['ノートルダム清心女子大学','R6.3'],
+    ['広島経済大学','R6.3'],['福山大学','R6.3'],['大阪大谷大学','R6.5'],['岡山商科大学','R6.5'],['大谷大学','R6.5'],['神戸親和大学','R6.9'],['甲南女子大学','R6.10'],['創価大学','R6.11'],['帝塚山大学','R8.2'],['奈良大学','R8.2'],
+    ['びわこ成蹊スポーツ大学','R8.6']
+  ];
+  function esc(t){ return String(t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function $(id){ return document.getElementById(id); }
+  function man(v){ return v == null ? '―' : (v + '万円'); }
+  var built = false;
+  function drawCorps(){
+    var q = ($('ut-q').value || '').trim().toLowerCase();
+    var list = CORPS.filter(function(c){ return !q || (c[0] + ' ' + c[1]).toLowerCase().indexOf(q) >= 0; });
+    $('ut-count').textContent = list.length + '社が見つかりました(全' + CORPS.length + '社)';
+    $('ut-corp').innerHTML = list.map(function(c){
+      return '<tr><td>' + esc(c[0]) + '</td><td>' + esc(c[1] || '―') + '</td><td>' + man(c[2]) + '</td><td>' + man(c[3]) + '</td></tr>';
+    }).join('') || '<tr><td colspan="4" class="nb-empty">条件に合う会社がありません。</td></tr>';
+  }
+  function build(){
+    if(built) return; built = true;
+    $('ut-q').addEventListener('input', drawCorps);
+    drawCorps();
+    $('ut-town').innerHTML = TOWNS.map(function(t){
+      return '<div class="ut-town"><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span><em>問い合わせ: ' + esc(t[2]) + '</em></div>';
+    }).join('');
+    $('ut-kyotei').innerHTML = KYOTEI.map(function(k){ return '<span class="ut-chip">' + esc(k[0]) + '<small>' + esc(k[1]) + '</small></span>'; }).join('');
+  }
+  window.uturnShow = function(){ build(); };
+})();
+</script>
+<script>
+/* テストユーザーモード ― 12月のユーザーテスト用。
+   ・URLの末尾に ?test=1 をつけて開くと、テストモードになる(?test=0 でもどる)。
+   ・メールアドレス・パスワード・確認コードは、いっさい使わない(ログインの入口も出さない)。
+   ・データは、この端末のブラウザの中だけに保存される(どこにも送らない)。
+   ・設定に「テストモード」のカードが出て、テスト用のID(例: T-K7M2)の表示と、データのバックアップ(ファイルに保存/読みこみ)ができる。 */
+(function(){
+  'use strict';
+  var FLAG = 'vayl-testmode-v1';
+  function ls(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k, v){ try{ localStorage.setItem(k, v); return true; }catch(e){ return false; } }
+  function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){ /* no-op */ } }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  var q = ''; try{ q = new URLSearchParams(location.search).get('test'); }catch(e){ /* no-op */ }
+  var info = null; try{ info = JSON.parse(ls(FLAG) || 'null'); }catch(e){ info = null; }
+  var fresh = false;
+  if(q === '0'){ lsDel(FLAG); info = null; }
+  else if(q === '1' && !(info && info.id)){
+    var CH = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', id = 'T-';
+    for(var i = 0; i < 4; i++) id += CH.charAt(Math.floor(Math.random() * CH.length));
+    info = { id:id, at:new Date().toISOString() };
+    lsSet(FLAG, JSON.stringify(info)); fresh = true;
+  }
+  if(q === '0' || q === '1'){ try{ var u = new URL(location.href); u.searchParams.delete('test'); history.replaceState(null, '', u.pathname + (u.search || '') + u.hash); }catch(e){ /* no-op */ } }
+  var on = !!(info && info.id);
+  window.vaylTestMode = function(){ return on; };
+  window.vaylTestId = function(){ return on ? info.id : ''; };
+  if(!on) return;
+
+  /* 1) ログインの入口を出さない */
+  var st = document.createElement('style');
+  st.textContent =
+    'body.vayl-test #acct-card, body.vayl-test #acct-banner, body.vayl-test .ob-link[data-act="login"]{ display:none !important; }' +
+    '.vt-chip{ position:fixed; right:10px; bottom:8px; z-index:40; font:700 .68rem/1 system-ui,sans-serif; letter-spacing:.04em; padding:5px 9px; border-radius:999px; background:rgba(20,40,60,.72); color:#fff; pointer-events:none; opacity:.85; }' +
+    '.vt-card .vt-id{ font-size:1.3rem; font-weight:800; letter-spacing:.08em; color:var(--sea); font-variant-numeric:tabular-nums; }' +
+    '.vt-card .set-actions{ flex-wrap:wrap; }' +
+    '.vt-toast{ position:fixed; left:50%; transform:translateX(-50%); top:40px; z-index:120; width:min(92vw,420px); box-sizing:border-box; background:var(--paper-raise,#fff); color:var(--ink,#123); border:1.5px solid var(--sea,#1f6fb2); border-radius:14px; padding:12px 16px; font-size:.88rem; line-height:1.6; box-shadow:0 12px 30px -12px rgba(0,0,0,.35); }' +
+    '@media print{ .vt-chip, .vt-toast{ display:none !important; } }';
+  document.head.appendChild(st);
+  function mark(){ document.body.classList.add('vayl-test'); }
+  if(document.body) mark(); else document.addEventListener('DOMContentLoaded', mark);
+
+  /* 2) 端末のデータを、ブラウザに消されにくくするようお願いする(できない端末では、何も起きない) */
+  try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){ /* no-op */ }
+
+  function toast(t){
+    var d = document.createElement('div'); d.className = 'vt-toast'; d.setAttribute('role', 'status'); d.textContent = t;
+    document.body.appendChild(d); setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 9000);
+    d.addEventListener('click', function(){ if(d.parentNode) d.parentNode.removeChild(d); });
+  }
+
+  /* 3) バックアップ(ファイルに保存 / 読みこみ) */
+  function keysToSave(){
+    var out = [];
+    try{
+      for(var i = 0; i < localStorage.length; i++){
+        var k = localStorage.key(i);
+        if(!k) continue;
+        if(k === 'vayl-journey-v1' || (k.indexOf('kagawa') === 0 && k.indexOf('kagawa-shimazutai-bg') !== 0)) out.push(k);   /* 背景の写真は大きいので入れない */
+      }
+    }catch(e){ /* no-op */ }
+    return out;
+  }
+  function exportData(msg){
+    var data = {}; keysToSave().forEach(function(k){ data[k] = ls(k); });
+    var pack = { app:'VAYL', ver:1, testId:info.id, savedAt:new Date().toISOString(), data:data };
+    var d = new Date(), p = function(n){ return (n < 10 ? '0' : '') + n; };
+    var name = 'VAYL-' + info.id + '-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + '.json';
+    try{
+      var blob = new Blob([JSON.stringify(pack)], { type:'application/json' });
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function(){ try{ URL.revokeObjectURL(a.href); }catch(e){ /* no-op */ } }, 4000);
+      msg('ファイル「' + name + '」を保存しました(' + Object.keys(data).length + '件のデータ)。ダウンロードのフォルダを見てください。');
+    }catch(e){ msg('保存できませんでした。別のブラウザで、ためしてください。'); }
+  }
+  var pendingImport = null;
+  function readFile(f, msg, box){
+    var r = new FileReader();
+    r.onload = function(){
+      try{
+        var pack = JSON.parse(String(r.result || ''));
+        if(!pack || pack.app !== 'VAYL' || !pack.data || typeof pack.data !== 'object') throw new Error('x');
+        var ok = Object.keys(pack.data).filter(function(k){ return typeof pack.data[k] === 'string' && (k === 'vayl-journey-v1' || (k.indexOf('kagawa') === 0 && k.indexOf('kagawa-shimazutai-bg') !== 0)); });
+        if(!ok.length) throw new Error('x');
+        pendingImport = { data:pack.data, keys:ok };
+        msg('「' + (pack.testId || 'ID不明') + '」のバックアップ(' + ok.length + '件)を読みこみます。いまの、この端末のデータは、上書きされます。');
+        box.hidden = false;
+      }catch(e){ pendingImport = null; box.hidden = true; msg('このファイルは、読みこめません。VAYLのバックアップファイル(.json)をえらんでください。'); }
+    };
+    r.onerror = function(){ msg('ファイルを読めませんでした。'); };
+    r.readAsText(f);
+  }
+
+  /* 4) 設定画面に「テストモード」のカードを入れる */
+  function addCard(){
+    if(document.getElementById('vt-card')) return;
+    var host = document.getElementById('acct-card'); if(!host || !host.parentNode) return;
+    host.insertAdjacentHTML('afterend',
+      '<div class="card set-card vt-card" id="vt-card">' +
+        '<h3>テストモード</h3>' +
+        '<p class="acct-who"><b>テスト参加中</b>(メールアドレス・パスワードは、いりません)</p>' +
+        '<p class="set-note" style="margin:6px 0 0">あなたのテスト用ID: <span class="vt-id">' + esc(info.id) + '</span><br>感想やふぐあいを伝えるときは、このIDも書いてください。診断の結果や、ロードマップ、予定は、この端末のブラウザの中だけに保存されます。どこにも送りません。</p>' +
+        '<p class="set-note" style="margin:8px 0 0">ブラウザのデータは、しばらく使わないと消えることがあります(とくにiPhoneのSafari)。大事なデータは、下のボタンでファイルに保存しておくと、あとで元にもどせます。</p>' +
+        '<div class="set-actions">' +
+          '<button type="button" class="btn primary" id="vt-save">データをファイルに保存</button>' +
+          '<button type="button" class="btn ghost" id="vt-load">保存したファイルを読みこむ</button>' +
+          '<input type="file" id="vt-file" accept=".json,application/json" hidden>' +
+        '</div>' +
+        '<div class="acct-confirm" id="vt-confirm" hidden>' +
+          '<div class="set-actions" style="margin-top:0"><button type="button" class="btn ghost" id="vt-no">やめる</button><button type="button" class="btn danger" id="vt-go">上書きして読みこむ</button></div>' +
+        '</div>' +
+        '<p class="set-note set-wipe-msg" id="vt-msg" role="status" hidden></p>' +
+      '</div>');
+    var msgEl = document.getElementById('vt-msg'), box = document.getElementById('vt-confirm'), file = document.getElementById('vt-file');
+    function msg(t){ msgEl.textContent = t; msgEl.hidden = !t; }
+    document.getElementById('vt-save').addEventListener('click', function(){ exportData(msg); });
+    document.getElementById('vt-load').addEventListener('click', function(){ file.value = ''; file.click(); });
+    file.addEventListener('change', function(){ if(file.files && file.files[0]) readFile(file.files[0], msg, box); });
+    document.getElementById('vt-no').addEventListener('click', function(){ pendingImport = null; box.hidden = true; msg(''); });
+    document.getElementById('vt-go').addEventListener('click', function(){
+      if(!pendingImport) return;
+      keysToSave().forEach(function(k){ lsDel(k); });
+      pendingImport.keys.forEach(function(k){ lsSet(k, pendingImport.data[k]); });
+      lsSet(FLAG, JSON.stringify(info));
+      msg('読みこみました。画面を読み直します…');
+      setTimeout(function(){ location.reload(); }, 400);
+    });
+  }
+
+  function init(){
+    mark(); addCard();
+    var chip = document.createElement('div'); chip.className = 'vt-chip noprint'; chip.textContent = 'TEST ' + info.id; chip.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(chip);
+    if(fresh) setTimeout(function(){ toast('テストモードではじめました。メールアドレスやパスワードは、いりません。データは、この端末のブラウザの中に保存されます。テスト用のIDは「' + info.id + '」です(設定で、いつでも見られます)。'); }, 1200);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 </script>
