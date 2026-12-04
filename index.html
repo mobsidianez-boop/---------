@@ -836,6 +836,17 @@ var SUPABASE_ANON_KEY = 'sb_publishable_0KEtC4pQPpcHtZuCmjIM9w_NleW7vAF';
   .rm-note{ background:var(--sea-soft); border-radius:12px; padding:11px 14px; font-size:.86rem; margin:4px 0 0; }
   .rm-disclaimer{ font-size:.76rem; color:var(--muted); margin:14px 0 0; line-height:1.7; }
   .rm-foot{ margin-top:14px; }
+  .rm-refs{ margin-top:22px; padding:14px 16px; border:1.5px dashed var(--line); border-radius:14px; background:var(--paper-raise); }
+  .rm-refs h4{ margin:0 0 4px; font-size:.98rem; }
+  .rm-refs-n{ margin:0 0 10px; font-size:.76rem; color:var(--muted); line-height:1.7; }
+  .rm-refs-empty{ margin:0; font-size:.84rem; color:var(--ink-soft); }
+  .rm-refs ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .rm-refs li{ display:flex; flex-direction:column; gap:2px; border-top:1px solid var(--line); padding-top:10px; min-width:0; }
+  .rm-refs li:first-child{ border-top:0; padding-top:0; }
+  .rm-refs a{ color:var(--sea); font-weight:700; font-size:.9rem; overflow-wrap:anywhere; }
+  .rm-refs li span{ font-size:.84rem; color:var(--ink); line-height:1.6; }
+  .rm-refs li small{ font-size:.72rem; color:var(--muted); overflow-wrap:anywhere; }
+  .bubble a.rm-link{ color:var(--sea); text-decoration:underline; overflow-wrap:anywhere; word-break:break-all; }
   .rm-foot .btn{ padding:9px 16px; font-size:.82rem; }
   .rm-empty{ text-align:center; color:var(--ink-soft); padding:40px 10px; font-size:.92rem; line-height:1.8; }
   .rm-skel{ display:flex; flex-direction:column; gap:12px; margin-top:6px; }
@@ -5556,6 +5567,8 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     lines.push('【返信の形式(厳守)】');
     lines.push('1. 返信本文は日本語で2〜4文まで。見出し・箇条書き・長い説明は禁止。ロードマップの中身を本文に書き写さないこと。');
     lines.push('2. 質問は1回につき1つだけ。');
+    lines.push('2-2. 【先まわりの提案(最重要)】生徒は「次に何を決めればいいか」が分からないことが多い。生徒に任せきりにせず、返信のたびに、本文の最後で「次に決めるとよいこと」を、あなたから1つ具体的に提案すること。「次は〇〇を決めましょう。たとえば…」の形にして、<quick> にその答えの候補を2〜4個入れ、タップだけで答えられるようにする。決める順番の目安は、学年 → 学部・学科 → 入試方式(推薦・総合型・一般) → 評定や得意不得意 → オープンキャンパス・奨学金・学費・出願時期の準備 → 小論文・面接の準備。すでに決まったことは聞き直さず、次へ進むこと。生徒が「わからない」と答えたら、選びやすい例や判断のものさしをあなたが示し、仮に決めて先へ進めてよい。「次に何をすればいいか、教えて」と言われたときは、いま一番先にやるべきことを、理由を一言そえて1つだけ提案する。ロードマップを変えたときも、「次はこれ」と一言そえること。');
+    lines.push('2-3. 【リンクと参考資料置き場】生徒にリンク(https://…)を案内するときは、本文にURLを書き、同じ返信の末尾に <ref url="https://…" title="サイト名(15字以内)">そのリンクの説明を1文(40字以内)で</ref> を付ける(ロードマップの一番下の「参考資料置き場」に、アプリが自動で保存する)。URLは、上の facts に書かれているものか、あなたが確実に知っている大学の公式サイトのトップページなどだけにすること。ページの奥のURLを推測で作ってはいけない。確実なURLが分からないときは、URLを書かず、「大学名 学部一覧」のように検索する言葉を教える。細かいこと(カリキュラム・入試方式ごとの細かい条件・日程など)は、無理に答えきらず、公式サイトのリンクを案内して、生徒が自分で見られるようにしてよい。');
     lines.push('3. ロードマップに変更がある時だけ、本文のあとに <roadmap>{JSON}</roadmap> を付ける。付ける時は、変更後のロードマップ全体を出力し、変更しない項目の id と文面はそのまま保つこと。変更がなければ付けない。');
     lines.push('4. 生徒が答えやすい回答候補があるときは、最後に <quick>候補1|候補2|候補3</quick> を付ける(2〜4個、各12字以内)。自由に書いてほしい質問のときは付けない。');
     lines.push('5. 生徒がロードマップの項目をやり終えたと分かったときは、本文のあとに <done>s1,s3</done> のように、その項目の id をカンマ区切りで付ける(アプリが自動でその項目に完了のチェックを入れる)。やっぱりまだだった、間違えて終わったと言われたときは <undone>s2</undone> で外す。<done>・<undone> は <roadmap> を付けなくても単独で使える。');
@@ -5572,9 +5585,10 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     lines.push('【内容のルール】');
     lines.push('・上記に書かれていない具体的な出願締切日・倍率・偏差値・配点の数値を断定的に創作しないこと。日程が分からない場合は、アプリ内の「予定表」タブや大学公式サイトで確認する項目として入れること。');
     lines.push('・合格を保証するような断定はしないこと。');
+    if(ctx.direct && ctx.facUndecided) lines.push('【学部・学科が未定のときの「プチ診断」】生徒は学校を決めているが、学部・学科はまだ決めていない。たたき台を出して学年を聞いたあと、続けて、学部・学科を決めるための簡単な「プチ診断」をすること。1回に1問、<quick> で選ぶだけで答えられる質問を、全部で2〜3問まで(例: 好きな・得意な教科/将来やってみたい仕事のイメージ(人を支える・ものをつくる・社会を動かす・表現するなど)/学びたいことがあるか)。細かく聞きすぎず、「わからない」でも進めること。答えがそろったら、その大学にある学部・学科から、合いそうな候補を2〜3つ、それぞれ一言の理由つきで提案し、<quick> で選んでもらう。大学にある学部・学科は、上の facts の「学部の例」にあるものか、あなたが確実に知っているものだけを使い、作らないこと(分からないときは、公式サイトの学部一覧へのリンクを案内する)。学部・学科が決まったら、ロードマップの「学部・学科を絞る」の項目を <done> にし、その学部に合わせた項目を <add> で足すこと。違いの細かいところは、公式サイトを見るよう案内してよい。');
     if(ctx.direct) lines.push('・上の「アプリに載っている確かな情報」の日程は、香川大学のものです。生徒の志望先が香川大学でないときは、その日程を志望先のものとして使わず、志望先の日程は公式サイトで確認する項目にすること。');
     if(ctx.direct) lines.push('・この生徒は診断をしていないので、評定・小論文・面接などの条件は分かっていない。最初のたたき台は、一般的に必要になる準備(情報集め・出願方式の確認・評定・書類・試験対策)を中心に作り、この学校の具体的な入試方式や条件は「公式サイトで確認する」項目として入れること。');
-    lines.push('・最初の返信では、診断で分かっている条件(評定・小論文・面接・出願など)をもとに、優先順位をつけたたたき台を<roadmap>で出し、本文は「たたき台を作りました」の一言と、学年を尋ねる質問だけにすること(<quick>高1|高2|高3|その他</quick>を付ける)。');
+    lines.push('・最初の返信では、診断で分かっている条件(評定・小論文・面接・出願など)をもとに、優先順位をつけたたたき台を<roadmap>で出し、本文は「たたき台を作りました」の一言と、「これから、学年 → 学部・学科 → 入試方式 の順に、いっしょに決めていきましょう」のような見通しの一言と、最初の質問(学年)にすること(<quick>高1|高2|高3|その他</quick>を付ける)。');
     lines.push('・2回目以降は、生徒の答え(学年・得意不得意・使える時間など)に合わせてロードマップを調整し、本文では何をどう変えたかを短く伝えること。');
     lines.push('・生徒の返信のたびに、アプリから現在のロードマップの一覧(id付き・完了状況つき)が届く。チェック済み([済])の項目は完了として扱い、次にやることを優先して提案すること。id はこの一覧にあるものだけを使うこと。');
     lines.push('');
@@ -5608,7 +5622,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     if(!st || !st.roadmap.data) return;
     var store = rmStoreLoad();
     store.items[key] = { id:key, ctx:st.ctx, updatedAt:Date.now(),
-      roadmap:{ turns:st.roadmap.turns, display:st.roadmap.display, data:st.roadmap.data, quick:st.roadmap.quick || [] } };
+      roadmap:{ turns:st.roadmap.turns, display:st.roadmap.display, data:st.roadmap.data, quick:st.roadmap.quick || [], refs:st.roadmap.refs || [] } };
     var ids = Object.keys(store.items).sort(function(a, b){ return store.items[b].updatedAt - store.items[a].updatedAt; });
     ids.slice(5).forEach(function(id){ delete store.items[id]; });
     rmStoreWrite();
@@ -5711,8 +5725,66 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     var closers = safeStack.slice().reverse().map(function(c){ return c === '{' ? '}' : ']'; }).join('');
     try{ return rmNormalize(JSON.parse(str.slice(0, safe) + closers)); }catch(e){ return null; }
   }
+  /* ---- 参考資料(会話に出てきたリンク)の置き場 ---- */
+  function rmSafeUrl(u){
+    u = String(u || '').trim().replace(/[)\]」』、。,.]+$/, '');
+    if(!/^https:\/\/[^\s"'<>]+$/.test(u) || u.length > 400) return '';
+    try{
+      var x = new URL(u);
+      if(x.protocol !== 'https:' || x.username || x.password || x.hostname.indexOf('.') < 0) return '';
+      return x.href;
+    }catch(e){ return ''; }
+  }
+  function rmApplyRefs(rm, refs, text){
+    if(!rm.refs) rm.refs = [];
+    var added = [], seen = {};
+    function put(r){
+      if(!r || !r.url || seen[r.url]) return; seen[r.url] = 1;
+      var old = null; rm.refs.forEach(function(x){ if(x.url === r.url) old = x; });
+      if(old){ if(r.note && (!old.note || old.auto)){ old.note = r.note; old.auto = false; } if(r.title && !old.title) old.title = r.title; return; }
+      rm.refs.push({ url:r.url, title:r.title || '', note:r.note || '', auto:!!r.auto, at:Date.now() }); added.push(r);
+    }
+    (refs || []).forEach(put);
+    /* <ref>を付け忘れても、本文に出てきたリンクは置き場に入れる */
+    (String(text || '').match(/https:\/\/[^\s　<>"']+/g) || []).forEach(function(u){ var su = rmSafeUrl(u); if(su) put({ url:su, title:'', note:'会話に出てきたリンクです。', auto:true }); });
+    if(rm.refs.length > 40) rm.refs = rm.refs.slice(-40);
+    return added;
+  }
+  function rmRefsHtml(rm){
+    var refs = (rm && rm.refs) || [];
+    var h = '<section class="rm-refs" aria-label="参考資料置き場"><h4>参考資料置き場</h4><p class="rm-refs-n">AIとの会話に出てきたリンクが、ここにたまります。AIが示したリンクなので、開く前にアドレスを確かめて、日程や条件は大学の公式サイトで確認してください。</p>';
+    if(!refs.length){ h += '<p class="rm-refs-empty">まだありません。AIに「公式サイトのリンクを教えて」と聞いてみましょう。</p></section>'; return h; }
+    h += '<ul>';
+    refs.slice().reverse().forEach(function(r){
+      var host = ''; try{ host = new URL(r.url).hostname; }catch(e){ /* no-op */ }
+      h += '<li><a href="' + rmEsc(r.url) + '" target="_blank" rel="noopener noreferrer">' + rmEsc(r.title || host || r.url) + '</a>' + (r.note ? '<span>' + rmEsc(r.note) + '</span>' : '') + (r.title ? '<small>' + rmEsc(host) + '</small>' : '') + '</li>';
+    });
+    return h + '</ul></section>';
+  }
+  /* 文章の中のURLを、押せるリンクにする(textContentのまま、安全に作る) */
+  function rmLinkify(el){
+    var nodes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n;
+    while((n = w.nextNode())) nodes.push(n);
+    nodes.forEach(function(t){
+      var txt = t.nodeValue; if(txt.indexOf('https://') < 0) return;
+      var re = /https:\/\/[^\s　<>"']+/g, last = 0, m, frag = document.createDocumentFragment(), any = false;
+      while((m = re.exec(txt))){
+        var raw = m[0], su = rmSafeUrl(raw); if(!su) continue;
+        var tail = raw.slice(raw.replace(/[)\]」』、。,.]+$/, '').length);
+        frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+        var a = document.createElement('a'); a.href = su; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'rm-link'; a.textContent = raw.slice(0, raw.length - tail.length);
+        frag.appendChild(a); if(tail) frag.appendChild(document.createTextNode(tail));
+        last = m.index + raw.length; any = true;
+      }
+      if(!any) return;
+      frag.appendChild(document.createTextNode(txt.slice(last)));
+      t.parentNode.replaceChild(frag, t);
+    });
+  }
   function rmSplit(raw){
-    var out = { text:'', roadmap:null, partial:null, quick:[], done:[], undone:[], details:[], adds:[], subs:[], dues:[] };
+    /* AIが開きタグを閉じタグで書いてしまったとき(</quick>…</quick>)や、同じ開きタグを2回書いたときを直す */
+    raw = String(raw || '').replace(/<\/(quick|done|undone|due)>([\s\S]*?)<\/\1>/g, '<$1>$2</$1>').replace(/<(quick|done|undone|due)>([^<]*?)<\1>/g, '<$1>$2</$1>');
+    var out = { text:'', roadmap:null, partial:null, quick:[], done:[], undone:[], details:[], adds:[], subs:[], dues:[], refs:[] };
     function ids(tag){
       var m = raw.match(new RegExp('<' + tag + '>([\\s\\S]*?)<\\/' + tag + '>'));
       return m ? m[1].split(/[,、，\s]+/).map(function(x){ return x.trim(); }).filter(Boolean).slice(0, 12) : [];
@@ -5725,11 +5797,13 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     while((sm = sre.exec(raw))){ var sa = attrs(sm[1]); if(sa.parent && sm[2].trim()) out.subs.push({ parent:sa.parent, id:sa.id || '', text:sm[2].trim() }); }
     var am, are = /<add\b([^>]*)>([\s\S]*?)<\/add>/g;
     while((am = are.exec(raw))){ var aa = attrs(am[1]); if(am[2].trim()) out.adds.push({ phase:aa.phase || '', tag:aa.tag || '', id:aa.id || '', due:aa.due || '', text:am[2].trim() }); }
+    var fm, fre = /<ref\b([^>]*)>([\s\S]*?)<\/ref>/g;
+    while((fm = fre.exec(raw))){ var fa = attrs(fm[1]); var fu = rmSafeUrl(fa.url || ''); if(fu) out.refs.push({ url:fu, title:(fa.title || '').trim().slice(0, 40), note:fm[2].replace(/\s+/g, ' ').trim().slice(0, 80) }); }
     var um = raw.match(/<due>([\s\S]*?)<\/due>/);
     if(um) um[1].split(/[,、，\s]+/).forEach(function(pair){ var q = pair.match(/^([^=:]+)[=:](\d{4}-\d{1,2}-\d{1,2})$/); if(q) out.dues.push({ id:q[1].trim(), due:q[2] }); });
     var qm = raw.match(/<quick>([\s\S]*?)<\/quick>/);
     if(qm) out.quick = qm[1].split(/[|｜\n]/).map(function(x){ return x.trim(); }).filter(Boolean).slice(0, 4);
-    out.text = raw.replace(/<roadmap>[\s\S]*?(?:<\/roadmap>|$)/, '').replace(/<quick>[\s\S]*?(?:<\/quick>|$)/, '').replace(/<done>[\s\S]*?(?:<\/done>|$)/, '').replace(/<undone>[\s\S]*?(?:<\/undone>|$)/, '').replace(/<due>[\s\S]*?(?:<\/due>|$)/, '').replace(/<detail\b[\s\S]*?(?:<\/detail>|$)/g, '').replace(/<add\b[\s\S]*?(?:<\/add>|$)/g, '').replace(/<sub\b[\s\S]*?(?:<\/sub>|$)/g, '').replace(/<[a-z\/]*$/i, '').trim();
+    out.text = raw.replace(/<roadmap>[\s\S]*?(?:<\/roadmap>|$)/, '').replace(/<quick>[\s\S]*?(?:<\/quick>|$)/, '').replace(/<done>[\s\S]*?(?:<\/done>|$)/, '').replace(/<undone>[\s\S]*?(?:<\/undone>|$)/, '').replace(/<due>[\s\S]*?(?:<\/due>|$)/, '').replace(/<detail\b[\s\S]*?(?:<\/detail>|$)/g, '').replace(/<add\b[\s\S]*?(?:<\/add>|$)/g, '').replace(/<sub\b[\s\S]*?(?:<\/sub>|$)/g, '').replace(/<ref\b[\s\S]*?(?:<\/ref>|$)/g, '').replace(/<[a-z\/]*$/i, '').replace(/<\/?(?:roadmap|quick|done|undone|due|detail|add|sub|ref)\b[^>]*>/g, '').trim();
     var rm = raw.match(/<roadmap>([\s\S]*?)<\/roadmap>/);
     if(rm){ out.roadmap = rmParse(rm[1]); }
     else{
@@ -5883,7 +5957,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
       var saved = rmStoreLoad().items[key];
       var r = saved && saved.roadmap;
       st = { ctx: ctx, chat:{turns:null, display:[], busy:false},
-             roadmap:{ turns: r ? r.turns : null, display: r ? r.display : [], data: r ? r.data : null, quick: r ? (r.quick || []) : [], busy:false } };
+             roadmap:{ turns: r ? r.turns : null, display: r ? r.display : [], data: r ? r.data : null, quick: r ? (r.quick || []) : [], refs: r ? (r.refs || []) : [], busy:false } };
       aiStates[key] = st;
     }else{
       st.ctx = ctx;
@@ -6279,6 +6353,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     if(data.note) h += '<p class="rm-note">' + rmEsc(data.note) + '</p>';
     h += '<p class="rm-disclaimer">AIが作った目安のたたき台です。出願日程や条件は、必ず大学公式サイトと「予定表」タブで確認してください。項目をタップするとチェックできます。</p>';
     h += '<div class="rm-foot"><button type="button" class="btn ghost" id="rm-reset">最初からつくり直す</button></div>';
+    h += rmRefsHtml(rm);
     rmMapEl.innerHTML = h;
     rmMapEl.scrollTop = top;
     document.getElementById('rm-tab-prog').textContent = c.done + '/' + c.total;
@@ -6424,6 +6499,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
   }
   function appendRmBubble(role, text, pending, updated, note){
     var b = appendAIBubble(aiRoadmapLog, role, text, pending);
+    if(!pending) rmLinkify(b);
     if(note){
       var nb = document.createElement('span'); nb.className = 'rm-aidone'; nb.style.whiteSpace = 'pre-wrap'; nb.textContent = note;
       b.appendChild(nb);
@@ -6438,8 +6514,13 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
   function renderRmQuick(st){
     rmQuickEl.innerHTML = '';
     var rm = st.roadmap;
-    if(rm.busy || aiCapabilityUnavailable || !rm.quick || !rm.quick.length) return;
-    rm.quick.forEach(function(q){
+    if(rm.busy || aiCapabilityUnavailable) return;
+    /* 次に何をすればいいか分からない人のために、いつでも押せる「次の提案をもらう」ボタンを、最後にそえる */
+    var HELP = '次に何をすればいいか、教えて';
+    var chips = (rm.quick || []).filter(function(q){ return q !== HELP; }).slice(0, 4);
+    if(rm.data) chips.push(HELP);
+    if(!chips.length) return;
+    chips.forEach(function(q){
       var b = document.createElement('button');
       b.type = 'button'; b.textContent = q;
       b.addEventListener('click', function(){ submitRoadmapText(q); });
@@ -6492,7 +6573,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
         }
       });
       var p = rmSplit(res.text);
-      if(!p.text && !p.roadmap && !p.done.length && !p.undone.length && !p.details.length && !p.adds.length && !p.subs.length && !p.dues.length) throw {code:'empty_completion', debug:'形式不一致 '+String(res.text).length+'字: '+String(res.text).slice(0,300)};
+      if(!p.text && !p.roadmap && !p.done.length && !p.undone.length && !p.details.length && !p.adds.length && !p.subs.length && !p.dues.length && !p.refs.length) throw {code:'empty_completion', debug:'形式不一致 '+String(res.text).length+'字: '+String(res.text).slice(0,300)};
       var updated = false;
       if(p.roadmap){
         var m = rmMerge(hadData ? rm.data : null, p.roadmap);
@@ -6505,6 +6586,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
       var subAdds = rmApplySubs(rm.data, p.subs);
       var detHits = rmApplyDetails(rm.data, p.details);
       var dueHits = rmApplyDues(rm.data, p.dues);
+      var refAdds = rmApplyRefs(rm, p.refs, p.text);
       addedIts.forEach(function(i){ rmFresh[i.id] = 1; });
       subAdds.forEach(function(x){ rmFresh[x.id] = 1; rmSubNew[x.parent] = 1; });
       detHits.forEach(function(d){ rmDetailNew[d.id] = 1; });
@@ -6515,6 +6597,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
       if(!hadData && rm.data) rm.data.phases.forEach(function(ph){ ph.items.forEach(function(i){ if(i.due) newDated++; }); });
       var dueCnt = dueHits.length + newDated + addedIts.filter(function(i){ return i.due; }).length;
       if(dueCnt) aiNote += (aiNote ? '\n' : '') + '📅 ' + dueCnt + '件に目安の日付を付けました(予定表に自動で載ります)';
+      if(refAdds.length) aiNote += (aiNote ? '\n' : '') + '🔗 参考資料置き場に入れました(ロードマップの一番下): ' + refAdds.slice(0, 3).map(function(r){ var h = ''; try{ h = new URL(r.url).hostname; }catch(e){ /* no-op */ } return '「' + (r.title || h) + '」'; }).join(' ');
       if(detHits.length) aiNote += (aiNote ? '\n' : '') + '📎 「詳しく」にまとめました: ' + detHits.map(function(d){ return '「' + d.label + '」'; }).join(' ');
       if(chk.done.length) aiNote += (aiNote ? '\n' : '') + '✓ 完了にしました: ' + chk.done.map(function(i){ return '「' + i.text + '」'; }).join(' ');
       if(chk.undone.length) aiNote += (aiNote ? '\n' : '') + '↩ 未完了に戻しました: ' + chk.undone.map(function(i){ return '「' + i.text + '」'; }).join(' ');
@@ -6523,7 +6606,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
       rmAiChecked = {};
       chk.done.forEach(function(i){ rmAiChecked[i.id] = 1; });
       chk.done.forEach(function(x){ if(x.parent) rmOpen['sub:' + x.parent] = true; });
-      if(chk.done.length || chk.undone.length || addedIts.length || detHits.length || subAdds.length || remArr.length || dueHits.length) updated = true;
+      if(chk.done.length || chk.undone.length || addedIts.length || detHits.length || subAdds.length || remArr.length || dueHits.length || refAdds.length) updated = true;
       rm.turns.push({role:'assistant', content: res.text});
       var shown = p.text || (updated ? (aiNote ? '' : 'ロードマップを更新しました。') : '');
       rm.display.push({role:'assistant', text: shown, note: aiNote, updated: updated});
@@ -10109,11 +10192,17 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
           if(sv) facts.push('推薦入試(' + sv.y + '・' + (sv.st === '確認済み' ? '公式などで確認' : '一部のみ確認') + '): ' + sv.s + ' 評定・日程は、大学の最新の募集要項で確認するよう案内すること。');
           var dt = window.vaylNearbyDet && window.vaylNearbyDet[uni];
           if(dt && dt.tuition) dt.tuition.slice(0, 3).forEach(function(t){ facts.push('学費(' + t[2] + '): ' + t[0] + ' ' + t[1]); });
+          /* 確認ずみのリンク(会話で案内してよい) */
+          var links = [], seenU = {};
+          function addL(url, label){ if(url && /^https:\/\//.test(url) && !seenU[url] && links.length < 6){ seenU[url] = 1; links.push(label + ' ' + url); } }
+          if(sv) sv.e.forEach(function(e){ addL(e[6], '推薦入試のページ(' + e[5] + '):'); });
+          if(dt){ (dt.facts || []).forEach(function(f){ addL(f[2], f[0] + 'の出典ページ:'); }); (dt.tuition || []).forEach(function(t){ addL(t[3], '学費の出典ページ:'); }); }
+          if(links.length) facts.push('確認ずみのリンク(会話で案内してよい。<ref> を付けること): ' + links.join(' / '));
         }else{
           facts.push('この学校・学部の詳しいデータは、このアプリには入っていない。知っていることを話すときは「公式サイトで確認が必要」と添え、入試日程・評定の基準・倍率・学費などの数字を創作しないこと。聞いたことがない学校なら、知らないと正直に伝え、学部や入試方式を生徒に尋ねること。');
         }
         if(!fac) facts.push('学部・学科は、まだ決まっていない(または入力されていない)。最初のたたき台では、学部・学科は決めつけず、「学部・学科をしぼる」ことも項目に入れてよい。');
-        return { kind: senmon ? '専門学校' : '大学', direct:true, key:'direct|' + uni + '|' + (fac || '未定'), uniName:uni, faculty: fac || '学部・学科は未定', facts:facts };
+        return { kind: senmon ? '専門学校' : '大学', direct:true, facUndecided:!fac, key:'direct|' + uni + '|' + (fac || '未定'), uniName:uni, faculty: fac || '学部・学科は未定', facts:facts };
       }
       form.addEventListener('submit', function(ev){
         ev.preventDefault();
