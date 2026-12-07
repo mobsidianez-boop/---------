@@ -527,6 +527,31 @@ html.hev-lock, html.hev-lock body{ overflow:hidden; }
 .mc-cmp small{ font-size:.72rem; }
 .mc-cmp-t{ font-size:.7rem; font-weight:800; color:var(--ink); background:var(--paper); border-radius:999px; padding:1px 8px; }
 
+/* ===== アイコンツアー ===== */
+.tour-block{ position:fixed; inset:0; z-index:6000; background:transparent; }
+.tour-ring{ position:fixed; z-index:6001; border-radius:14px; pointer-events:none; box-shadow:0 0 0 9999px rgba(6,16,36,.62), 0 0 0 3px var(--terracotta); transition:left .28s ease, top .28s ease, width .28s ease, height .28s ease; }
+.tour-bub{ position:fixed; z-index:6002; box-sizing:border-box; background:var(--paper-raise); color:var(--ink); border:1px solid var(--line); border-radius:16px; padding:14px 16px 12px; box-shadow:0 14px 40px rgba(0,0,0,.4); --tour-ay:20px; transition:top .28s ease; }
+.tour-arrow{ position:absolute; left:-8px; top:var(--tour-ay); width:14px; height:14px; background:var(--paper-raise); border-left:1px solid var(--line); border-bottom:1px solid var(--line); transform:rotate(45deg); }
+.tour-n{ font-size:.72rem; font-weight:800; color:var(--accent-ink); letter-spacing:.08em; font-variant-numeric:tabular-nums; }
+.tour-bub h3{ margin:2px 0 6px; font-family:"Shippori Mincho",serif; font-size:1.1rem; }
+.tour-bub p{ margin:0 0 12px; font-size:.88rem; line-height:1.8; color:var(--ink-soft); }
+.tour-lock{ display:block; margin-top:6px; font-size:.78rem; font-weight:700; color:var(--accent-ink); }
+.tour-act{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.tour-act > span{ display:flex; gap:8px; margin-left:auto; }
+.tour-act .btn{ padding:9px 16px; min-height:40px; }
+.tour-skip{ font:inherit; font-size:.8rem; color:var(--muted); background:none; border:0; padding:8px 4px; cursor:pointer; text-decoration:underline; text-underline-offset:3px; min-height:40px; }
+.tour-bub button:focus-visible{ outline:2px solid var(--sea); outline-offset:2px; }
+@media (prefers-reduced-motion:reduce){ .tour-ring, .tour-bub{ transition:none; } }
+/* ツアー中は、メニューをかくす他のポップアップ(はじめの案内・お知らせ)を、ひっこめる */
+html.tour-on .ob, html.tour-on .vt-toast, html.tour-on #jn-toast{ visibility:hidden !important; }
+
+/* ホーム右上の、ちいさな「?」(アイコンツアーをもう一度) */
+#panel-home{ position:relative; }
+.home-help{ position:absolute; top:7px; right:80px; z-index:3; width:28px; height:28px; padding:0; border-radius:50%; border:1.5px solid var(--line); background:var(--paper-raise); color:var(--ink-soft); font:inherit; font-size:.9rem; font-weight:800; line-height:1; cursor:pointer; box-shadow:var(--shadow); }
+.home-help::before{ content:""; position:absolute; inset:-8px; }
+@media (hover:hover){ .home-help:hover{ color:var(--sea); border-color:var(--sea); } }
+.home-help:focus-visible{ outline:2px solid var(--sea); outline-offset:2px; }
+
 /* ===== 情報ターミナル(入口)・勉強できる場所 ===== */
 .tm-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; margin:6px 0 14px; }
 .tm-card{ position:relative; text-align:left; font:inherit; color:var(--ink); background:var(--paper-raise); border:1.5px solid var(--line); border-radius:18px; padding:18px; display:flex; flex-direction:column; gap:8px; cursor:pointer; min-height:56px; transition:transform .15s, border-color .15s, box-shadow .15s; }
@@ -3426,6 +3451,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
 
   <!-- ===================== ホーム ===================== -->
   <section class="panel active" id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="0">
+    <button type="button" class="home-help" id="home-help" aria-label="アイコンの説明を、もう一度見る" title="アイコンの説明を、もう一度見る">?</button>
     <div class="homebrand"><span class="vy-logo" role="img" aria-label="VAYL"><svg class="vy-icon" aria-hidden="true" focusable="false" width="40" height="40" viewBox="0 0 120 120"><defs>
 
 <linearGradient id="vy-tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#102C54"/><stop offset="0.6" stop-color="#0B1F3E"/><stop offset="1" stop-color="#0A3A66"/></linearGradient>
@@ -4166,6 +4192,8 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
       <h3>チュートリアル</h3>
       <p class="set-note" style="margin:0 0 14px">はじめて開いたときだけ出る、「海を渡らなくても、香川で見つかる道がある。」の案内を、もう一度見られます。</p>
       <button type="button" class="btn primary" id="set-intro">チュートリアルを見る</button>
+      <p class="set-note" style="margin:14px 0 10px">左のメニューのアイコンが、それぞれ何の機能なのか、吹き出しで1つずつ説明します(チュートリアルの最後にも出ます)。</p>
+      <button type="button" class="btn ghost" id="set-tour">アイコンの説明を見る</button>
     </div>
     <div class="card set-card">
       <h3>データの扱い(プライバシー)</h3>
@@ -10545,8 +10573,13 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
         }
         h += '<div class="hd-actions"><button type="button" class="hd-link" data-go="roadmaps">ロードマップ全体を見る →</button><span class="hd-prog">全体 ' + c.done + ' / ' + c.total + ' 完了</span></div>';
       }else{
-        h += '<p class="hd-empty">まだロードマップがありません。診断をして、結果から学校の「目標にする」を選び、「診断」の中の「診断結果」からロードマップを作ると、やることの道すじができます。</p>' +
-          '<div class="hd-actions"><button type="button" class="btn primary" data-go="shindan">診断をえらぶ</button></div>';
+        if(list().length){
+          h += '<p class="hd-empty">目標の学校が決まりました。「診断」の中の「診断結果」からロードマップを作ると、やることの道すじができます。</p>' +
+            '<div class="hd-actions"><button type="button" class="btn primary" data-go="results">ロードマップを作る</button></div>';
+        }else{
+          h += '<p class="hd-empty">まだロードマップがありません。診断をして、結果から学校の「目標にする」を選び、「診断」の中の「診断結果」からロードマップを作ると、やることの道すじができます。</p>' +
+            '<div class="hd-actions"><button type="button" class="btn primary" data-go="shindan">診断をえらぶ</button></div>';
+        }
       }
       h += '</section>';
       /* 近づいている予定 */
@@ -10560,8 +10593,8 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
           '<div class="hd-actions"><button type="button" class="btn ghost" data-go="schedule">予定表をひらく</button></div>';
       }
       h += '</section>';
-      /* 診断の状況 */
-      h += '<section class="hd-card hd-wide" aria-label="診断の状況"><h2><span class="eyebrow-dot"></span>診断の状況</h2><div class="hd-diag">' +
+      /* 診断の状況(目標の学校を決めたあとは、出さない) */
+      if(!list().length) h += '<section class="hd-card hd-wide" aria-label="診断の状況"><h2><span class="eyebrow-dot"></span>診断の状況</h2><div class="hd-diag">' +
         ORDER.map(function(t){
           var st = sts[t], m = META[t];
           var nDone = list().filter(function(r){ return r.type === t; }).length;
@@ -15649,6 +15682,134 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(go, 700); }); else setTimeout(go, 700);
 })();
 </script>
+<script>
+/* ---- アイコンツアー: チュートリアルの最後に、左のメニューを1つずつ光らせて、吹き出しで「どれが何の機能か」を伝える ---- */
+(function(){
+  var ring = null, block = null, bub = null, steps = [], idx = 0, prevFocus = null, wasClosed = false, running = false, nav = null;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  var TEXT = {
+    home:     ['ホーム', 'いちばん最初の画面です。いま開催中の香川のイベントや、次にやることが出ます。'],
+    future:   ['理想の自分', 'なりたい自分を、えらぶだけで描けるカードです。進路を決めるときの「軸」になります。'],
+    roadmaps: ['ロードマップ', '目標の学校に向けて、やることの道すじをAIと作ると、ここに並びます。'],
+    shindan:  ['診断', '好みや成績、入試のしかたから、香川と近県の大学・専門学校を探します。気になる学校を「目標にする」と、進路が決まります。'],
+    more:     ['もっと見る', 'ここを押すと、残りのメニュー(情報ターミナルと予定表)が出ます。'],
+    info:     ['情報ターミナル', '香川の調べもの置き場です。気になることから探す・県内の就職先・奨学金・通学・近県の大学・勉強できる場所・イベントが入っています。'],
+    schedule: ['予定表', 'オープンキャンパスや提出日などの予定を入れます。ロードマップの日付や、気になったイベントも並びます。'],
+    settings: ['設定', '昼と夜の切りかえ、音量、アカウント、このツアーをもう一度見ること、データの初期化ができます。']
+  };
+  function visible(el){ return !!el && !el.hidden && el.offsetParent !== null && getComputedStyle(el).display !== 'none'; }
+  function target(k){ return k === 'more' ? $('nav-more') : $('tab-' + k); }
+  function build(){
+    steps = [];
+    ['home', 'future', 'roadmaps', 'shindan', 'more', 'info', 'schedule', 'settings'].forEach(function(k){
+      var el = target(k);
+      if(k === 'info' || k === 'schedule'){ if(el) steps.push(k); return; }   /* ふだんは、たたまれていて見えない。ツアーの間だけ開く */
+      if(visible(el)) steps.push(k);
+    });
+  }
+  function make(){
+    if(ring) return;
+    block = document.createElement('div'); block.className = 'tour-block'; block.setAttribute('aria-hidden', 'true');
+    ring = document.createElement('div'); ring.className = 'tour-ring'; ring.setAttribute('aria-hidden', 'true');
+    bub = document.createElement('div'); bub.className = 'tour-bub'; bub.setAttribute('role', 'dialog'); bub.setAttribute('aria-modal', 'true'); bub.setAttribute('aria-labelledby', 'tour-t'); bub.setAttribute('aria-describedby', 'tour-d');
+    document.body.appendChild(block); document.body.appendChild(ring); document.body.appendChild(bub);
+    bub.addEventListener('click', function(ev){
+      var a = ev.target.closest ? ev.target.closest('[data-tour]') : null; if(!a) return;
+      var k = a.getAttribute('data-tour');
+      if(k === 'next'){ if(idx >= steps.length - 1) end(); else { idx++; show(); } }
+      else if(k === 'prev'){ if(idx > 0){ idx--; show(); } }
+      else end();
+    });
+    bub.addEventListener('keydown', function(ev){
+      if(ev.key === 'Tab'){
+        var f = bub.querySelectorAll('button:not([disabled])'); if(!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if(ev.shiftKey && document.activeElement === first){ ev.preventDefault(); last.focus(); }
+        else if(!ev.shiftKey && document.activeElement === last){ ev.preventDefault(); first.focus(); }
+      }
+    });
+  }
+  function place(){
+    if(!running) return;
+    var k = steps[idx], el = target(k); if(!visible(el) || !ring) return;
+    try{ el.scrollIntoView({ block:'nearest' }); }catch(e){ /* no-op */ }
+    var r = el.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight;
+    ring.style.left = (r.left - 4) + 'px'; ring.style.top = (r.top - 4) + 'px'; ring.style.width = (r.width + 8) + 'px'; ring.style.height = (r.height + 8) + 'px';
+    var nr = nav ? nav.closest('.sidenav') : null, rail = nr ? nr.getBoundingClientRect().right : r.right;
+    var left = rail + 14, w = Math.max(200, Math.min(320, vw - left - 12));
+    bub.style.width = w + 'px'; bub.style.left = left + 'px';
+    var bh = bub.offsetHeight, cy = r.top + r.height / 2;
+    var top = Math.max(10, Math.min(vh - bh - 10, cy - 34));
+    bub.style.top = top + 'px';
+    bub.style.setProperty('--tour-ay', Math.max(14, Math.min(bh - 30, cy - top - 8)) + 'px');
+  }
+  function show(){
+    var k = steps[idx], el = target(k), t = TEXT[k];
+    if(k === 'info' || k === 'schedule'){ if(nav) nav.classList.remove('more-closed'); }
+    var locked = el && el.classList.contains('jn-off');
+    var last = idx >= steps.length - 1;
+    bub.innerHTML = '<span class="tour-arrow" aria-hidden="true"></span>'
+      + '<div class="tour-n" aria-hidden="true">' + (idx + 1) + ' / ' + steps.length + '</div>'
+      + '<h3 id="tour-t">' + esc(t[0]) + '</h3>'
+      + '<p id="tour-d">' + esc(t[1]) + (locked ? '<span class="tour-lock">はじめの4つの手順が終わると、使えるようになります。</span>' : '') + '</p>'
+      + '<div class="tour-act"><button type="button" class="tour-skip" data-tour="end">' + (last ? '' : 'とばす') + '</button>'
+      + '<span>' + (idx > 0 ? '<button type="button" class="btn ghost" data-tour="prev">もどる</button>' : '') + '<button type="button" class="btn primary" data-tour="next">' + (last ? 'おわる' : 'つぎへ') + '</button></span></div>';
+    var skip = bub.querySelector('.tour-skip'); if(last && skip) skip.style.visibility = 'hidden';
+    place();
+    var nb = bub.querySelector('[data-tour="next"]'); if(nb) nb.focus({ preventScroll:true });
+    setTimeout(place, 60);
+  }
+  function onKey(ev){
+    if(!running) return;
+    if(ev.key === 'Escape'){ ev.preventDefault(); end(); }
+    else if(ev.key === 'ArrowRight'){ ev.preventDefault(); if(idx < steps.length - 1){ idx++; show(); } }
+    else if(ev.key === 'ArrowLeft'){ ev.preventDefault(); if(idx > 0){ idx--; show(); } }
+  }
+  function start(){
+    if(running) return;
+    nav = $('sidenav-items'); if(!nav) return;
+    var intro = $('home-intro'); if(intro && !intro.hidden) return;
+    build(); if(steps.length < 2) return;
+    wasClosed = nav.classList.contains('more-closed');
+    prevFocus = document.activeElement; running = true; idx = 0; make();
+    document.documentElement.classList.add('tour-on');
+    document.addEventListener('keydown', onKey, true);
+    window.addEventListener('resize', place);
+    show();
+  }
+  function end(){
+    if(!running) return;
+    running = false;
+    document.removeEventListener('keydown', onKey, true); window.removeEventListener('resize', place);
+    document.documentElement.classList.remove('tour-on');
+    [block, ring, bub].forEach(function(e){ if(e && e.parentNode) e.parentNode.removeChild(e); }); block = ring = bub = null;
+    var more = $('nav-more');
+    if(wasClosed && nav && more && !more.hidden) nav.classList.add('more-closed');   /* もとのとおり、たたむ */
+    try{ if(prevFocus && prevFocus.focus && document.contains(prevFocus)) prevFocus.focus({ preventScroll:true }); }catch(e){ /* no-op */ }
+  }
+  window.vaylTour = { start:start, end:end, running:function(){ return running; } };
+
+  /* チュートリアル(はじめの案内)を閉じたら、つづけてツアーをはじめる */
+  function watchIntro(){
+    var intro = $('home-intro'); if(!intro || typeof MutationObserver === 'undefined') return;
+    new MutationObserver(function(){
+      if(intro.hidden && intro.classList.contains('out')){ setTimeout(function(){ if(window.goTab) window.goTab('home'); start(); }, 350); }
+    }).observe(intro, { attributes:true, attributeFilter:['hidden'] });
+  }
+  function wireSettings(){
+    var b = $('set-tour'); if(!b) return;
+    b.addEventListener('click', function(){ if(window.goTab) window.goTab('home'); setTimeout(start, 250); });
+  }
+  function wireHelp(){
+    var h = $('home-help'); if(!h) return;
+    h.addEventListener('click', function(){ if(window.vaylTour) window.vaylTour.start(); });
+  }
+  function go(){ watchIntro(); wireSettings(); wireHelp(); }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+</script>
+
 <script>
 /* 近県の大学(岡山・徳島・愛媛・高知・広島・兵庫・大阪) ― ベネッセ マナビジョン 2027年度入試対応 偏差値一覧(2026年度3年生6月マーク) */
 (function(){
