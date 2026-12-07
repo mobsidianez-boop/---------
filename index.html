@@ -443,6 +443,69 @@ mark.in-hl{ background:var(--sea-soft); color:inherit; border-radius:3px; paddin
 
 @media (max-width:560px){ .cal-it{ flex-wrap:wrap; } .cal-it .b{ flex:1 1 70%; } .cal-it .a{ flex:1 1 100%; justify-content:flex-start; padding-left:18px; } }
 
+/* ===== ホーム: いま開催中のイベント ===== */
+.hev[hidden]{ display:none; }
+.hev{ margin:0 0 18px; background:var(--paper-raise); border:1px solid var(--line); border-radius:20px; padding:14px 14px 12px; box-shadow:var(--shadow); min-width:0; }
+.hev-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+.hev-eyebrow{ display:inline-block; font-size:.68rem; font-weight:800; letter-spacing:.14em; color:var(--accent-ink); }
+.hev-head h3{ margin:0; font-family:"Shippori Mincho",serif; font-size:1.15rem; color:var(--ink); }
+.hev-all{ font:inherit; font-size:.82rem; font-weight:700; color:var(--sea); background:none; border:0; padding:8px 4px; cursor:pointer; min-height:40px; text-decoration:underline; text-underline-offset:3px; }
+.hev-wrap{ position:relative; display:flex; align-items:stretch; gap:6px; min-width:0; }
+.hev-track{ flex:1 1 auto; min-width:0; display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; border-radius:14px; }
+.hev-track::-webkit-scrollbar{ display:none; }
+.hev-track:focus-visible,.hev-card:focus-visible,.hev-nav:focus-visible,.hev-dot:focus-visible,.hev-all:focus-visible,.hev-x:focus-visible{ outline:2px solid var(--sea); outline-offset:2px; }
+.hev-slide{ flex:0 0 100%; min-width:0; scroll-snap-align:start; scroll-snap-stop:always; display:flex; }
+.hev-card{ font:inherit; text-align:left; width:100%; display:flex; flex-direction:column; gap:8px; background:var(--sea-soft); color:var(--ink); border:1px solid var(--line); border-radius:14px; padding:14px; cursor:pointer; min-height:170px; }
+.hev-card:active{ transform:scale(.995); }
+.hev-tags{ display:flex; flex-wrap:wrap; gap:6px; }
+.hev-tag{ font-size:.72rem; font-weight:800; background:var(--sea); color:var(--on-sea); border-radius:999px; padding:3px 10px; }
+.hev-tag.off{ background:var(--paper); color:var(--ink-soft); border:1px solid var(--line); }
+.hev-tag.now{ background:var(--olive); color:var(--on-olive); }
+.hev-title{ font-weight:800; font-size:1.02rem; line-height:1.5; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; }
+.hev-place{ display:flex; align-items:flex-start; gap:5px; font-size:.84rem; color:var(--ink-soft); line-height:1.5; overflow-wrap:anywhere; }
+.hev-place svg{ flex:none; margin-top:3px; }
+.hev-until{ font-size:.9rem; font-weight:800; color:var(--accent-ink); }
+.hev-more{ margin-top:auto; font-size:.78rem; color:var(--muted); }
+.hev-nav{ flex:none; align-self:center; width:36px; height:36px; border-radius:50%; border:1px solid var(--line); background:var(--paper); color:var(--ink); font:inherit; font-size:1.3rem; line-height:1; cursor:pointer; display:none; }
+.hev-nav:disabled{ opacity:.35; cursor:default; }
+@media (min-width:640px){ .hev-nav{ display:block; } }
+.hev-foot{ display:flex; align-items:center; justify-content:center; gap:12px; margin-top:10px; }
+.hev-dots{ display:flex; gap:2px; flex-wrap:wrap; justify-content:center; }
+.hev-dot{ width:22px; height:22px; border:0; background:none; padding:0; cursor:pointer; position:relative; }
+.hev-dot::after{ content:""; position:absolute; left:50%; top:50%; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; background:var(--line); }
+.hev-dot[aria-current="true"]::after{ background:var(--sea); width:18px; margin-left:-9px; border-radius:6px; }
+.hev-pos{ font-size:.76rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+.hev-note{ margin:8px 0 0; font-size:.76rem; line-height:1.7; color:var(--muted); }
+/* 詳しい画面 */
+html.hev-lock, html.hev-lock body{ overflow:hidden; }
+.hev-sheet[hidden]{ display:none; }
+.hev-sheet{ position:fixed; inset:0; z-index:5000; display:flex; align-items:flex-end; justify-content:center; }
+.hev-back{ position:absolute; inset:0; background:rgba(5,15,35,.55); }
+.hev-panel{ position:relative; width:100%; max-width:680px; max-height:92vh; max-height:92dvh; overflow-y:auto; overscroll-behavior:contain; background:var(--paper-raise); color:var(--ink); border-radius:22px 22px 0 0; padding:18px 18px calc(22px + env(safe-area-inset-bottom,0px)); box-shadow:0 -10px 40px rgba(0,0,0,.35); box-sizing:border-box; animation:hev-up .22s ease-out; }
+@keyframes hev-up{ from{ transform:translateY(40px); opacity:0; } to{ transform:none; opacity:1; } }
+@media (prefers-reduced-motion:reduce){ .hev-panel{ animation:none; } }
+@media (min-width:720px){ .hev-sheet{ align-items:center; } .hev-panel{ border-radius:22px; max-height:88vh; } }
+.hev-grab{ width:44px; height:4px; border-radius:4px; background:var(--line); margin:-6px auto 10px; }
+.hev-x{ position:sticky; top:0; float:right; margin:-8px -8px 0 8px; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--paper); color:var(--ink); font:inherit; font-size:1.5rem; line-height:1; cursor:pointer; z-index:2; }
+.hev-body h3{ margin:10px 0 8px; font-family:"Shippori Mincho",serif; font-size:1.25rem; line-height:1.5; overflow-wrap:anywhere; }
+.hev-body h4{ margin:0 0 6px; font-size:.9rem; }
+.hev-sum{ margin:0 0 10px; font-size:.92rem; line-height:1.85; color:var(--ink-soft); }
+.hev-dl{ margin:0 0 14px; display:flex; flex-direction:column; border-top:1px solid var(--line); }
+.hev-r{ display:flex; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); font-size:.88rem; line-height:1.7; }
+.hev-r dt{ flex:none; width:4.2em; font-weight:800; color:var(--muted); }
+.hev-r dd{ margin:0; min-width:0; overflow-wrap:anywhere; }
+.hev-map-wrap{ margin:0 0 14px; }
+.hev-map{ height:240px; border-radius:14px; border:1px solid var(--line); overflow:hidden; background:var(--sea-soft); }
+.hev-map[hidden]{ display:none; }
+.hev-mapmsg{ margin:6px 0 0; font-size:.78rem; line-height:1.7; color:var(--muted); }
+.hev-mapmsg.bad{ color:var(--accent-ink); font-weight:700; }
+.hev-act{ display:flex; flex-wrap:wrap; gap:10px; }
+.hev-act .btn{ text-decoration:none; text-align:center; }
+.hev-msg{ min-height:1.2em; margin:8px 0 0; font-size:.86rem; font-weight:700; color:var(--good); }
+.hev-small{ margin:8px 0 0; font-size:.76rem; line-height:1.75; color:var(--muted); }
+.hev-pin{ background:none; border:0; }
+.hev-pin span{ display:block; width:28px; height:28px; background:#D64545; border:3px solid #fff; border-radius:50% 50% 50% 0; transform:rotate(-45deg); box-shadow:0 2px 6px rgba(0,0,0,.4); box-sizing:border-box; }
+
 /* ===== 大学の比べるときの事実 ===== */
 .nb-chip{ font-size:.72rem; font-weight:800; border-radius:999px; padding:2px 9px; background:var(--olive-soft); color:color-mix(in srgb, var(--olive) 65%, var(--ink)); white-space:nowrap; }
 .nb-cmp{ background:var(--sea-soft); border-radius:14px; padding:12px 14px; margin:10px 0; font-size:.86rem; line-height:1.75; }
@@ -3411,6 +3474,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
       </div>
       <div class="home-pager" id="home-pager" aria-hidden="true"></div>
     </div>
+    <section class="hev" id="home-ev" aria-label="いま開催中のイベント" hidden></section>
     <div class="home-below">
       <p class="lede">成績が微妙だから、やりたいことができなさそうだから ─ そんな理由で県外進学を決める前に。興味・学び方・入試条件から、香川県内の大学と、岡山・徳島・愛媛・高知・広島・兵庫・大阪の近県の大学を診断し、気になる進路が見つかったら、AIに質問したり、合格までのロードマップを一緒に作れます。</p>
       <div class="ctarow">
@@ -6431,7 +6495,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
   function renderAIChatLog(){
     var st = aiStates[currentAIKey];
     aiChatLog.innerHTML = '';
-    appendAIBubble(aiChatLog, 'assistant', 'この画面では「' + st.ctx.uniName + ' ' + st.ctx.faculty + '」について、気になることをAIに自由に質問できます。' + (st.ctx.noRoadmap && !st.roadmap.data ? '気に入ったら「目標にする」を押してね。そのあと理想の自分を見直してから、ロードマップを作れます。' : '右上のボタンから、' + (st.roadmap.data ? 'ロードマップを開くこともできます。' : '合格までのロードマップを作ることもできます。')));
+    appendAIBubble(aiChatLog, 'assistant', 'この画面では「' + st.ctx.uniName + ' ' + st.ctx.faculty + '」について、気になることをAIに自由に質問できます。' + (st.ctx.noRoadmap && !st.roadmap.data ? '気に入ったら「目標にする」を押してね。そのあと、ロードマップを作れます。' : '右上のボタンから、' + (st.roadmap.data ? 'ロードマップを開くこともできます。' : '合格までのロードマップを作ることもできます。')));
     st.chat.display.forEach(function(d){ appendAIBubble(aiChatLog, d.role, d.text); });
   }
 
@@ -10822,7 +10886,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
       h += (A.mode === 'rm')
         ? '<p class="set-note" style="margin-top:6px">「' + rmEsc(nameOf(cand.ctx)) + '」のロードマップを作ります。</p>'
         : (A.single
-          ? '<p class="adopt-one"><b>' + rmEsc(nameOf(cand.ctx)) + '</b></p><p class="set-note" style="margin-top:6px">この学校を目標にして、理想の自分を見直します。いまの「' + D.label + '」の結果は、「診断」の中の「診断結果」にしまわれます。</p>'
+          ? '<p class="adopt-one"><b>' + rmEsc(nameOf(cand.ctx)) + '</b></p><p class="set-note" style="margin-top:6px">この学校を目標にします。いまの「' + D.label + '」の結果は、「診断」の中の「診断結果」にしまわれます。</p>'
           : '<p class="set-note" style="margin-top:6px">「' + D.label + '」の結果です。ひとつ選ぶと、この診断は「診断」の中の「診断結果」にしまわれます。選んだ学校も入れて、理想の自分を見直します。</p>');
       if(A.mode !== 'rm' && !A.single){ h += '<fieldset><legend>どの学校を目標にしますか?</legend>';
       A.cands.forEach(function(c, i){
@@ -10884,8 +10948,8 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
       D.reset();
       closeAdopt();
       resRender(); shindanRender(); try{ homeDashRender(); }catch(e){ /* no-op */ }
-      /* 目標にした学校を入れて、理想の自分を追加で考える(AIとの見直しがはじまる) */
-      if(window.FUTAPI && window.FUTAPI.startReview) window.FUTAPI.startReview(); else window.goTab('future');
+      /* 目標にした学校が決まったら、そのままロードマップへ進める(理想の自分の見直しは、したいときだけ) */
+      window.goTab('results');
     }
     function openRmChoice(r){
       A = { mode:'rm', rec:r, type:r.type, cands:[{ ctx:r.target.ctx, label:nameOf(r.target.ctx), sub:'' }], sel:0, how:'new', mergeKey:null, aiOk:true };
@@ -13286,7 +13350,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
         L.push('[進路づくりの記録(アプリが保存した、この生徒が目標にした学校。合格や進学が決まったわけではないので、祝う言い方はしない)]');
         PI.res.slice(0, 3).forEach(function(r){ L.push('・目標にした学校: ' + r.uni + (r.fac ? ' ' + r.fac : '') + '(' + r.kind + ')' + (r.fact ? ' / 特色: ' + r.fact : '')); });
         if(PI.rms.length) L.push('・ロードマップを作成済み: ' + PI.rms.slice(0, 3).map(function(r){ return r.uni + (r.fac ? ' ' + r.fac : ''); }).join('、'));
-        if(needsReview()) L.push('・目標の学校を入れた、理想の自分の見直しはまだ(話の流れで、見直しを提案してよい)');
+        /* 理想の自分の見直しは、本人がしたいときだけ(AIからは、うながさない) */
       }
       if(previewOn()) L.push('【見直しモード】' + REVIEW_NOTE);
       try{
@@ -13348,7 +13412,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     var KEYLAB = { years:'何年後の自分', north:'なりたい自分', job:'仕事・立場', place:'暮らす場所', story:'未来のある日', how:'どうやって稼ぐか', inc:'年収の目安', costs:'毎月の生活費', home:'住まい', path:'そこまでの道のり', need:'必要な資格・スキル', risks:'現実の壁と対策', holiday:'休日の過ごし方' };
     var REVIEW_NOTE = '生徒は、診断のあとに「目標の学校」を1つ選んだところ。目標の学校は、これから目指す先であって、合格・進学が決まったわけではない。だから「おめでとう」「進学決定」などの祝う言い方や、入学したあとの前提では話さない(「目標にしたんだね」「目指すんだね」くらいにする)。その学校のことも入れて、いまのカードに足したいこと・直したいこと(場所・仕事・必要な資格・道のり・お金・通学や住まいを含む1日など)を、1〜2個ずつ伝える。足したり直したりするときは、必要な項目だけ <future>(理想の1日は <day>)で変更案を出す。生徒はアプリの画面で、変更ごとに「反映する」を選ぶので、変更案は遠慮せず出してよい。ただし価値観(v)は、生徒が言わない限り変えない。目標の学校は生徒が決めたものなので否定せず、理想に近づく「道のり」に落とし込む。変更案を出したあとは、「この変更でどう?」と1つだけ聞く。';
     function jclone(o){ return JSON.parse(JSON.stringify(o == null ? null : o)); }
-    function needsReview(){ var P = pathInfo(); return hasCard() && P.any && (S.revAt || 0) < P.latest; }
+    function needsReview(){ return false; }   /* 見直しは任意: 「見直してください」とは、うながさない */
     function reviewed(){ var P = pathInfo(); return hasCard() && P.any && !needsReview(); }
     function previewOn(){ return !!(S.rv && S.rv.on) && hasCard(); }
     function shortVal(k, c){
@@ -14166,14 +14230,14 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
         '<p class="trk-sub">この間にやったこと: 一歩 <b>' + since + '回</b>・メモ <b>' + logs + '件</b></p>';
     }
     function reviewHtml(){
-      var due = reviewDue(), base = S.trk.snaps[S.trk.snaps.length - 1];
+      var due = false, base = S.trk.snaps[S.trk.snaps.length - 1];
       var h = '<div class="trk-review' + (due ? ' due' : '') + '"><div class="trk-rhead"><h4>3か月の見直し</h4><span>' + (base ? (due ? (daysAgo(S.trk.reviewAt)) + '日たちました。見直しどきです' : '前回: ' + fmtD(S.trk.reviewAt) + ' ・ 次は ' + fmtD(S.trk.reviewAt + REVIEW_DAYS * DAY) + 'ごろ') : '') + '</span></div>';
       if(S.trk.revPend){
         h += '<p class="trk-sub">カードを直し終えたら、「見直し完了」を押すと、いまのカードが記録されます。</p><div class="trk-btns"><button type="button" class="btn primary" data-trk="revdone">見直し完了(いまのカードを記録)</button><button type="button" class="btn ghost" data-trk="revcancel">やめる</button></div>';
       }else if(revOpen){
         h += diffHtml() + '<p class="trk-q">いまも、この姿を目指したいですか?</p><div class="trk-btns"><button type="button" class="btn primary" data-trk="revkeep">このまま続ける</button><button type="button" class="btn ghost" data-trk="revchange">少しちがってきた(AIと見直す)</button><button type="button" class="btn ghost" data-trk="revclose">閉じる</button></div>';
       }else{
-        h += '<p class="trk-sub">時間がたつと、なりたい姿も変わります。それは成長のしるしです。3か月ごとに、カードを見直しましょう。</p><div class="trk-btns"><button type="button" class="btn ' + (due ? 'primary' : 'ghost') + '" data-trk="revopen">カードを見直す</button></div>';
+        h += '<p class="trk-sub">時間がたつと、なりたい姿も変わります。それは成長のしるしです。見直したくなったときに、いつでもここからできます。</p><div class="trk-btns"><button type="button" class="btn ' + (due ? 'primary' : 'ghost') + '" data-trk="revopen">カードを見直す</button></div>';
       }
       if(S.trk.snaps.length > 1){
         h += '<details class="trk-hist"><summary>これまでの記録(' + S.trk.snaps.length + ')</summary><ul>' + S.trk.snaps.slice().reverse().map(function(s){ return '<li><time>' + fmtD(s.at) + '</time><span class="trk-k">' + ({ start:'はじめ', goal:'目標に設定', review:'見直し', change:'見直し(変更)' }[s.kind] || '記録') + '</span><em>' + esc(s.north || s.job || '(未入力)') + '</em></li>'; }).join('') + '</ul></details>';
@@ -14199,11 +14263,11 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
       var box = $('fu-trk'); if(!box) return;
       var ok = hasTrk(); box.hidden = !ok; if(!ok){ updateDot(); return; }
       ensureBase();
-      var more = trkMoreOpen || reviewDue() || S.trk.revPend || revOpen;
+      var more = trkMoreOpen || S.trk.revPend || revOpen;
       box.innerHTML = '<div class="trk-head"><h3><span class="cm-num">つづける</span>理想に近づく、今週の一歩</h3>' +
         (rmExists() ? '' : '<div class="trk-rmcta"><span>この目標の道のり(ロードマップ)は、まだありません。</span><button type="button" class="btn ghost" data-trk="mkrm">ロードマップをつくる</button></div>') + '</div>' +
         stepHtml() +
-        '<details class="trk-more"' + (more ? ' open' : '') + '><summary>やったことの記録・3か月の見直し' + (reviewDue() ? '<i class="trk-due">見直しどき</i>' : '') + '</summary><div class="trk-moreb">' + logHtml() + reviewHtml() + '</div></details>' +
+        '<details class="trk-more"' + (more ? ' open' : '') + '><summary>やったことの記録・3か月の見直し' + '' + '</summary><div class="trk-moreb">' + logHtml() + reviewHtml() + '</div></details>' +
         '<p class="trk-hint">現在地メーターは、ホーム画面にあります。</p>';
       updateDot();
     }
@@ -14264,7 +14328,6 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     function nudgeInfo(){
       if(!hasTrk()) return null;
       var st = S.trk.step;
-      if(reviewDue()) return { t:'3か月たちました。理想の自分カードを見直しましょう。', k:'review' };
       if(st && Date.now() > st.due) return { t:'先週の一歩、どうなりましたか?「' + st.t + '」', k:'late' };
       if(st) return { t:'今週の一歩: ' + st.t, k:'step' };
       if(!doneThisWeek()) return { t:'今週の一歩を決めましょう。理想の自分に、少しだけ近づく30分です。', k:'new' };
@@ -14619,20 +14682,19 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
       var steps = [
         { n:1, t:'理想の自分を描く', s:'えらぶだけ・1分ほど。行きたい先が少し見えてきます', done:hasCardNow, go:'future', btn:'描いてみる' },
         { n:2, t:'診断を受けて、目標の学校を決める', s:'好きな診断をえらべます(推薦診断は21問・5分ほど)。結果が出たら、学校の「目標にする」で、ひとつ決めます', done:pathDone, go:'shindan', btn:last.diagProg ? 'つづきから' : (last.diagDone ? '診断の結果へ' : '診断をはじめる') },
-        { n:3, t:'理想の自分を見直す', s:'目標の学校が決まったら、その学校も入れて、理想の自分を追加で考えます。何度でもやり直せます', done:revDone, avail:pathDone && hasCardNow, act:'review', btn:'AIと考える' },
-        { n:4, t:'ロードマップを作る', s:'目標の学校へ向けて、AIといっしょに「やることの道すじ」を作ります', done:PH.rms.length > 0, avail:(lock ? (pathDone && revDone) : pathDone), go:(PH.res.length ? 'results' : 'shindan'), btn:'ロードマップを作る' },
-        { n:5, t:'予定表に、最初の予定を入れる', s:'オープンキャンパスや提出の日など、なんでもOK。ロードマップの日付つきの項目も、ここに並びます', done:schedN() > 0, avail:PH.rms.length > 0, go:'schedule', btn:'予定表をひらく' }
+        { n:3, t:'ロードマップを作る', s:'目標の学校へ向けて、AIといっしょに「やることの道すじ」を作ります', done:PH.rms.length > 0, avail:pathDone, go:(PH.res.length ? 'results' : 'shindan'), btn:'ロードマップを作る' },
+        { n:4, t:'予定表に、最初の予定を入れる', s:'オープンキャンパスや提出の日など、なんでもOK。ロードマップの日付つきの項目も、ここに並びます', done:schedN() > 0, avail:PH.rms.length > 0, go:'schedule', btn:'予定表をひらく' }
       ];
       var cur = -1; steps.forEach(function(x, i){ if(cur < 0 && !x.done && x.avail !== false) cur = i; });
       if(cur < 0){ box.hidden = true; box.innerHTML = ''; return; }
-      var h = '<h2><span class="eyebrow-dot"></span>' + (lock ? 'はじめの5つ: 順番に、ひとつずつ' : 'はじめての人へ: まずはこの5つ') + '</h2><ol>';
+      var h = '<h2><span class="eyebrow-dot"></span>' + (lock ? 'はじめの4つ: 順番に、ひとつずつ' : 'はじめての人へ: まずはこの4つ') + '</h2><ol>';
       steps.forEach(function(x, i){
         var cls = x.done ? 'done' : (i === cur ? 'now' : 'next');
         h += '<li class="' + cls + '"><span class="hs-n" aria-hidden="true">' + (x.done ? '✓' : x.n) + '</span><div class="hs-b"><b>' + esc(x.t) + (x.done ? '<small>できた</small>' : '') + '</b>' +
           (x.done ? '' : '<span>' + esc(x.s) + '</span>') +
           (i === cur ? '<button type="button" class="btn primary" ' + (x.act ? 'data-hsa="' + x.act + '"' : 'data-hs="' + x.go + '"') + '>' + esc(x.btn) + ' →</button>' : '') + '</div></li>';
       });
-      h += '</ol>' + (lock ? '<p class="hs-foot">基礎ができるまでは、順番どおりに進みます。いまの1つが終わると、つぎが開きます。5つ終わると、ぜんぶ自由に使えます。</p>' : '<p class="hs-foot">順番は自由です。目標の学校を決めたあとは、理想の自分にもどって追加で考えると、道すじがはっきりします。ほかにも、「情報ターミナル」(香川のキャリア・奨学金・通学マップ)と予定表は、左のメニューの「もっと見る」からいつでも見られます。</p>');
+      h += '</ol>' + (lock ? '<p class="hs-foot">基礎ができるまでは、順番どおりに進みます。いまの1つが終わると、つぎが開きます。4つ終わると、ぜんぶ自由に使えます。</p>' : '<p class="hs-foot">順番は自由です。進路や気持ちが変わったときは、理想の自分にもどって、いつでも見直せます。ほかにも、「情報ターミナル」(香川のキャリア・奨学金・通学マップ)と予定表は、左のメニューの「もっと見る」からいつでも見られます。</p>');
       box.hidden = false; box.innerHTML = h;
     }
     window.homeStartRender = render;
@@ -14683,7 +14745,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
   /* ---------- 「理想 → 進路 → 理想の見直し → ロードマップ」の輪の案内帯(各ページの上) ---------- */
   (function(){
     var PANELS = ['future', 'shindan', 'suisen', 'diag', 'senmon', 'results', 'roadmaps', 'schedule'];
-    var HERE = { future:1, shindan:2, suisen:2, diag:2, senmon:2, results:2, roadmaps:4, schedule:5 };
+    var HERE = { future:1, shindan:2, suisen:2, diag:2, senmon:2, results:2, roadmaps:3, schedule:4 };
     function schedN(){ try{ var a = JSON.parse(localStorage.getItem('kagawa-compass-my-schedule-v1') || '[]'); return Array.isArray(a) ? a.length : 0; }catch(e){ return 0; } }
     function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     function flags(){
@@ -14697,9 +14759,8 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
       var steps = [
         { n:1, t:'理想', done:f.hasCard, ok:true },
         { n:2, t:'進路', done:f.path, ok:true },
-        { n:3, t:'見直し', done:f.revDone, ok:f.path && f.hasCard },
-        { n:4, t:'ロードマップ', done:f.rm, ok:f.path },
-        { n:5, t:'予定', done:f.sch, ok:f.rm }
+        { n:3, t:'ロードマップ', done:f.rm, ok:f.path },
+        { n:4, t:'予定', done:f.sch, ok:f.rm }
       ];
       var cur = -1; steps.forEach(function(s, i){ if(cur < 0 && !s.done && s.ok) cur = i; });
       var hint, btn = '', act = '';
@@ -14708,19 +14769,17 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
         if(f.diagDone){ hint = '診断の結果が出ています。学校の「目標にする」を選ぶと、目標が決まります。'; btn = '診断の結果へ'; act = 'go:shindan'; }
         else{ hint = f.diagProg ? '診断のつづきがあります。' : '理想が見えてきました。次は、診断で進路の候補を探しましょう(行きたい学校が決まっているときは、診断の画面で「行きたい大学が決まっている」を選べます)。'; btn = f.diagProg ? 'つづきから' : '診断へ'; act = 'go:shindan'; }
       }
-      else if(f.reviewing){ hint = '見直し中です。AIの変更案から、入れたいものを選びましょう。'; }
-      else if(f.needRev){ hint = '目標の学校が決まりました。その学校も入れて、理想の自分を見直し、追加で考えましょう。'; btn = '理想を考える'; act = 'review'; }
-      else if(!f.rm){ hint = '見直しができました。次は、ロードマップで道すじを作りましょう。'; btn = 'ロードマップへ'; act = 'go:' + (f.resCount ? 'results' : 'shindan'); }
+      else if(!f.rm){ hint = '目標の学校が決まりました。次は、ロードマップで道すじを作りましょう。'; btn = 'ロードマップへ'; act = 'go:' + (f.resCount ? 'results' : 'shindan'); }
       else if(!f.sch){ hint = 'ロードマップができました。最後に、予定表に最初の予定を1つ入れましょう(オープンキャンパス・提出の日など、なんでもOK)。'; btn = '予定表へ'; act = 'go:schedule'; }
       else { hint = 'ひと回りできました。進路や気持ちが変わったら、また理想から見直せます。'; btn = '理想を見直す'; act = 'review'; }
       return { steps:steps, cur:cur, hint:hint, btn:btn, act:act, f:f };
     }
     function html(id, m){
-      var here = HERE[id]; if(id === 'future' && m.f.path && (m.f.needRev || m.f.reviewing)) here = 3;
+      var here = HERE[id];
       var h = '<ol class="fl-steps">';
       m.steps.forEach(function(s, i){
         var cls = s.done ? 'done' : (i === m.cur ? 'now' : 'next'); if(here === s.n) cls += ' here';
-        var act = s.n === 1 ? 'go:future' : (s.n === 2 ? 'go:shindan' : (s.n === 3 ? (s.ok ? 'review' : '') : (s.n === 5 ? (s.ok ? 'go:schedule' : '') : (s.ok ? 'go:' + (m.f.resCount ? 'results' : 'shindan') : ''))));
+        var act = s.n === 1 ? 'go:future' : (s.n === 2 ? 'go:shindan' : (s.n === 4 ? (s.ok ? 'go:schedule' : '') : (s.ok ? 'go:' + (m.f.resCount ? 'results' : 'shindan') : '')));
         h += '<li class="' + cls + '"><button type="button"' + (act && !(id === 'future' && s.n === 1) ? ' data-fl="' + act + '"' : ' disabled') + (here === s.n ? ' aria-current="step"' : '') + '><i aria-hidden="true">' + (s.done ? '✓' : s.n) + '</i><span>' + esc(s.t) + '</span></button></li>';
       });
       h += '</ol><div class="fl-row"><p>' + esc(m.hint) + '</p>';
@@ -15478,7 +15537,6 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
   var STEPS = [
     { k:'card',   t:'理想の自分カードをつくる',     go:'future',   tabs:{ future:1 } },
     { k:'diag',   t:'診断を受けて、目標の学校を決める', go:'shindan',  tabs:{ shindan:1, suisen:1, diag:1, senmon:1, results:1 } },
-    { k:'review', t:'理想の自分を見直す',           go:'future',   tabs:{ future:1 } },
     { k:'rm',     t:'ロードマップをつくる',         go:'results',  tabs:{ results:1, roadmaps:1 } },
     { k:'sch',    t:'予定表に、最初の予定を入れる', go:'schedule', tabs:{ schedule:1 } }
   ];
@@ -15552,7 +15610,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     paint(); refreshViews();
     if(finishEl) return;
     finishEl = document.createElement('div'); finishEl.className = 'jn-done'; finishEl.setAttribute('role', 'dialog'); finishEl.setAttribute('aria-modal', 'true'); finishEl.setAttribute('aria-labelledby', 'jn-done-t');
-    finishEl.innerHTML = '<div class="jn-done-box"><h2 id="jn-done-t">基礎ができました!</h2><p>理想の自分カード、診断、見直し、ロードマップ、予定表。進路づくりの土台が、ぜんぶそろいました。</p><p>ここからは、どのメニューも自由に使えます。進路や気持ちが変わったら、理想の自分からまた見直せます。</p><button type="button" class="btn primary" id="jn-done-go">ホームへ →</button></div>';
+    finishEl.innerHTML = '<div class="jn-done-box"><h2 id="jn-done-t">基礎ができました!</h2><p>理想の自分カード、診断、ロードマップ、予定表。進路づくりの土台が、ぜんぶそろいました。</p><p>ここからは、どのメニューも自由に使えます。進路や気持ちが変わったら、理想の自分からまた見直せます。</p><button type="button" class="btn primary" id="jn-done-go">ホームへ →</button></div>';
     document.body.appendChild(finishEl);
     finishEl.querySelector('#jn-done-go').addEventListener('click', function(){
       if(finishEl.parentNode) finishEl.parentNode.removeChild(finishEl); finishEl = null;
@@ -16420,15 +16478,260 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
   };
   window.eventsShow = function(){ st.cat = st.cat; render(); };
 
+
+  /* ================= ホーム画面の「いま開催中のイベント」 ================= */
+  var HOME = (function(){
+    var box = null, track = null, items = [], cur = 0, sheet = null, lastFocus = null, mapObj = null, geoRun = 0;
+    var GEOKEY = 'vayl-evgeo-v1';
+
+    /* ---- 表示するイベントを選ぶ: いま開催中(高校生に近いものを先に)。なければ、もうすぐ始まるもの ---- */
+    function pick(){
+      var T = ds(today());
+      var act = EV.list.filter(function(e){ return e.start && e.start <= T && e.end >= T && e.target !== '小中学生向け'; });
+      act.sort(function(a, b){
+        var ca = (a.cat === '進路・学び' || a.cat === '就職・仕事') ? 0 : 1, cb = (b.cat === '進路・学び' || b.cat === '就職・仕事') ? 0 : 1;
+        if(ca !== cb) return ca - cb;
+        return a.end < b.end ? -1 : a.end > b.end ? 1 : (a.start < b.start ? -1 : 1);
+      });
+      if(act.length) return { mode:'now', list:act.slice(0, 10), total:act.length };
+      var up = window.EVENTSAPI.upcoming({ days:14, noKids:true });
+      return { mode:'soon', list:up.slice(0, 10), total:up.length };
+    }
+    function untilText(e, mode){
+      var T = ds(today());
+      if(mode === 'soon'){ var n = diff(T, e.start); return jp(e.start) + 'から' + (n > 0 ? '(あと' + n + '日)' : ''); }
+      if(e.end === T) return 'きょうまで';
+      var d = diff(T, e.end);
+      return jp(e.end) + 'まで' + (d <= 30 ? '(あと' + d + '日)' : '');
+    }
+    function placeOf(e){ return (e.venue || '') + (e.city && e.venue.indexOf(e.city) < 0 ? (e.venue ? '(' + e.city + ')' : e.city) : ''); }
+
+    function mount(){
+      if(box) return true;
+      box = $('home-ev'); if(!box) return false;
+      box.addEventListener('click', function(ev){
+        var t = ev.target.closest ? ev.target.closest('[data-hev]') : null; if(!t) return;
+        var k = t.getAttribute('data-hev');
+        if(k === 'all'){ window.goTab('events'); }
+        else if(k === 'prev'){ go(cur - 1); }
+        else if(k === 'next'){ go(cur + 1); }
+        else if(k === 'dot'){ go(+t.getAttribute('data-i')); }
+        else if(k === 'open'){ openSheet(t.getAttribute('data-id'), t); }
+      });
+      return true;
+    }
+    function go(i){
+      if(!track) return;
+      i = Math.max(0, Math.min(items.length - 1, i));
+      var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollTo({ left:i * track.clientWidth, behavior: rm ? 'auto' : 'smooth' });
+      if(rm){ cur = i; sync(); }
+    }
+    function sync(){
+      if(!box) return;
+      var p = box.querySelector('[data-hev="prev"]'), n = box.querySelector('[data-hev="next"]');
+      if(p) p.disabled = cur <= 0; if(n) n.disabled = cur >= items.length - 1;
+      var dots = box.querySelectorAll('.hev-dot');
+      for(var i = 0; i < dots.length; i++){ dots[i].setAttribute('aria-current', i === cur ? 'true' : 'false'); }
+      var c = box.querySelector('.hev-pos'); if(c) c.textContent = (cur + 1) + ' / ' + items.length;
+    }
+
+    function render(){
+      if(!mount()) return;
+      var pk = pick(); items = pk.list;
+      if(!items.length){ box.hidden = true; box.innerHTML = ''; track = null; return; }
+      var keep = cur; cur = 0;
+      var h = '<div class="hev-head"><div><span class="hev-eyebrow">' + (pk.mode === 'now' ? 'NOW' : 'SOON') + '</span>'
+        + '<h3>' + (pk.mode === 'now' ? 'いま開催中のイベント' : 'もうすぐ始まるイベント') + '</h3></div>'
+        + '<button type="button" class="hev-all" data-hev="all">ぜんぶ見る →</button></div>';
+      h += '<div class="hev-wrap"><button type="button" class="hev-nav" data-hev="prev" aria-label="前のイベント">‹</button>'
+        + '<div class="hev-track" id="hev-track" role="group" aria-roledescription="スライド" aria-label="' + (pk.mode === 'now' ? '開催中のイベント' : 'もうすぐ始まるイベント') + '" tabindex="0">';
+      items.forEach(function(e, i){
+        var place = placeOf(e);
+        h += '<div class="hev-slide" role="group" aria-roledescription="スライド" aria-label="' + (i + 1) + '/' + items.length + '"><button type="button" class="hev-card" data-hev="open" data-id="' + esc(e.id) + '">'
+          + '<span class="hev-tags"><span class="hev-tag">' + esc(e.cat) + '</span><span class="hev-tag off">公式</span>' + (e.target && e.target !== 'だれでも' ? '<span class="hev-tag off">' + esc(e.target) + '</span>' : '') + '</span>'
+          + '<span class="hev-title">' + esc(e.title) + '</span>'
+          + (place ? '<span class="hev-place"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>' + esc(place) + '</span>' : '')
+          + '<span class="hev-until">' + esc(untilText(e, pk.mode)) + '</span>'
+          + '<span class="hev-more">タップして、くわしく・地図を見る</span>'
+          + '</button></div>';
+      });
+      h += '</div><button type="button" class="hev-nav" data-hev="next" aria-label="次のイベント">›</button></div>';
+      h += '<div class="hev-foot"><div class="hev-dots">';
+      items.forEach(function(e, i){ h += '<button type="button" class="hev-dot" data-hev="dot" data-i="' + i + '" aria-label="' + (i + 1) + '番目のイベント" aria-current="false"></button>'; });
+      h += '</div><span class="hev-pos" aria-hidden="true"></span></div>';
+      h += '<p class="hev-note">' + (pk.total > items.length ? '全部で' + pk.total + '件。「ぜんぶ見る」で、残りも見られます。' : '') + '各主催者の公式ページで確認できたものです(確認日: ' + esc(jpy(EV.asof || ds(today()))) + ')。行く前に、公式ページでもう一度確認してください。</p>';
+      box.innerHTML = h; box.hidden = false;
+      track = $('hev-track');
+      var raf = 0;
+      track.addEventListener('scroll', function(){
+        if(raf) return;
+        raf = requestAnimationFrame(function(){ raf = 0; var w = track.clientWidth || 1; var i = Math.round(track.scrollLeft / w); if(i !== cur){ cur = Math.max(0, Math.min(items.length - 1, i)); sync(); } });
+      });
+      track.addEventListener('keydown', function(ev){
+        if(ev.key === 'ArrowRight'){ ev.preventDefault(); go(cur + 1); }
+        else if(ev.key === 'ArrowLeft'){ ev.preventDefault(); go(cur - 1); }
+      });
+      if(keep > 0 && keep < items.length){ track.scrollLeft = keep * track.clientWidth; cur = keep; }
+      sync();
+    }
+
+    /* ---- 場所さがし(ブラウザで、そのとき調べる。見つからないときは正直に伝える) ---- */
+    function readCache(){ try{ return JSON.parse(localStorage.getItem(GEOKEY) || '{}') || {}; }catch(e){ return {}; } }
+    function writeCache(id, v){ try{ var c = readCache(); c[id] = v; var k = Object.keys(c); if(k.length > 120) delete c[k[0]]; localStorage.setItem(GEOKEY, JSON.stringify(c)); }catch(e){} }
+    function inKagawa(lat, lon){ return lat > 33.95 && lat < 34.6 && lon > 133.4 && lon < 134.55; }
+    function getJson(url, ms){
+      var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+      var to = setTimeout(function(){ if(ctl) ctl.abort(); }, ms || 8000);
+      return fetch(url, ctl ? { signal:ctl.signal } : {}).then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); }).then(function(j){ clearTimeout(to); return j; }, function(er){ clearTimeout(to); throw er; });
+    }
+    function isOnline(e){ return /オンライン|WEB|ウェブ|動画配信|配信/i.test(e.venue || '') && !/(会場|館|ホール|センター)/.test((e.venue || '').replace(/オンライン/g, '')); }
+    function cleanVenue(v){
+      v = String(v || '');
+      v = v.replace(/[(（][^)）]*[)）]/g, ' ').replace(/[「」『』]/g, '');
+      var m = v.split(/[:：]/); v = m[m.length - 1];
+      v = v.split(/[、,／\/・＆&]/)[0];
+      v = v.replace(/\s*\d+\s*階.*$/, '').replace(/\s*(常設展示室|多目的.*|大会議室|会議室|ロビー|エントランス).*$/, '');
+      return v.replace(/\s+/g, ' ').trim();
+    }
+    function candidates(e){
+      var c = cleanVenue(e.venue), city = e.city || '', out = [];
+      if(c){ out.push({ q:'香川県 ' + (city && c.indexOf(city) < 0 ? city + ' ' : '') + c, name:c }); out.push({ q:c, name:c }); }
+      return out;
+    }
+    function nominatim(q){
+      return getJson('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=ja&countrycodes=jp&viewbox=133.4,34.6,134.55,33.95&bounded=1&q=' + encodeURIComponent(q), 9000).then(function(j){
+        return (Array.isArray(j) ? j : []).map(function(f){ return { lat:+f.lat, lon:+f.lon, title:String(f.name || f.display_name || '') }; }).filter(function(r){ return inKagawa(r.lat, r.lon); });
+      });
+    }
+    function gsi(q){
+      return getJson('https://msearch.gsi.go.jp/address-search/AddressSearch?q=' + encodeURIComponent(q), 8000).then(function(j){
+        return (Array.isArray(j) ? j : []).map(function(f){ var c = f && f.geometry && f.geometry.coordinates; return c ? { lat:+c[1], lon:+c[0], title:String((f.properties && f.properties.title) || '') } : null; }).filter(function(r){ return r && inKagawa(r.lat, r.lon); });
+      });
+    }
+    function soft(p){ return p.then(function(v){ return v; }, function(){ return []; }); }
+    function locate(e){
+      var cache = readCache(); if(cache[e.id] && typeof cache[e.id].lat === 'number') return Promise.resolve(cache[e.id]);
+      var cands = candidates(e), failedAll = true;
+      function tryCand(i){
+        if(i >= cands.length) return Promise.resolve(null);
+        var cd = cands[i], key = cd.name.replace(/\s/g, '');
+        return Promise.all([soft(nominatim(cd.q)), soft(gsi(cd.q))]).then(function(rs){
+          var nm = rs[0], gs = rs[1];
+          if(nm.length) return { lat:nm[0].lat, lon:nm[0].lon, rough:false };
+          var g = gs.filter(function(r){ return r.title.replace(/\s/g, '').indexOf(key.slice(0, Math.min(key.length, 4))) >= 0; })[0];
+          if(g) return { lat:g.lat, lon:g.lon, rough:false };
+          return tryCand(i + 1);
+        });
+      }
+      return tryCand(0).then(function(r){
+        if(r){ writeCache(e.id, r); return r; }
+        if(!e.city) return null;
+        return soft(gsi('香川県' + e.city)).then(function(g){ return g.length ? { lat:g[0].lat, lon:g[0].lon, rough:true } : null; });
+      });
+    }
+    function gmapsUrl(e){ return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((cleanVenue(e.venue) || e.venue) + ' ' + (e.city || '') + ' 香川県'); }
+
+    /* ---- くわしい説明(下からあがってくる画面) ---- */
+    function row(k, v){ return v ? '<div class="hev-r"><dt>' + k + '</dt><dd>' + esc(v) + '</dd></div>' : ''; }
+    function ensureSheet(){
+      if(sheet) return sheet;
+      sheet = document.createElement('div'); sheet.className = 'hev-sheet'; sheet.hidden = true;
+      sheet.innerHTML = '<div class="hev-back" data-hs="close"></div><div class="hev-panel" role="dialog" aria-modal="true" aria-labelledby="hev-s-title"><div class="hev-grab" aria-hidden="true"></div><button type="button" class="hev-x" data-hs="close" aria-label="とじる">×</button><div class="hev-body" id="hev-s-body"></div></div>';
+      document.body.appendChild(sheet);
+      sheet.addEventListener('click', function(ev){
+        var t = ev.target.closest ? ev.target.closest('[data-hs]') : null; if(!t) return;
+        var k = t.getAttribute('data-hs');
+        if(k === 'close') closeSheet();
+        else if(k === 'add'){ addSched(t.getAttribute('data-id')); }
+        else if(k === 'sched'){ closeSheet(); if(window.SCHEDAPI) window.SCHEDAPI.jump(window.SCHEDAPI.dateOf(t.getAttribute('data-id')) || ds(today())); }
+        else if(k === 'list'){ closeSheet(); window.goTab('events'); }
+      });
+      sheet.addEventListener('keydown', function(ev){
+        if(ev.key === 'Escape'){ ev.stopPropagation(); closeSheet(); return; }
+        if(ev.key !== 'Tab') return;
+        var f = sheet.querySelectorAll('a[href],button:not([disabled])'); var fs = []; for(var i = 0; i < f.length; i++){ if(f[i].offsetParent !== null) fs.push(f[i]); }
+        if(!fs.length) return;
+        var a = document.activeElement, first = fs[0], last = fs[fs.length - 1];
+        if(ev.shiftKey && (a === first || !sheet.contains(a))){ ev.preventDefault(); last.focus(); }
+        else if(!ev.shiftKey && (a === last || !sheet.contains(a))){ ev.preventDefault(); first.focus(); }
+      });
+      return sheet;
+    }
+    function addSched(id){
+      var e = byId(id), msg = sheet.querySelector('[data-hs-msg]'); if(!e || !msg) return;
+      var r = window.EVENTSAPI.quickAdd(id);
+      if(r === 'added'){ msg.textContent = '予定表に入れました。'; var b = sheet.querySelector('[data-hs="add"]'); if(b){ b.setAttribute('data-hs', 'sched'); b.textContent = '予定表で見る'; } }
+      else if(r === 'pick'){ closeSheet(true); }
+      else msg.textContent = '入れられませんでした。もう一度ためしてください。';
+    }
+    function openSheet(id, from){
+      var e = byId(id); if(!e) return;
+      ensureSheet(); lastFocus = from || document.activeElement;
+      var T = ds(today());
+      var when = e.start ? (e.start === e.end ? jp(e.start) : jp(e.start) + ' 〜 ' + jp(e.end)) : (e.dateText || '日程は公式ページで確認');
+      if(e.dateText && e.start && e.dateText.length < 60 && when.indexOf(e.dateText) < 0) when = e.dateText;
+      var inn = window.SCHEDAPI && window.SCHEDAPI.has(e.id);
+      var online = isOnline(e);
+      var b = '<div class="hev-tags"><span class="hev-tag">' + esc(e.cat) + '</span><span class="hev-tag off">公式</span>' + (e.start && e.start <= T && e.end >= T ? '<span class="hev-tag now">いま開催中</span>' : '') + '</div>'
+        + '<h3 id="hev-s-title">' + esc(e.title) + '</h3>'
+        + (e.sum ? '<p class="hev-sum">' + esc(e.sum) + '</p>' : '')
+        + '<dl class="hev-dl">' + row('日にち', when) + row('時間', e.time) + row('場所', placeOf(e)) + row('対象', e.target) + row('料金', e.fee)
+        + row('申込', e.resv === true ? '必要です' : (e.resv === false ? '不要です' : '')) + row('主催', e.org) + '</dl>'
+        + '<div class="hev-map-wrap"><h4>周辺マップ</h4>' + (online
+          ? '<p class="hev-mapmsg">オンラインで見られるイベントなので、地図はありません。</p>'
+          : (e.venue || e.city ? '<div class="hev-map" id="hev-map" role="img" aria-label="' + esc(placeOf(e)) + ' のまわりの地図"></div><p class="hev-mapmsg" id="hev-mapmsg" role="status" aria-live="polite">地図を準備しています…</p>' : '<p class="hev-mapmsg">会場がまだ決まっていない(または公開されていない)ため、地図は出せません。公式ページで確認してください。</p>')) + '</div>'
+        + '<div class="hev-act">'
+        + (e.url ? '<a class="btn primary" href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer">公式ページを見る</a>' : '')
+        + (inn ? '<button type="button" class="btn ghost" data-hs="sched" data-id="' + esc(e.id) + '">予定表に入っています(見る)</button>' : (e.end >= T ? '<button type="button" class="btn ghost" data-hs="add" data-id="' + esc(e.id) + '">予定表に入れる</button>' : ''))
+        + (!online && (e.venue || e.city) ? '<a class="btn ghost" href="' + esc(gmapsUrl(e)) + '" target="_blank" rel="noopener noreferrer">Googleマップで開く</a>' : '')
+        + '</div><p class="hev-msg" data-hs-msg role="status" aria-live="polite"></p>'
+        + '<p class="hev-small">日時・会場は変わることがあります。行く前に、必ず公式ページで確認してください(確認の目安: ' + esc(e.note || (EV.asof ? jpy(EV.asof) + ' 時点' : '')) + ')。<button type="button" class="linklike" data-hs="list">イベント一覧で見る</button></p>';
+      sheet.querySelector('#hev-s-body').innerHTML = b;
+      sheet.hidden = false; document.documentElement.classList.add('hev-lock');
+      sheet.querySelector('.hev-panel').scrollTop = 0;
+      var x = sheet.querySelector('.hev-x'); if(x) x.focus();
+      if(!online && (e.venue || e.city)) showMap(e);
+    }
+    function closeSheet(noFocus){
+      if(!sheet || sheet.hidden) return;
+      geoRun++; if(mapObj){ try{ mapObj.remove(); }catch(er){} mapObj = null; }
+      sheet.hidden = true; document.documentElement.classList.remove('hev-lock');
+      if(!noFocus && lastFocus && lastFocus.focus){ try{ lastFocus.focus(); }catch(er){} }
+    }
+    function showMap(e){
+      var run = ++geoRun, el = $('hev-map'), msg = $('hev-mapmsg');
+      function say(t, bad){ if(run !== geoRun || !msg) return; msg.textContent = t; msg.className = 'hev-mapmsg' + (bad ? ' bad' : ''); }
+      if(typeof L === 'undefined'){ if(el) el.hidden = true; say('地図の部品を読み込めませんでした。「Googleマップで開く」を使ってください。', true); return; }
+      locate(e).then(function(p){
+        if(run !== geoRun) return;
+        if(!p){ if(el) el.hidden = true; say('場所をうまく見つけられませんでした。「Googleマップで開く」か、公式ページで確認してください。', true); return; }
+        try{
+          mapObj = L.map(el, { zoomControl:true, scrollWheelZoom:false, attributionControl:true }).setView([p.lat, p.lon], p.rough ? 14 : 16);
+          L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png', { minZoom:5, maxZoom:18, attribution:'<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener">地理院タイル</a>' }).addTo(mapObj);
+          var ic = L.divIcon({ className:'hev-pin', html:'<span></span>', iconSize:[28, 28], iconAnchor:[14, 28] });
+          L.marker([p.lat, p.lon], { icon:ic, keyboard:false }).addTo(mapObj);
+          setTimeout(function(){ if(mapObj) mapObj.invalidateSize(); }, 80);
+          say(p.rough ? '会場の場所そのものは見つからなかったので、「' + (e.city || '') + '」のあたりを出しています。' : '位置は目安です(自動でさがしています)。行く前に、公式ページや地図アプリで確認してください。');
+        }catch(er){ if(el) el.hidden = true; say('地図をうまく出せませんでした。「Googleマップで開く」を使ってください。', true); }
+      }).catch(function(){ if(el) el.hidden = true; say('いま地図の検索につながりませんでした。「Googleマップで開く」を使ってください。', true); });
+    }
+    return { render:render, close:closeSheet };
+  })();
+  window.EVENTSAPI.onUpdate = function(){ HOME.render(); };
+  window.homeEventsShow = function(){ HOME.render(); };
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden) HOME.render(); });
+
   /* events.json(自動更新で差しかわるファイル)があれば、新しい確認日のものに入れかえる。読めないときは中に入れてある版のまま */
   try{
     fetch('events.json', { cache:'no-cache' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
       if(!j || !j.events || !j.events.length) return;
       var n = norm(j);
-      if(n.list.length && n.asof && n.asof >= EV.asof){ EV = n; render(); if(window.scheduleShow) window.scheduleShow(); }
+      if(n.list.length && n.asof && n.asof >= EV.asof){ EV = n; render(); if(window.scheduleShow) window.scheduleShow(); if(window.EVENTSAPI && window.EVENTSAPI.onUpdate) window.EVENTSAPI.onUpdate(); }
     }).catch(function(){ /* 読めなくても大丈夫 */ });
   }catch(e){ /* fetchが使えない環境 */ }
   render();
+  HOME.render();
 })();
 </script>
 
