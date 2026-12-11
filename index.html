@@ -6,7 +6,6 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="香川の高校生のための進路ナビ「VAYL」(プロトタイプ)">
 <meta name="theme-color" content="#F2F8FC">
-<script>try{var __f=localStorage.getItem('vayl-font-v1');if(__f&&/^[a-z]{2,8}$/.test(__f))document.documentElement.setAttribute('data-vfont',__f);}catch(e){}</script>
 <meta name="application-name" content="VAYL">
 <meta name="apple-mobile-web-app-title" content="VAYL">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -189,24 +188,6 @@ html #tab-schedule{ display:none !important; }
 .sched-sug-fold[open] > summary{ border-bottom:1px solid var(--line); margin-bottom:10px; }
 .sched-sug-fold #sched-suggest{ margin:0 0 12px; }
 
-/* ===== 文字(フォント): 標準は「やわらか」。設定の「見た目」でえらべる ===== */
-:root{ --f-body:"Outfit","Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif; --f-head:"Outfit","Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif; }
-html[data-vfont="kaku"]{ --f-body:"Outfit","Zen Kaku Gothic New","Hiragino Sans",sans-serif; --f-head:"Outfit","Zen Kaku Gothic New","Hiragino Sans",sans-serif; }
-html[data-vfont="pop"]{ --f-body:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif; --f-head:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif; }
-html[data-vfont="kiwi"]{ --f-body:"Kiwi Maru","Hiragino Mincho ProN",serif; --f-head:"Kiwi Maru","Hiragino Mincho ProN",serif; }
-html[data-vfont="mincho"]{ --f-body:"Zen Kaku Gothic New","Hiragino Sans",sans-serif; --f-head:"Shippori Mincho","Hiragino Mincho ProN",serif; }
-html[data-vfont="ud"]{ --f-body:"BIZ UDPGothic","Hiragino Sans",sans-serif; --f-head:"BIZ UDPGothic","Hiragino Sans",sans-serif; }
-html[data-vfont="hand"]{ --f-body:"Klee One","Hiragino Maru Gothic ProN",sans-serif; --f-head:"Klee One","Hiragino Maru Gothic ProN",sans-serif; }
-html[data-vfont="sys"]{ --f-body:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif; --f-head:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif; }
-button, input, select, textarea{ font-family:inherit; }
-.font-list{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr)); gap:8px; }
-.font-opt{ display:flex; flex-direction:column; align-items:flex-start; gap:4px; padding:10px 12px; min-height:44px; text-align:left; border:2px solid var(--line); border-radius:12px; background:var(--paper-raise); color:var(--ink-soft); cursor:pointer; font:inherit; }
-.font-opt .fo-n{ font-size:.78rem; font-weight:800; color:var(--muted); }
-.font-opt .fo-s{ font-size:1.12rem; line-height:1.4; color:var(--ink); }
-.font-opt .fo-s small{ display:block; font-size:.78rem; color:var(--ink-soft); }
-.font-opt[aria-checked="true"]{ border-color:var(--sea); background:var(--sea-soft); }
-.font-opt[aria-checked="true"] .fo-n::after{ content:" ✓"; color:var(--sea-deep); }
-
 </style>
 </head>
 <body>
@@ -221,7 +202,7 @@ var SUPABASE_ANON_KEY = 'sb_publishable_0KEtC4pQPpcHtZuCmjIM9w_NleW7vAF';
 </script>
 <title>VAYL</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Outfit:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Kiwi+Maru:wght@400;500&family=Shippori+Mincho:wght@500;700;800&family=BIZ+UDPGothic:wght@400;700&family=Klee+One:wght@400;600&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap');
 
   /* VAYL: 昼(ライト)=瀬戸内の昼 / 夜(ダーク)=北極星の夜 */
   :root{
@@ -306,13 +287,13 @@ var SUPABASE_ANON_KEY = 'sb_publishable_0KEtC4pQPpcHtZuCmjIM9w_NleW7vAF';
     margin:0;
     background:var(--paper);
     color:var(--ink);
-    font-family:var(--f-body);
+    font-family:"Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
     padding-inline:16px;
     font-variant-numeric:tabular-nums;
     -webkit-font-smoothing:antialiased;
   }
   h1,h2,h3{
-    font-family:var(--f-head);
+    font-family:"Shippori Mincho", serif;
     text-wrap:balance;
     margin:0;
   }
@@ -349,7 +330,7 @@ var SUPABASE_ANON_KEY = 'sb_publishable_0KEtC4pQPpcHtZuCmjIM9w_NleW7vAF';
   .home-pager{ position:absolute; left:0; right:0; bottom:16px; display:flex; justify-content:center; gap:7px; }
   .home-pager i{ width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.45); transition:background .3s, transform .3s; }
   .home-pager i.on{ background:#fff; transform:scale(1.35); }
-  .home-catch{ margin:0; text-align:center; color:#fff; text-shadow:0 1px 3px rgba(5,25,45,.55),0 2px 18px rgba(5,25,45,.7); font-family:var(--f-head); font-weight:800; font-size:1.4rem; line-height:1.6; }
+  .home-catch{ margin:0; text-align:center; color:#fff; text-shadow:0 1px 3px rgba(5,25,45,.55),0 2px 18px rgba(5,25,45,.7); font-family:"Shippori Mincho",serif; font-weight:800; font-size:1.4rem; line-height:1.6; }
   .home-catch em{ font-style:normal; color:#F6C453; }
   .home-h1{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }
   .homestage{ justify-content:center; }
@@ -388,7 +369,7 @@ var SUPABASE_ANON_KEY = 'sb_publishable_0KEtC4pQPpcHtZuCmjIM9w_NleW7vAF';
   .home-below p.lede{ margin:0; max-width:60ch; color:var(--ink-soft); font-size:.95rem; }
   .home-below .ctarow{ display:flex; flex-wrap:wrap; gap:12px; margin-top:16px; }
   .home-below .stats{ display:flex; gap:22px; flex-wrap:wrap; margin-top:20px; }
-  .home-below .stats .stat b{ display:block; font-family:var(--f-head); font-size:1.4rem; color:var(--ink); }
+  .home-below .stats .stat b{ display:block; font-family:"Shippori Mincho",serif; font-size:1.4rem; color:var(--ink); }
   .home-below .stats .stat span{ font-size:.78rem; color:var(--muted); }
   @media (prefers-reduced-motion: reduce){
     .home-rays, .home-star{ animation:none; }
@@ -416,7 +397,7 @@ var SUPABASE_ANON_KEY = 'sb_publishable_0KEtC4pQPpcHtZuCmjIM9w_NleW7vAF';
   .intro-inner{ max-width:560px; }
   .intro-star{ width:84px; height:84px; margin:0 auto 20px; display:block; fill:#FFFBEF; filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px rgba(255,190,100,.95)); animation:introglow 4s ease-in-out infinite; }
   @keyframes introglow{ 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.12); } }
-  .intro-catch{ margin:0; font-family:var(--f-head); font-weight:800; font-size:clamp(1.5rem,6vw,2.3rem); line-height:1.75; text-shadow:0 2px 18px rgba(5,25,45,.6); }
+  .intro-catch{ margin:0; font-family:"Shippori Mincho",serif; font-weight:800; font-size:clamp(1.5rem,6vw,2.3rem); line-height:1.75; text-shadow:0 2px 18px rgba(5,25,45,.6); }
   .intro-catch span{ display:block; opacity:0; transform:translateY(10px); }
   .intro-catch em{ font-style:normal; color:#F6C453; }
   .intro.in .intro-catch span{ animation:introline .9s ease .35s forwards; }
@@ -642,7 +623,7 @@ mark.in-hl{ background:var(--sea-soft); color:inherit; border-radius:3px; paddin
 .hev{ margin:0 0 18px; background:var(--paper-raise); border:1px solid var(--line); border-radius:20px; padding:14px 14px 12px; box-shadow:var(--shadow); min-width:0; }
 .hev-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
 .hev-eyebrow{ display:inline-block; font-size:.68rem; font-weight:800; letter-spacing:.14em; color:var(--accent-ink); }
-.hev-head h3{ margin:0; font-family:var(--f-head); font-size:1.15rem; color:var(--ink); }
+.hev-head h3{ margin:0; font-family:"Shippori Mincho",serif; font-size:1.15rem; color:var(--ink); }
 .hev-all{ font:inherit; font-size:.82rem; font-weight:700; color:var(--sea); background:none; border:0; padding:8px 4px; cursor:pointer; min-height:40px; text-decoration:underline; text-underline-offset:3px; }
 .hev-wrap{ position:relative; display:flex; align-items:stretch; gap:6px; min-width:0; }
 .hev-track{ flex:1 1 auto; min-width:0; display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; border-radius:14px; }
@@ -681,7 +662,7 @@ html.hev-lock, html.hev-lock body{ overflow:hidden; }
 @media (min-width:720px){ .hev-sheet{ align-items:center; } .hev-panel{ border-radius:22px; max-height:88vh; } }
 .hev-grab{ width:44px; height:4px; border-radius:4px; background:var(--line); margin:-6px auto 10px; }
 .hev-x{ position:sticky; top:0; float:right; margin:-8px -8px 0 8px; width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--paper); color:var(--ink); font:inherit; font-size:1.5rem; line-height:1; cursor:pointer; z-index:2; }
-.hev-body h3{ margin:10px 0 8px; font-family:var(--f-head); font-size:1.25rem; line-height:1.5; overflow-wrap:anywhere; }
+.hev-body h3{ margin:10px 0 8px; font-family:"Shippori Mincho",serif; font-size:1.25rem; line-height:1.5; overflow-wrap:anywhere; }
 .hev-body h4{ margin:0 0 6px; font-size:.9rem; }
 .hev-sum{ margin:0 0 10px; font-size:.92rem; line-height:1.85; color:var(--ink-soft); }
 .hev-dl{ margin:0 0 14px; display:flex; flex-direction:column; border-top:1px solid var(--line); }
@@ -727,7 +708,7 @@ html.hev-lock, html.hev-lock body{ overflow:hidden; }
 .tour-bub{ position:fixed; z-index:6002; box-sizing:border-box; background:var(--paper-raise); color:var(--ink); border:1px solid var(--line); border-radius:16px; padding:14px 16px 12px; box-shadow:0 14px 40px rgba(0,0,0,.4); --tour-ay:20px; transition:top .28s ease; }
 .tour-arrow{ position:absolute; left:-8px; top:var(--tour-ay); width:14px; height:14px; background:var(--paper-raise); border-left:1px solid var(--line); border-bottom:1px solid var(--line); transform:rotate(45deg); }
 .tour-n{ font-size:.72rem; font-weight:800; color:var(--accent-ink); letter-spacing:.08em; font-variant-numeric:tabular-nums; }
-.tour-bub h3{ margin:2px 0 6px; font-family:var(--f-head); font-size:1.1rem; }
+.tour-bub h3{ margin:2px 0 6px; font-family:"Shippori Mincho",serif; font-size:1.1rem; }
 .tour-bub p{ margin:0 0 12px; font-size:.88rem; line-height:1.8; color:var(--ink-soft); }
 .tour-lock{ display:block; margin-top:6px; font-size:.78rem; font-weight:700; color:var(--accent-ink); }
 .tour-act{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
@@ -750,7 +731,7 @@ html.tour-on .ob, html.tour-on .vt-toast, html.tour-on #jn-toast{ visibility:hid
 .guide-wrap{ position:fixed; inset:0; z-index:6000; display:flex; align-items:center; justify-content:center; padding:16px; }
 .guide-back{ position:absolute; inset:0; background:rgba(6,16,36,.62); }
 .guide-box{ position:relative; width:min(560px,100%); max-height:92vh; max-height:92dvh; overflow-y:auto; box-sizing:border-box; background:var(--paper-raise); color:var(--ink); border:1px solid var(--line); border-radius:22px; padding:22px 18px 16px; box-shadow:0 20px 60px rgba(0,0,0,.4); }
-.guide-box h2{ margin:0 0 6px; font-family:var(--f-head); font-size:1.35rem; }
+.guide-box h2{ margin:0 0 6px; font-family:"Shippori Mincho",serif; font-size:1.35rem; }
 .guide-lead{ margin:0 0 14px; font-size:.9rem; line-height:1.8; color:var(--ink-soft); }
 .guide-list{ list-style:none; margin:0 0 12px; padding:0; display:flex; flex-direction:column; gap:10px; }
 .guide-list button{ font:inherit; text-align:left; width:100%; box-sizing:border-box; display:flex; align-items:center; gap:12px; padding:12px; border-radius:16px; border:1.5px solid var(--line); background:var(--sea-soft); color:var(--ink); cursor:pointer; }
@@ -843,7 +824,7 @@ html.tour-on .ob, html.tour-on .vt-toast, html.tour-on #jn-toast{ visibility:hid
   .res-ico .ico-svg{ width:20px; height:20px; }
   .res-main{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
   .res-type{ font-size:.72rem; color:var(--muted); font-weight:800; }
-  .res-title{ font-family:var(--f-head); font-size:1.02rem; line-height:1.4; }
+  .res-title{ font-family:"Shippori Mincho",serif; font-size:1.02rem; line-height:1.4; }
   .res-rm{ font-size:.8rem; color:var(--ink-soft); }
   .res-chev{ flex:none; color:var(--muted); transition:transform .2s; }
   .res-item[open] .res-chev{ transform:rotate(180deg); }
@@ -993,7 +974,7 @@ html.tour-on .ob, html.tour-on .vt-toast, html.tour-on #jn-toast{ visibility:hid
   }
   .matchcard .top{ display:flex; justify-content:space-between; gap:12px; align-items:baseline; flex-wrap:wrap; }
   .matchcard .uni{ font-size:.74rem; color:var(--muted); font-weight:700; }
-  .matchcard h4{ font-family:var(--f-head); font-size:1.12rem; margin:2px 0 6px; }
+  .matchcard h4{ font-family:"Shippori Mincho",serif; font-size:1.12rem; margin:2px 0 6px; }
   .matchcard .pct{ font-weight:900; color:var(--sea); font-size:1rem; white-space:nowrap; }
   .barbg{ height:8px; border-radius:999px; background:var(--line); margin:10px 0 12px; overflow:hidden; }
   .barbg i{ display:block; height:100%; background:linear-gradient(90deg, var(--sea), var(--olive)); border-radius:999px; }
@@ -1012,7 +993,7 @@ html.tour-on .ob, html.tour-on .vt-toast, html.tour-on #jn-toast{ visibility:hid
 
   .indcard{ background:var(--paper-raise); border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:8px; }
   .indcard .icotop{ font-size:1.5rem; }
-  .indcard h4{ font-family:var(--f-head); font-size:1.05rem; }
+  .indcard h4{ font-family:"Shippori Mincho",serif; font-size:1.05rem; }
   .indcard p{ font-size:.88rem; color:var(--ink-soft); }
   .indcard .co{ font-size:.78rem; color:var(--muted); }
   .indcard .cats{ display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; }
@@ -1089,7 +1070,7 @@ html.tour-on .ob, html.tour-on .vt-toast, html.tour-on #jn-toast{ visibility:hid
   .month-node{
     position:relative; z-index:1; flex:none; width:68px; height:68px; border-radius:50%;
     background:var(--paper); border:3px solid var(--line); box-shadow:var(--shadow);
-    display:grid; place-items:center; cursor:pointer; font-family:var(--f-head);
+    display:grid; place-items:center; cursor:pointer; font-family:"Shippori Mincho",serif;
     transition:transform .18s, border-color .18s, background .18s; color:var(--ink); padding:0;
   }
   @media (hover:hover){ .month-node:hover{ transform:scale(1.05); } }
@@ -1191,7 +1172,7 @@ html.tour-on .ob, html.tour-on .vt-toast, html.tour-on #jn-toast{ visibility:hid
   .statuspill.soon{ background:var(--terracotta); color:var(--on-accent); }
   .statuspill.ended{ background:var(--line); color:var(--muted); }
   .statuspill.done{ background:var(--olive-soft); color:var(--olive); }
-  .schedbody h4{ font-family:var(--f-head); font-size:1rem; margin:2px 0 4px; }
+  .schedbody h4{ font-family:"Shippori Mincho",serif; font-size:1rem; margin:2px 0 4px; }
   .schedbody .when{ font-size:.78rem; color:var(--ink-soft); margin-bottom:6px; }
   .schedbody p{ font-size:.82rem; color:var(--ink-soft); margin-bottom:6px; white-space:pre-wrap; }
   .itemactions{ flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:6px; }
@@ -1278,7 +1259,7 @@ html.tour-on .ob, html.tour-on .vt-toast, html.tour-on #jn-toast{ visibility:hid
   @media (hover:hover){ .ai-back:hover{ text-decoration:underline; } }
   .ai-screen-title{ flex:1; min-width:140px; }
   .ai-screen-title .uni{ display:block; font-size:.74rem; color:var(--muted); letter-spacing:.03em; }
-  .ai-screen-title h3{ margin:2px 0 0; font-family:var(--f-head); font-size:1.08rem; }
+  .ai-screen-title h3{ margin:2px 0 0; font-family:"Shippori Mincho",serif; font-size:1.08rem; }
   .ai-roadmap-cta{ white-space:nowrap; }
   .ai-roadmap-cta[hidden]{ display:none !important; }
   .ai-screen-body{ flex:1; width:100%; max-width:760px; margin:0 auto; padding:24px; box-sizing:border-box; }
@@ -1296,14 +1277,14 @@ html.tour-on .ob, html.tour-on .vt-toast, html.tour-on #jn-toast{ visibility:hid
     color:#F3F7F5; box-shadow:var(--shadow);
   }
   .ticket .tband{ display:flex; justify-content:space-between; align-items:center; padding:16px 22px; border-bottom:1px dashed rgba(255,255,255,.35); }
-  .ticket .tband b{ font-family:var(--f-head); font-size:1.05rem; }
+  .ticket .tband b{ font-family:"Shippori Mincho",serif; font-size:1.05rem; }
   .ticket .tband span{ font-size:.72rem; opacity:.75; letter-spacing:.08em; }
   .ticket .tbody{ padding:20px 22px 22px; display:grid; gap:14px; grid-template-columns:1fr 1fr; }
   @media (max-width:560px){ .ticket .tbody{ grid-template-columns:1fr; } }
   .ticket .field span.k{ display:block; font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; opacity:.65; margin-bottom:3px; }
-  .ticket .field span.v{ font-family:var(--f-head); font-size:1.02rem; line-height:1.5; }
+  .ticket .field span.v{ font-family:"Shippori Mincho",serif; font-size:1.02rem; line-height:1.5; }
   .ticket .full{ grid-column:1 / -1; }
-  .ticket .catch{ font-family:var(--f-head); font-size:1.3rem; line-height:1.6; padding:0 22px 6px; }
+  .ticket .catch{ font-family:"Shippori Mincho",serif; font-size:1.3rem; line-height:1.6; padding:0 22px 6px; }
   .ticket .stub{ background:rgba(0,0,0,.18); padding:14px 22px; font-size:.85rem; line-height:1.8; }
   .cardactions{ display:flex; gap:12px; flex-wrap:wrap; margin-top:16px; }
   .chaterror{ background:var(--terracotta-soft); color:var(--ink); border-left:4px solid var(--terracotta); border-radius:10px; padding:12px 16px; font-size:.88rem; }
@@ -1348,7 +1329,7 @@ html.tour-on .ob, html.tour-on .vt-toast, html.tour-on #jn-toast{ visibility:hid
   .rm-viewbtn{ display:none; margin-top:10px; border:none; background:var(--sea); color:var(--on-sea); border-radius:999px; padding:8px 14px; font:inherit; font-size:.84rem; font-weight:700; }
 
   .rm-goal-label{ font-size:.74rem; color:var(--muted); letter-spacing:.04em; }
-  .rm-goal{ margin:2px 0 10px; font-family:var(--f-head); font-size:1.25rem; line-height:1.5; }
+  .rm-goal{ margin:2px 0 10px; font-family:"Shippori Mincho",serif; font-size:1.25rem; line-height:1.5; }
   .rm-prog{ display:flex; align-items:center; gap:12px; margin-bottom:6px; }
   .rm-bar{ flex:1; height:10px; border-radius:999px; background:var(--sea-soft); overflow:hidden; }
   .rm-bar i{ display:block; height:100%; background:linear-gradient(90deg,var(--sea),var(--terracotta)); border-radius:999px; transition:width .4s ease; }
@@ -1426,7 +1407,7 @@ html.tour-on .ob, html.tour-on .vt-toast, html.tour-on #jn-toast{ visibility:hid
     background:radial-gradient(circle at 32% 26%, #4C9BD8, var(--sea) 46%, var(--sea-deep)); color:#fff; padding:0 18px;
     box-shadow:0 0 0 7px var(--paper), 0 0 0 9px var(--sea-soft), 0 18px 34px -12px rgba(11,74,133,.55); }
   .rmm-goal small{ display:block; font-size:.66rem; letter-spacing:.12em; opacity:.85; margin-bottom:5px; font-weight:700; }
-  .rmm-goal b{ display:block; font-family:var(--f-head); font-size:.98rem; line-height:1.5; font-weight:800; overflow-wrap:anywhere; }
+  .rmm-goal b{ display:block; font-family:"Shippori Mincho",serif; font-size:.98rem; line-height:1.5; font-weight:800; overflow-wrap:anywhere; }
   .rmm-goal.long b{ font-size:.82rem; line-height:1.45; }
   .rmm-star{ position:absolute; left:50%; top:-32px; width:38px; height:38px; margin-left:-19px; fill:#FFC53D; stroke:#fff; stroke-width:1.1; stroke-linejoin:round; z-index:3; pointer-events:none;
     filter:drop-shadow(0 0 4px rgba(255,190,80,.95)) drop-shadow(0 1px 2px rgba(11,74,133,.35)); }
@@ -1444,7 +1425,7 @@ html.tour-on .ob, html.tour-on .vt-toast, html.tour-on #jn-toast{ visibility:hid
   .rmm-block.c1{ --c:var(--rm1); --ct:var(--rmt1); } .rmm-block.c2{ --c:var(--rm2); --ct:var(--rmt2); }
   .rmm-block.c3{ --c:var(--rm3); --ct:var(--rmt3); } .rmm-block.c4{ --c:var(--rm4); --ct:var(--rmt4); } .rmm-block.c5{ --c:var(--rm5); --ct:var(--rmt5); }
   .rmm-badge{ grid-column:1; grid-row:1; width:46px; height:46px; border-radius:50%; background:var(--c); color:var(--ct); display:grid; place-items:center;
-    font-family:var(--f-head); font-weight:800; font-size:1.2rem; box-shadow:0 0 0 4px var(--paper), 0 8px 16px -6px var(--c); position:relative; }
+    font-family:"Shippori Mincho",serif; font-weight:800; font-size:1.2rem; box-shadow:0 0 0 4px var(--paper), 0 8px 16px -6px var(--c); position:relative; }
   .rmm-block.all-done .rmm-badge::after{ content:"✓"; position:absolute; right:-6px; top:-6px; width:20px; height:20px; border-radius:50%; background:var(--olive); color:var(--on-olive); font-size:.7rem; display:grid; place-items:center; font-family:inherit; box-shadow:0 0 0 2px var(--paper); }
   .rmm-ptitle{ grid-column:2; grid-row:1; min-width:0; }
   .rmm-ptitle b{ display:block; font-size:1rem; font-weight:800; line-height:1.35; }
@@ -1651,7 +1632,7 @@ html.tour-on .ob, html.tour-on .vt-toast, html.tour-on #jn-toast{ visibility:hid
     background:radial-gradient(120% 80% at 50% 0%, var(--sea-soft) 0%, var(--paper) 72%); color:var(--ink); }
   .gate[hidden]{ display:none; }
   .gate-box{ width:min(440px, 100%); margin:auto; background:var(--paper-raise); border:1px solid var(--line); border-radius:20px; padding:26px 22px 22px; box-shadow:0 16px 44px -22px rgba(11,74,133,.45); }
-  .gate-mark{ margin:0 0 4px; text-align:center; font-family:var(--f-head); font-weight:800; font-size:1.9rem; letter-spacing:.2em; color:var(--sea); }
+  .gate-mark{ margin:0 0 4px; text-align:center; font-family:"Shippori Mincho",serif; font-weight:800; font-size:1.9rem; letter-spacing:.2em; color:var(--sea); }
   .gate h2{ margin:0 0 10px; text-align:center; font-size:1.12rem; line-height:1.5; }
   .gate-lead{ margin:0 0 18px; }
   .gate .acct-input{ flex:1 1 100%; max-width:none; }
@@ -1757,7 +1738,7 @@ html.tour-on .ob, html.tour-on .vt-toast, html.tour-on #jn-toast{ visibility:hid
   .hr-ring b{ position:absolute; inset:0; display:grid; place-items:center; font-size:.78rem; font-weight:900; font-variant-numeric:tabular-nums; }
   .hr-main{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
   .hr-label{ font-size:.72rem; color:var(--muted); }
-  .hr-title{ font-family:var(--f-head); font-size:1.02rem; line-height:1.4; }
+  .hr-title{ font-family:"Shippori Mincho",serif; font-size:1.02rem; line-height:1.4; }
   .hr-next{ font-size:.82rem; color:var(--ink-soft); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .hr-go{ flex:none; padding:11px 18px; }
   .hr-more{ margin-top:8px; display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:.78rem; color:var(--muted); }
@@ -1780,7 +1761,7 @@ html.tour-on .ob, html.tour-on .vt-toast, html.tour-on #jn-toast{ visibility:hid
   .sm-count{ font-size:.82rem; color:var(--muted); }
   .sm-list{ display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr)); gap:16px; align-items:start; }
   .sm-card{ background:var(--paper-raise); border:1px solid var(--line); border-radius:18px; padding:18px 18px 16px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px; }
-  .sm-card h4{ margin:0; font-family:var(--f-head); font-size:1.12rem; line-height:1.45; }
+  .sm-card h4{ margin:0; font-family:"Shippori Mincho",serif; font-size:1.12rem; line-height:1.45; }
   .sm-meta{ font-size:.8rem; color:var(--muted); }
   .sm-badges{ display:flex; flex-wrap:wrap; gap:6px; }
   .sm-badge{ font-size:.72rem; font-weight:800; padding:3px 10px; border-radius:999px; background:var(--sea-soft); color:var(--sea-deep); }
@@ -3155,7 +3136,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .corp-chip[aria-pressed="true"]{ background:var(--sea); border-color:var(--sea); color:var(--on-sea); }
 .corp-count{ margin:0 0 8px; font-size:.8rem; color:var(--muted); }
 .corp-grp{ margin:0 0 18px; }
-.corp-grp h3{ margin:0 0 8px; font-family:var(--f-head); font-size:1rem; color:var(--ink); }
+.corp-grp h3{ margin:0 0 8px; font-family:"Shippori Mincho",serif; font-size:1rem; color:var(--ink); }
 .corp-row{ background:var(--paper-raise); border:1px solid var(--line); border-radius:12px; margin-bottom:8px; }
 .corp-row > summary{ list-style:none; cursor:pointer; padding:11px 40px 11px 14px; position:relative; display:flex; flex-direction:column; gap:2px; min-width:0; }
 .corp-row > summary::-webkit-details-marker{ display:none; }
@@ -3210,7 +3191,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .jd-prog{ font-size:.8rem; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums; }
 .jd-bar{ height:6px; border-radius:999px; background:var(--line); overflow:hidden; margin-bottom:16px; }
 .jd-bar i{ display:block; height:100%; background:var(--sea); border-radius:999px; transition:width .25s; }
-.jd-q{ margin:0 0 8px; font-family:var(--f-head); font-size:1.2rem; line-height:1.5; color:var(--ink); text-wrap:balance; }
+.jd-q{ margin:0 0 8px; font-family:"Shippori Mincho",serif; font-size:1.2rem; line-height:1.5; color:var(--ink); text-wrap:balance; }
 .jd-sub,.jd-pre{ margin:0 0 10px; font-size:.82rem; color:var(--muted); line-height:1.6; }
 .jd-pre{ color:var(--olive); font-weight:700; }
 .jd-opts{ display:flex; flex-direction:column; gap:8px; margin:12px 0 16px; }
@@ -4343,11 +4324,6 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
       <h3>色のパターン</h3>
       <p class="set-note" style="margin:0 0 12px">画面の色合いを、好きなものにできます。「昼と夜」の切りかえとは別に、組み合わせて使えます。</p>
       <div class="pal-list" id="set-pal-list" role="radiogroup" aria-label="色のパターン"><button type="button" role="radio" class="pal-opt" data-pal-pick="default" aria-checked="false"><span class="pal-sw"><i style="background:#F2F8FC"></i><i style="background:#1F6FB0"></i><i style="background:#5BB0E0"></i><i style="background:#0A1830"></i></span><b>瀬戸内の青</b></button><button type="button" role="radio" class="pal-opt" data-pal-pick="sakura" aria-checked="false"><span class="pal-sw"><i style="background:#FCF0F4"></i><i style="background:#BA1C56"></i><i style="background:#E3789F"></i><i style="background:#2C0C18"></i></span><b>桜</b></button><button type="button" role="radio" class="pal-opt" data-pal-pick="wakaba" aria-checked="false"><span class="pal-sw"><i style="background:#F1FBF5"></i><i style="background:#1A8441"></i><i style="background:#67E093"></i><i style="background:#0C2C18"></i></span><b>若葉</b></button><button type="button" role="radio" class="pal-opt" data-pal-pick="yuyake" aria-checked="false"><span class="pal-sw"><i style="background:#FCF4F0"></i><i style="background:#BA5317"></i><i style="background:#E09367"></i><i style="background:#2C180C"></i></span><b>夕焼け</b></button><button type="button" role="radio" class="pal-opt" data-pal-pick="fuji" aria-checked="false"><span class="pal-sw"><i style="background:#F5F1FB"></i><i style="background:#5929AE"></i><i style="background:#A580E5"></i><i style="background:#180C2C"></i></span><b>藤</b></button><button type="button" role="radio" class="pal-opt" data-pal-pick="aomi" aria-checked="false"><span class="pal-sw"><i style="background:#F0FCFB"></i><i style="background:#138179"></i><i style="background:#67E0D8"></i><i style="background:#0C2C2A"></i></span><b>青緑</b></button><button type="button" role="radio" class="pal-opt" data-pal-pick="sumi" aria-checked="false"><span class="pal-sw"><i style="background:#F6F6F7"></i><i style="background:#666A70"></i><i style="background:#9FA2A8"></i><i style="background:#1A1C1E"></i></span><b>墨</b></button></div>
-    </div>
-    <div class="card set-card" id="font-card">
-      <h3>文字(フォント)</h3>
-      <p class="set-note" style="margin:0 0 12px">アプリ全体の文字のデザインを、好きなものにできます。ほかの設定と、組み合わせて使えます。</p>
-      <div class="font-list" id="set-font-list" role="radiogroup" aria-label="文字(フォント)"></div>
     </div>
     <div class="card set-card" id="bg-card">
       <h3>背景</h3>
@@ -7752,14 +7728,14 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
       '</div>' +
       '<div class="pf-note">印刷日: ' + printDateStr + '。この診断は関心・興味の傾向に基づく参考情報です。定員・入試情報は各大学公式サイトで必ず最新情報をご確認ください。</div>' +
     '</div>';
-    html += '<span class="eyebrow">診断結果</span><h3 style="margin-top:8px;font-family:var(--f-head);font-size:1.4rem;">あなたの興味の傾向</h3>';
+    html += '<span class="eyebrow">診断結果</span><h3 style="margin-top:8px;font-family:\'Shippori Mincho\',serif;font-size:1.4rem;">あなたの興味の傾向</h3>';
     html += '<div class="tagchips">' + (topCats.length ? topCats.map(function(c){ return '<span class="chip">'+CATS[c].label+'</span>'; }).join('') : '<span class="chip">傾向がはっきり出ませんでした</span>') + '</div>';
 
     if(RP && REASON_MSG[RP]){
       html += '<div class="reasonbox"><p>'+REASON_MSG[RP]+'</p></div>';
     }
 
-    html += '<h3 style="margin-top:26px;font-family:var(--f-head);font-size:1.2rem;">関心マッチ度が高い学部・学科</h3>';
+    html += '<h3 style="margin-top:26px;font-family:\'Shippori Mincho\',serif;font-size:1.2rem;">関心マッチ度が高い学部・学科</h3>';
     html += '<h4 class="grp-h">香川県内の大学・学部</h4><div class="matchlist">';
     top5.forEach(function(item, idx){
       if(picks.near.length && idx === picks.kag.length){
@@ -10202,7 +10178,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     var slots = suisenPickThreeSlots(rec.results);
 
     var html = '<div class="results">';
-    html += '<span class="eyebrow">診断結果</span><h3 style="margin-top:8px;font-family:var(--f-head);font-size:1.4rem;">あなたにおすすめの推薦系入試3パターン</h3>';
+    html += '<span class="eyebrow">診断結果</span><h3 style="margin-top:8px;font-family:\'Shippori Mincho\',serif;font-size:1.4rem;">あなたにおすすめの推薦系入試3パターン</h3>';
     html += '<div class="tagchips">' +
       '<span class="chip">興味: '+SUISEN_RIASEC_LABEL[Object.keys(userState.user_riasec_scores).sort(function(a,b){return userState.user_riasec_scores[b]-userState.user_riasec_scores[a];})[0]]+'</span>' +
       '<span class="chip">学習スタイル: '+SUISEN_STYLE_LABEL[userState.user_style_pref]+'</span>' +
@@ -10642,7 +10618,7 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     function smRenderResults(opt){
       var o = opt || {}, box = o.container || diagEl;
       var res = o.res || smResult, u = res.u, order = res.order;
-      var h = '<div class="results"><span class="eyebrow">診断結果</span><h3 style="margin-top:8px;font-family:var(--f-head);font-size:1.3rem;">あなたの興味に近い学科</h3>';
+      var h = '<div class="results"><span class="eyebrow">診断結果</span><h3 style="margin-top:8px;font-family:\'Shippori Mincho\',serif;font-size:1.3rem;">あなたの興味に近い学科</h3>';
       h += '<div class="tagchips"><span class="chip">興味の中心: ' + rmEsc(RI_SHORT[order[0]]) + '(' + order[0] + ')・' + rmEsc(RI_SHORT[order[1]]) + '(' + order[1] + ')</span><span class="chip">学び方: ' + rmEsc(STYLE_TXT[res.prefs.style]) + '</span>' + (res.prefs.domain && res.prefs.domain !== 'any' ? '<span class="chip">分野: ' + rmEsc(SM_DOMAINS[res.prefs.domain].label) + '</span>' : '') + '</div>';
       h += '<p class="desc" style="margin:10px 0 0;">' + rmEsc(RI_DESC[order[0]]) + '</p>';
       h += '<div class="sm-bars" aria-label="興味の6タイプの得点">' + order.map(function(t, i){ return '<div class="sm-bar' + (i < 2 ? ' top' : '') + '"><span>' + t + ' ' + RI_SHORT[t] + '</span><div class="bg"><i style="width:' + Math.round(u[t] / 8 * 100) + '%"></i></div><b>' + u[t] + '</b></div>'; }).join('') + '</div>';
@@ -15748,10 +15724,10 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     if(!first || document.getElementById('set-look')) return;
     var d = document.createElement('details');
     d.id = 'set-look'; d.className = 'set-fold';
-    d.innerHTML = '<summary><b>見た目</b><small>昼と夜・アイコン・色・文字・背景を変える</small></summary><div class="set-fold-body"></div>';
+    d.innerHTML = '<summary><b>見た目</b><small>昼と夜・アイコン・色・背景を変える</small></summary><div class="set-fold-body"></div>';
     first.parentNode.insertBefore(d, first);
     var body = d.querySelector('.set-fold-body');
-    ['theme-card', 'icon-card', 'pal-card', 'font-card', 'bg-card'].forEach(function(id){ var c = document.getElementById(id); if(c) body.appendChild(c); });
+    ['theme-card', 'icon-card', 'pal-card', 'bg-card'].forEach(function(id){ var c = document.getElementById(id); if(c) body.appendChild(c); });
   }
   function go(){ build(); fold(); setTimeout(function(){ window.menuSync(); }, 800); setTimeout(function(){ window.menuSync(); }, 2500); }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
@@ -17717,39 +17693,6 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
     }
     /* ホームを開いたときも、予定表を最新にする */
     document.addEventListener('click', function(ev){ var b = ev.target.closest && ev.target.closest('#tab-home'); if(b) setTimeout(function(){ try{ if(window.scheduleShow) window.scheduleShow(); }catch(e){ /* no-op */ } }, 60); });
-  })();
-
-
-  /* 文字(フォント)の切りかえ: 設定の「見た目」の中 */
-  (function(){
-    var KEY = 'vayl-font-v1';
-    var FONTS = [
-      { k:'maru',   n:'やわらか(標準)', f:'"Outfit","Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif' },
-      { k:'kaku',   n:'すっきり',       f:'"Outfit","Zen Kaku Gothic New","Hiragino Sans",sans-serif' },
-      { k:'pop',    n:'ポップ',         f:'"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif' },
-      { k:'kiwi',   n:'あたたかい',     f:'"Kiwi Maru","Hiragino Mincho ProN",serif' },
-      { k:'mincho', n:'上品(明朝)',     f:'"Shippori Mincho","Hiragino Mincho ProN",serif' },
-      { k:'ud',     n:'読みやすい(UD)', f:'"BIZ UDPGothic","Hiragino Sans",sans-serif' },
-      { k:'hand',   n:'手書き風',       f:'"Klee One","Hiragino Maru Gothic ProN",sans-serif' },
-      { k:'sys',    n:'端末の標準',     f:'-apple-system,"Hiragino Sans","Yu Gothic",sans-serif' }
-    ];
-    function cur(){ var v = document.documentElement.getAttribute('data-vfont'); return v && FONTS.some(function(x){ return x.k === v; }) ? v : 'maru'; }
-    function apply(k){
-      if(k === 'maru') document.documentElement.removeAttribute('data-vfont'); else document.documentElement.setAttribute('data-vfont', k);
-      try{ if(k === 'maru') localStorage.removeItem(KEY); else localStorage.setItem(KEY, k); }catch(e){ /* no-op */ }
-      paint();
-    }
-    function paint(){
-      var box = $('set-font-list'); if(!box) return; var c = cur();
-      box.innerHTML = FONTS.map(function(x){
-        return '<button type="button" role="radio" class="font-opt" data-font="' + x.k + '" aria-checked="' + (x.k === c ? 'true' : 'false') + '">'
-          + '<span class="fo-n">' + x.n + '</span><span class="fo-s" style="font-family:' + x.f.replace(/"/g, "'") + '">香川の進路 Aa 123<small>なりたい自分を描こう</small></span></button>';
-      }).join('');
-    }
-    document.addEventListener('click', function(ev){
-      var b = ev.target.closest && ev.target.closest('.font-opt'); if(b) apply(b.getAttribute('data-font'));
-    });
-    paint();
   })();
 
   function go(){ setupGuide(); syncMoreSel(); }
