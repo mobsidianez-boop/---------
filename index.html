@@ -6532,14 +6532,18 @@ html[data-scene="chichibu"]:not([data-vtheme="dark"]) .vy-sky svg{ opacity:.35; 
   /* 新しいロードマップに、これまでのチェック状態を引き継ぐ。変更・追加された項目のidをfreshで返す */
   function rmMerge(prev, next){
     var byId = {}, byText = {}, fresh = {}, pById = {}, pByTitle = {}, marks = {}, removed = [];
+    var nxIds = {}, nxPh = {};
+    next.phases.forEach(function(p){ nxPh[p.id] = (nxPh[p.id] || 0) + 1; p.items.forEach(function(i){ nxIds[i.id] = (nxIds[i.id] || 0) + 1; }); });
+    function keepId(it, oldId){ if(oldId && it.id !== oldId && !nxIds[oldId]){ delete nxIds[it.id]; it.id = oldId; nxIds[oldId] = 1; } }
     if(prev) prev.phases.forEach(function(p){ pById[p.id] = p; pByTitle[p.title] = p; p.items.forEach(function(i){ byId[i.id] = i; byText[i.text] = i; }); });
     next.phases.forEach(function(p){
       var op = pById[p.id] || pByTitle[p.title];
+      if(op && op.id !== p.id && !nxPh[op.id]){ delete nxPh[p.id]; p.id = op.id; nxPh[op.id] = 1; }
       if(prev){ if(!op) marks[p.id] = 'new'; else if(op.title !== p.title) marks[p.id] = 'upd'; }
       if(op && op.detail && !p.detail) p.detail = op.detail;
       p.items.forEach(function(it){
         var same = byText[it.text];
-        if(same){ rmCarryDue(it, same); it.done = !!same.done; if(same.detail && !it.detail) it.detail = same.detail; if(same.subs && same.subs.length && !(it.subs && it.subs.length)) it.subs = same.subs; }
+        if(same){ keepId(it, same.id); rmCarryDue(it, same); it.done = !!same.done; if(same.detail && !it.detail) it.detail = same.detail; if(same.subs && same.subs.length && !(it.subs && it.subs.length)) it.subs = same.subs; }
         else{
           var old = byId[it.id];
           if(old){ rmCarryDue(it, old); it.done = !!old.done; if(old.detail && !it.detail) it.detail = old.detail; if(old.subs && old.subs.length && !(it.subs && it.subs.length)) it.subs = old.subs; }
